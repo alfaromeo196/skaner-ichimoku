@@ -1,12 +1,20 @@
-name: Skan D1
+name: Skan Ichimoku
 
 # Skan po zamknięciu świecy dziennej (17:00 w Nowym Jorku): pon–pt ok. 23:20 czasu polskiego,
 # druga próba ok. 00:50 – gdyby pierwsza nie pobrała danych. Przycisk „Run workflow” uruchamia skan od razu.
+# H4: po zamknięciu każdej świecy 4h (zimą 22, 02, 06, 10, 14, 18 UTC, latem godzinę wcześniej – stąd obie godziny).
 on:
   schedule:
     - cron: "20 22 * * 1-5"
     - cron: "50 23 * * 1-5"
+    - cron: "12 1,2,5,6,9,10,13,14,17,18,21,22 * * 1-5"
   workflow_dispatch:
+    inputs:
+      interwal:
+        description: "Interwał skanu"
+        type: choice
+        options: [D1, H4]
+        default: D1
 
 permissions:
   contents: write
@@ -28,23 +36,27 @@ jobs:
       - name: Pobierz pliki
         uses: actions/checkout@v4
 
-      - name: Skan D1 i strona
+      - name: Skan i strona
         env:
+          IV: ${{ github.event_name == 'workflow_dispatch' && inputs.interwal || (startsWith(github.event.schedule, '12 ') && 'H4' || 'D1') }}
           TZ: Europe/Warsaw
           ICHIMOKU_TELEGRAM_TOKEN: ${{ secrets.ICHIMOKU_TELEGRAM_TOKEN }}
           ICHIMOKU_TELEGRAM_CHAT: ${{ secrets.ICHIMOKU_TELEGRAM_CHAT }}
           OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}
         run: |
           chmod +x ./skaner
-          ./skaner -chmura docs
+          echo "Interwał: $IV"
+          if [ "$IV" = "H4" ]; then ./skaner -chmura docs -h4; else ./skaner -chmura docs; fi
 
       - name: Zapisz dziennik i stronę
+        env:
+          IV: ${{ github.event_name == 'workflow_dispatch' && inputs.interwal || (startsWith(github.event.schedule, '12 ') && 'H4' || 'D1') }}
         run: |
           git config user.name "skaner-ichimoku"
           git config user.email "skaner-ichimoku@users.noreply.github.com"
           git add -A docs config.json
-          git add -A dziennik_sygnalow_D1.json sytuacje_D1.json 2>/dev/null || true
-          git commit -m "Skan D1 $(date -u +%Y-%m-%d)" || echo "Bez zmian"
+          git add -A dziennik_sygnalow_D1.json dziennik_sygnalow_H4.json sytuacje_D1.json 2>/dev/null || true
+          git commit -m "Skan $IV $(date -u +%Y-%m-%d_%H%M)" || echo "Bez zmian"
           git push
 
       - name: Przygotuj stronę

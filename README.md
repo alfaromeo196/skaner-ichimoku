@@ -1,4 +1,4 @@
-# Skaner Ichimoku – wersja internetowa (D1)
+# Skaner Ichimoku – wersja internetowa (D1 + H4)
 
 Skaner liczy się sam od poniedziałku do piątku ok. 23:20 czasu polskiego, na darmowych serwerach GitHub,
 bez Twojego komputera. Wynik jest stroną internetową, którą otworzysz w pracy i na telefonie.
@@ -19,7 +19,7 @@ To narzędzie do nauki metody Ichimoku, nie porada inwestycyjna.
 4. **Włącz stronę.** **Settings** (zakładka repozytorium) → **Pages** →
    **Build and deployment → Source: GitHub Actions**.
 5. **Pierwszy skan.** Zakładka **Actions** (jeśli pojawi się przycisk *I understand my workflows, go ahead and enable them* – kliknij go)
-   → po lewej **Skan D1** → **Run workflow** → zielony **Run workflow**.
+   → po lewej **Skan Ichimoku** → **Run workflow** (wybierz D1 albo H4) → zielony **Run workflow**.
    Po 3–5 minutach przy skanie pojawi się zielony ✓.
 6. **Adres strony.** **Settings → Pages** – na górze: *Your site is live at*
    `https://TWÓJ-LOGIN.github.io/skaner-ichimoku/`. Zapisz go w zakładkach w pracy.
@@ -29,6 +29,14 @@ To narzędzie do nauki metody Ichimoku, nie porada inwestycyjna.
 
 Od teraz strona odświeża się sama po każdym skanie. Na górze: **Dziś** (raport z pomysłem tygodnia),
 **Plan tygodnia**, **Archiwum** (40 ostatnich skanów) i **Odśwież** (ręczny skan – wymaga zalogowania do GitHub).
+
+## Co i kiedy skanuje (wersja 5.2)
+
+- **D1** – pon–pt ok. 23:20 czasu polskiego. Strona „D1 dziś” i „Plan tygodnia”. W tabeli „Sytuacje do handlu w tym tygodniu”
+  są **pomysły** (wszystkie warunki dla początkującego) i **sygnały** (KUP/SPRZEDAJ na D1 na wszystkich 13 parach, z listą brakujących warunków).
+- **H4** – po zamknięciu każdej świecy 4h, pon–pt. Strona „H4”: pełny raport 13 par na świecach 4h.
+- **Telegram** – nowy pomysł lub sygnał D1 oraz każda zmiana sygnału H4. Ręczne „Run workflow” wysyła też wiadomość kontrolną.
+- Strona otwiera się w widoku **Pełny**; przełącznik „Początkujący / Prosty / Pełny” jest u góry raportu.
 
 ## Ustawienia
 
