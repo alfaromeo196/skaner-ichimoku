@@ -12,5 +12,12 @@
   "rodzaj": "sygnał",
   "od_swiecy": "2026-12-11T00:00:00Z",
   "wykryto": "2026-12-13T18:07:28.374013718+01:00"
+ },
+ {
+  "symbol": "GBPUSD=X",
+  "kierunek": "spadek",
+  "rodzaj": "sygnał",
+  "od_swiecy": "2026-12-11T00:00:00Z",
+  "wykryto": "2026-12-13T19:49:48.471681542+01:00"
  }
 ]

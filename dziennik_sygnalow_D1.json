@@ -11,12 +11,12 @@
       "sl_start": 1.3098186722823553,
       "sl": 1.3098186722823553,
       "tp": [
-        1.2776124477386475,
-        1.263301968574524
+        1.263301968574524,
+        1.2622102499008179
       ],
       "tp_nazwy": [
-        "V",
-        "2V"
+        "2V",
+        "NT"
       ],
       "loty": 0.01,
       "tp1_osiagniety": false,
@@ -47,12 +47,12 @@
       "sl_start": 0.6710093787738255,
       "sl": 0.6710093787738255,
       "tp": [
-        0.6440207958221436,
-        0.631873607635498
+        0.631873607635498,
+        0.6296667456626892
       ],
       "tp_nazwy": [
-        "V",
-        "2V"
+        "2V",
+        "NT"
       ],
       "loty": 0,
       "tp1_osiagniety": false,
@@ -110,18 +110,18 @@
     }
   ],
   "ostatnie_akcje": {
-    "AUDJPY=X": "SPRZEDAJ",
+    "AUDJPY=X": "CZEKAJ NA STREFĘ",
     "AUDUSD=X": "CZEKAJ NA STREFĘ",
     "CADJPY=X": "NIC",
-    "CHFJPY=X": "ZAMKNIJ CZĘŚĆ",
+    "CHFJPY=X": "NIC",
     "EURJPY=X": "NIC",
     "EURUSD=X": "NIC",
     "GBPJPY=X": "NIC",
     "GBPUSD=X": "CZEKAJ NA H4",
     "NZDJPY=X": "NIC",
     "NZDUSD=X": "NIC",
-    "USDCAD=X": "ZAMKNIJ CZĘŚĆ",
-    "USDCHF=X": "ZAMKNIJ CZĘŚĆ",
+    "USDCAD=X": "NIC",
+    "USDCHF=X": "NIC",
     "USDJPY=X": "NIC"
   }
 }

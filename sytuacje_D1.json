@@ -31,10 +31,10 @@
     {
       "symbol": "AUDJPY=X",
       "kierunek": "spadek",
-      "akcja": "SPRZEDAJ",
-      "zlecenie": "SELL – rynkowe",
-      "cena": 105.26899719238281,
-      "sl": 106.78392492021833,
+      "akcja": "CZEKAJ NA STREFĘ",
+      "zlecenie": "SELL LIMIT",
+      "cena": 106.97100067138672,
+      "sl": 107.98092923845563,
       "tp1": 102.76899719238281,
       "od_swiecy": "2026-12-11T00:00:00Z",
       "ost_swieca": "2026-12-11T00:00:00Z",
@@ -53,7 +53,34 @@
       ],
       "loty": 0.01,
       "wejscie_h4": "2026-12-13T18:07:28.224652203+01:00"
+    },
+    {
+      "symbol": "GBPUSD=X",
+      "kierunek": "spadek",
+      "akcja": "CZEKAJ NA H4",
+      "zlecenie": "—",
+      "cena": 1.2920564413070679,
+      "sl": 1.3098186722823553,
+      "tp1": 1.263301968574524,
+      "od_swiecy": "2026-12-11T00:00:00Z",
+      "ost_swieca": "2026-12-11T00:00:00Z",
+      "wykryto": "2026-12-13T19:49:48.471681542+01:00",
+      "stan": "aktywna",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: brak sygnału wejścia, wykres 4h nie potwierdza",
+      "makro": "wt 15.12 08:00 stopa bezrobocia (GBP); wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
+      "tp": [
+        1.263301968574524,
+        1.2489914894104004,
+        1.2335892915725708
+      ],
+      "tp_nazwy": [
+        "2V/NT",
+        "3V/N",
+        "E"
+      ],
+      "wejscie_h4": "0001-01-01T00:00:00Z"
     }
   ],
-  "ostatnia_nowa": "2026-12-13T18:07:28.374013718+01:00"
+  "ostatnia_nowa": "2026-12-13T19:49:48.471681542+01:00"
 }
