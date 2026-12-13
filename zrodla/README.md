@@ -1,4 +1,4 @@
-# Źródła skanera (wersja 5.3)
+# Źródła skanera (wersja 5.4)
 
 Go, tylko biblioteka standardowa. Plik binarny `skaner` w katalogu głównym repozytorium jest budowany z tych źródeł.
 

@@ -43,7 +43,7 @@ import (
 	_ "time/tzdata" // strefy czasowe wbudowane w program (Windows ich nie ma)
 )
 
-const wersja = "5.3"
+const wersja = "5.4"
 
 // liczby podstawowe Hosody (PWN) wg instrukcji Ichimoku waves meter
 var kihonSuchi = []int{9, 17, 26, 33, 42, 65, 76, 129, 172, 226}
@@ -1444,6 +1444,11 @@ func skanuj(cfg Konfig, baza, csvDir string) (string, error) {
 	ic := cfg.Ichimoku
 	kursy := noweKursy(cfg, csvDir)
 	daneSym := map[string][]Swieca{}
+	pivSym := map[string][]Pivot{} // do ponownego rysowania wykresu z poziomami decyzji
+	ileWyk := cfg.WykresSesje
+	if ileWyk < 40 {
+		ileWyk = 120
+	}
 	for _, grupa := range kolejnoscGrup(cfg) {
 		for _, sym := range cfg.Instrumenty[grupa] {
 			dane, zrodlo, err := pobierzDane(sym, cfg, csvDir, time.Now())
@@ -1471,6 +1476,7 @@ func skanuj(cfg Konfig, baza, csvDir string) (string, error) {
 			}
 			wy.Zrodlo = zrodlo
 			daneSym[sym] = dane
+			pivSym[sym] = piv
 			kursy.dodaj(sym, wy.Zamkniecie)
 			if !jestH4() && cfg.PotwierdzenieH4 {
 				if h, err := analizaH4(sym, grupa, cfg, csvDir, time.Now()); err == nil {
@@ -1501,9 +1507,15 @@ func skanuj(cfg Konfig, baza, csvDir string) (string, error) {
 	for i := range wyniki {
 		w := &wyniki[i]
 		wgSym[w.Symbol] = w
+		w.Decyzja = decyzja(w, cfg) // najpierw decyzja – lista kontrolna korzysta z jej poziomów (wejście z H4)
 		w.Scen = scenariusze(w, cfg, mSil)
-		w.Decyzja = decyzja(w, cfg)
 		wielkoscPozycji(&w.Decyzja, w.Symbol, cfgLot, kursy)
+		// wejście z H4: wykres pokazuje te same poziomy co karta i zlecenie (nie plan D1)
+		if d := w.Decyzja; cfg.Wykresy && d.Poziomy && strings.Contains(d.Zrodlo, "H4") && w.wyk != nil {
+			kopia := *w
+			kopia.Plan.Jest, kopia.Plan.Wejscie, kopia.Plan.SL, kopia.Plan.TP = true, d.Cena, d.SL, d.TP
+			w.SVG = rysujSVG(&kopia, w.wyk, pivSym[w.Symbol], ileWyk)
+		}
 		d := &w.Decyzja
 		if best, ok := scenDlaDecyzji(w); ok && d.Akcja != "NIC" && d.Akcja != "ZAMKNIJ CZĘŚĆ" {
 			d.Scen = fmt.Sprintf(" · %s %d/%d", best.Nazwa, best.Spelnione, best.Wszystkie)
@@ -1528,6 +1540,7 @@ func skanuj(cfg Konfig, baza, csvDir string) (string, error) {
 			}
 		}
 	}
+	bezPozycjiDoZamkniecia(wyniki, baza)
 	ostatnieWyniki = wyniki
 	// dziennik sygnałów i zdarzenia do powiadomień
 	var zdarzenia []string
@@ -1983,5 +1996,31 @@ func main() {
 			otworz(plik)
 		}
 		pauza()
+	}
+}
+
+// „ZAMKNIJ CZĘŚĆ” ma sens tylko przy otwartej pozycji w kierunku fali (Twojej albo sygnału z dziennika).
+// Bez pozycji para dostaje „NIC” z wyjaśnieniem, że nowej pozycji nie należy otwierać.
+func bezPozycjiDoZamkniecia(wyniki []Wynik, baza string) {
+	dz := wczytajDziennik(baza)
+	moje := wczytajTransakcje(baza)
+	for i := range wyniki {
+		w := &wyniki[i]
+		d := &w.Decyzja
+		if d.Akcja != "ZAMKNIJ CZĘŚĆ" {
+			continue
+		}
+		jest := false
+		if p := dz.otwarta(w.Symbol); p != nil && !p.Oczekuje && !przeciwny(p.Kier, d.Kier) {
+			jest = true
+		}
+		if t := moje.otwarta(w.Symbol); t != nil && (d.Kier == "" || t.Kier == d.Kier) {
+			jest = true
+		}
+		if jest {
+			continue
+		}
+		d.Akcja, d.Zlecenie, d.Wazna = "NIC", "—", false
+		d.Uwaga = "cel osiągnięty w czasie zmiany – fala może się kończyć; nowej pozycji nie otwieraj (brak otwartej pozycji do zamknięcia)"
 	}
 }

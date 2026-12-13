@@ -81,7 +81,12 @@ jobs:
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git commit -q -m "Skan $IV $(date -u +%Y-%m-%d_%H%M)" || echo "Bez zmian"
-          git push
+          # gdy w międzyczasie ktoś zmienił repozytorium (np. config.json w przeglądarce) – dociągnij i spróbuj ponownie
+          for proba in 1 2 3; do
+            git push && break
+            echo "Push odrzucony – próba $proba: pull --rebase"
+            git pull --rebase --autostash -X theirs origin "${GITHUB_REF_NAME:-main}" || { git rebase --abort; sleep 5; }
+          done
 
       - name: Wideo tygodnia (prywatne, na Telegram)
         if: env.IV == 'TYDZIEN' || env.IV == 'WIDEO'

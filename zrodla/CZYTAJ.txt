@@ -61,6 +61,19 @@ Skany bez otwierania okna:
     działają nawet po ponownym uruchomieniu komputera, bez okna.
 
 
+NOWOŚCI W WERSJI 5.4 – POPRAWKI SPÓJNOŚCI
+- Sygnał D1 „CZEKAJ NA H4” trafia do rejestru tygodnia: widać go w Planie tygodnia,
+  a gdy H4 potwierdzi, przychodzi „WEJDŹ TERAZ”.
+- Wejście z H4 (gdy D1 każe czekać) tylko po zakończonej korekcie i wybiciu punktu B na H4.
+  Sama zgodność trendu na H4 potwierdza kierunek, ale nie jest momentem wejścia.
+- Gdy wejście wyznacza H4, wykres i lista kontrolna pokazują te same poziomy co karta i zlecenie.
+- Dziennik sygnałów: zlecenia oczekujące mają cele wg reguły głębokości korekty (jak karta);
+  zlecenie jest anulowane, gdy plan przestaje być aktualny (NIC, ZAMKNIJ CZĘŚĆ, kierunek przeciwny).
+- „ZAMKNIJ CZĘŚĆ” tylko przy otwartej pozycji (Twojej albo z dziennika); bez pozycji – „NIC”
+  z uwagą, że nowej pozycji nie należy otwierać.
+- Wersja internetowa: raport H4 nie prowadzi własnego dziennika – H4 tylko potwierdza D1.
+
+
 NOWOŚCI W WERSJI 5.3 – HANDEL Z TELEGRAMA, KALENDARZ, POPRAWKI METODY
 ======================================================================
 

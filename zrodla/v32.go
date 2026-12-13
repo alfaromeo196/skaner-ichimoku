@@ -111,7 +111,13 @@ func dodajDoDziennika(dz *Dziennik, wyniki []Wynik, cfg Konfig) []string {
 			case limit && (przeciwny(istn.Kier, d.Kier) || math.Abs(istn.Wejscie-d.Cena) > rozmiarPipsa(w.Symbol)/2):
 				zd = append(zd, istn.anuluj("zastąpione nowym zleceniem", w.Data))
 				istn = nil
+			case d.Akcja == "NIC" || d.Akcja == "ZAMKNIJ CZĘŚĆ" || (d.Kier != "" && przeciwny(istn.Kier, d.Kier)):
+				zd = append(zd, istn.anuluj("plan nieaktualny – decyzja: "+strings.ToLower(d.Akcja), w.Data))
+				istn = nil
 			}
+		}
+		if istn != nil && istn.Oczekuje {
+			odswiezCele(istn, w)
 		}
 		if istn != nil {
 			continue
@@ -525,4 +531,25 @@ func testZH4(cfg Konfig, csvDir string, kandReal []kandydat, dane map[string][]S
 	sz, _ := statystyka(symuluj(z, dane, maks, true))
 	return fmt.Sprintf("Okres z danymi H4: od %s (dane godzinowe Yahoo sięgają ok. 2 lat). Potwierdzenie H4 sprawdzane jak w skanie: korekta na H4 zakończona i wybicie B w kierunku D1 albo zgodny trend i Ichimoku H4.",
 		od.Format("2006-01-02")), sb, sz
+}
+
+// zlecenie oczekujące w dzienniku dostaje cele z bieżącego układu fal – z tą samą regułą głębokości
+// korekty (Kei, rozdz. 5.7) co karta, żeby Wyniki mierzyły ten sam plan, który pokazuje skaner
+func odswiezCele(p *Pozycja, w *Wynik) {
+	c := w.Cena
+	if c.Uklad != "A-B-C" || c.Kier != p.Kier || c.Cele == nil {
+		return
+	}
+	tp := celePrzed(c.Cele, p.Wejscie, p.SL, p.Kier, &w.IWM)
+	if len(tp) == 0 {
+		return
+	}
+	p.TP, p.TPNazwy = nil, nil
+	for i, t := range tp {
+		if i >= 2 {
+			break
+		}
+		p.TP = append(p.TP, t.Cena)
+		p.TPNazwy = append(p.TPNazwy, t.Nazwa)
+	}
 }

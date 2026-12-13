@@ -388,6 +388,9 @@ func scenariusze(wy *Wynik, cfg Konfig, sily map[string]float64) []Scenariusz {
 	if wy.Plan.Jest && len(wy.Plan.TP) > 0 {
 		rr = wy.Plan.TP[0].RR
 	}
+	if d := wy.Decyzja; d.Poziomy && len(d.TP) > 0 && strings.Contains(d.Zrodlo, "H4") {
+		rr = d.TP[0].RR // wejście z H4: ten sam plan co w karcie i w zleceniu
+	}
 	rrOK := rr >= cfg.MinRR
 	falaOK := !wy.Fale.Sandan && !wy.IWM.Warunki.Pewna
 	rs, jestSila := roznicaSil(wy.Symbol, kier, sily)

@@ -97,7 +97,12 @@ func potwierdzenieH4(d1 *Wynik, h *Wynik, cfg Konfig) PotwH4 {
 	if r.Stan != "potwierdza" {
 		return r
 	}
-	// wejście z H4 tylko w sytuacjach, w których D1 każe czekać
+	// wejście z H4 tylko w sytuacjach, w których D1 każe czekać – i tylko po zakończonej korekcie
+	// z wybiciem punktu B na H4 (fala N na H4). Sama zgodność trendu i linii nie jest momentem wejścia.
+	if !zgodneABC {
+		r.Opis += "; na wejście z H4 czekaj na koniec korekty i wybicie punktu B na H4"
+		return r
+	}
 	p := d1.Plan
 	if !(p.Typ == "czekaj" || p.Typ == "po korekcie" || (p.Typ == "warunkowy" && float64(d1.Ich.Punkty)*z >= 3)) {
 		return r

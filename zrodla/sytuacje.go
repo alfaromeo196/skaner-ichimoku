@@ -116,7 +116,7 @@ func biezaceSytuacje(wyniki []Wynik, pozycje []Pozycja, cfg Konfig, sily map[str
 				continue
 			}
 			d := w.Decyzja
-			if ((d.Akcja == "KUP" || d.Akcja == "SPRZEDAJ") && d.Poziomy) || zLimitem(d) {
+			if ((d.Akcja == "KUP" || d.Akcja == "SPRZEDAJ") && d.Poziomy) || zLimitem(d) || czekaNaH4(d) {
 				s := nowa(w, "")
 				s.Rodzaj = "sygnał"
 				if br := ocenPomysl(w, sily).brakuje; len(br) > 0 {
@@ -132,7 +132,7 @@ func biezaceSytuacje(wyniki []Wynik, pozycje []Pozycja, cfg Konfig, sily map[str
 	for i := range wyniki {
 		w := &wyniki[i]
 		d := w.Decyzja
-		if ((d.Akcja == "KUP" || d.Akcja == "SPRZEDAJ") && d.Poziomy) || zLimitem(d) {
+		if ((d.Akcja == "KUP" || d.Akcja == "SPRZEDAJ") && d.Poziomy) || zLimitem(d) || czekaNaH4(d) {
 			s := nowa(w, "")
 			s.Rodzaj = "sygnał"
 			out = append(out, s)
@@ -210,6 +210,8 @@ func opisSytuacji(s Sytuacja) string {
 	t := fmt.Sprintf("%s %s", strings.TrimSuffix(s.Symbol, "=X"), akcjaKier(s.Kier))
 	if strings.Contains(s.Zlecenie, "LIMIT") {
 		t += fmt.Sprintf(" – %s %s", s.Zlecenie, f5(s.Cena))
+	} else if s.Akcja == "CZEKAJ NA H4" {
+		t += fmt.Sprintf(" – czeka na potwierdzenie H4 (zamknięcie D1 %s)", f5(s.Cena))
 	} else {
 		t += " – przy otwarciu"
 	}
@@ -302,3 +304,9 @@ table.syt-t tr.nieakt td{color:#8a93a0}
 .rz-p,.rz-s{display:inline-block;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:600}
 .rz-p{background:#1f8a5b;color:#fff}.rz-s{background:#e3e7ee;color:#2b3340}
 `
+
+// sygnał D1 z poziomami, który czeka tylko na potwierdzenie z H4 – trafia do rejestru,
+// żeby skan H4 mógł wysłać „WEJDŹ TERAZ”, a plan tygodnia go pokazywał
+func czekaNaH4(d Decyzja) bool {
+	return d.Akcja == "CZEKAJ NA H4" && d.Poziomy
+}
