@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ichimoku Start</title>
+<style>
+/* Okno „Ichimoku Start”: pasek z jednym przyciskiem, pod nim raport z parami walut. */
+:root{--ink:#14181f;--bg:#f3f5f8;--zie:#1f8a5b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-rows:auto auto 1fr;overflow:hidden}
+[hidden]{display:none!important}
+button,a{font:inherit}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}
+.logo small{font-weight:400;color:#9aa4b2;font-size:13px}
+.btn{border:0;border-radius:10px;padding:9px 18px;min-height:42px;font-weight:600;background:#262c36;color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:#323a46}
+.btn.glow{background:var(--zie)}.btn.glow:hover{background:#1a774e}
+.btn:disabled{opacity:.55;cursor:wait}
+.sp{flex:1}
+#status{font-size:13.5px;color:#c5ccd6;text-align:right}
+#status b{color:#fff;font-weight:600}
+.pasek{height:3px;background:#262c36}
+.pasek i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f8a5b,#2f6fd6);transition:width .4s}
+main{position:relative;min-height:0}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.pusto{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:12px;padding:24px;color:#5d6675}
+.pusto h1{margin:0;font-size:30px;color:var(--ink)}
+.pusto .btn{justify-self:center;font-size:17px;padding:12px 26px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;display:none;z-index:9}
+.toast.on{display:block}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 20 C8 9 12 22 17 13 S25 6 28 9 L28 18 C24 15 21 25 16 22 S7 26 2 26Z" fill="#1f8a5b" opacity=".85"/><path d="M2 17 L9 12 L14 15 L20 7 L28 5" fill="none" stroke="#5b9cff" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Ichimoku Start <small>v{{WERSJA}}</small></span>
+  </div>
+  <button class="btn glow" id="bSkan">Odśwież dane</button>
+  <a class="btn" href="/pomoc" target="_blank" rel="noopener">Jak to czytać</a>
+  <span class="sp"></span>
+  <div id="status">Łączenie…</div>
+  <button class="btn" id="bKoniec">Zamknij</button>
+</header>
+<div class="pasek"><i id="postep"></i></div>
+<main>
+  <iframe id="ramka" title="Analiza par walut" hidden></iframe>
+  <div class="pusto" id="pusto">
+    <h1 id="pustoT">Jeszcze nie ma analizy</h1>
+    <p id="pustoP">Kliknij „Odśwież dane” – program pobierze notowania 13 par walut i policzy fale. Trwa to 1–2 minuty.</p>
+    <button class="btn glow" id="bSkan2">Odśwież dane</button>
+  </div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const TOKEN = '{{TOKEN}}';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let stan = null, timer = null, ostKoniec = null, zamkniety = false;
+async function api(sciezka, dane) {
+  const o = { headers: { 'X-Token': TOKEN } };
+  if (dane !== undefined) { o.method = 'POST'; o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(dane); }
+  const r = await fetch(sciezka, o);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.blad || ('błąd ' + r.status));
+  return j;
+}
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 4000); }
+const godz = d => new Date(d).toLocaleString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+function pokaz(url) {
+  const f = $('ramka');
+  if (url) { if (f.dataset.u !== url) { f.src = url + '?t=' + Date.now(); f.dataset.u = url; } f.hidden = false; $('pusto').hidden = true; }
+}
+function rysuj() {
+  const z = stan.zadanie, trwa = z.trwa;
+  $('bSkan').disabled = $('bSkan2').disabled = trwa;
+  const ost = (stan.raporty || []).find(r => r.rodzaj === 'skan' && r.interwal === 'D1');
+  if (trwa) {
+    $('status').innerHTML = `<b>Pobieram notowania i liczę…</b><br>${Math.min(z.gotowe, z.wszystkie)} z ${z.wszystkie} par`;
+    $('postep').style.width = (z.wszystkie ? Math.min(98, 4 + 94 * z.gotowe / z.wszystkie) : 30) + '%';
+    if (!ost) { $('pustoT').textContent = 'Pobieram notowania…'; $('pustoP').textContent = 'Zwykle 1–2 minuty. Analiza pokaże się tu sama.'; $('bSkan2').hidden = true; }
+  } else {
+    $('postep').style.width = '0';
+    $('status').innerHTML = z.blad ? `<b style="color:#ff9b91">Nie udało się: ${esc(z.blad)}</b>` : (ost ? `<b>Dane z:</b> ${esc(godz(ost.czas))}` : '<b>Gotowy</b>');
+    $('bSkan2').hidden = false;
+  }
+  if (ostKoniec === null && trwa) ostKoniec = '';
+  const nowy = !trwa && z.koniec && !z.koniec.startsWith('0001') && ostKoniec !== null && z.koniec !== ostKoniec;
+  if (!trwa) ostKoniec = z.koniec || '';
+  if (nowy) { if (z.blad) toast('Nie udało się pobrać danych: ' + z.blad); else { toast('Analiza gotowa.'); if (z.url) { $('ramka').dataset.u = ''; pokaz(z.url); } } }
+  else if (ost && $('ramka').hidden) pokaz(ost.url);
+}
+async function odswiez() {
+  clearTimeout(timer);
+  try { stan = await api('/api/stan'); rysuj(); }
+  catch (e) { $('status').innerHTML = '<b style="color:#ff9b91">Brak połączenia z programem</b><br>Kliknij ikonę „Ichimoku Start” jeszcze raz.'; }
+  timer = setTimeout(odswiez, stan && stan.zadanie.trwa ? 1200 : 6000);
+}
+async function skan() { try { await api('/api/uruchom', { rodzaj: 'skan', interwal: 'D1' }); odswiez(); } catch (e) { toast(e.message); } }
+$('bSkan').onclick = $('bSkan2').onclick = skan;
+$('bKoniec').onclick = async () => {
+  zamkniety = true;
+  try { await api('/api/koniec', {}); } catch (e) {}
+  document.body.innerHTML = '<div style="display:grid;place-content:center;height:100vh;text-align:center;font:18px system-ui;grid-row:1/-1">Program zamknięty.<br><small style="color:#5d6675">Aby wrócić, kliknij ikonę „Ichimoku Start”.</small></div>';
+  setTimeout(() => window.close(), 800);
+};
+window.addEventListener('pagehide', () => { if (!zamkniety) { try { navigator.sendBeacon('/api/zamknieto?t=' + TOKEN); } catch (e) {} } });
+odswiez();
+}
+</script>
+</body>
+</html>

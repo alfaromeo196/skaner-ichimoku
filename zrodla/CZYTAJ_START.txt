@@ -1,0 +1,82 @@
+ICHIMOKU START – PODSTAWY METODY ICHIMOKU DLA POCZĄTKUJĄCYCH
+============================================================
+
+Program do nauki. Pokazuje tylko cztery podstawowe rzeczy z metody
+Ichimoku (wg „Ichimoku Basic Theories” – Kei oraz instrukcji Ichimoku
+Waves Meter). Nie daje sygnałów kupna ani sprzedaży i nie jest poradą
+inwestycyjną. Najpierw ćwicz na rachunku demo.
+
+
+JAK ZACZĄĆ
+----------
+1. Rozpakuj ZIP (prawy przycisk → „Wyodrębnij wszystkie”).
+2. Kliknij dwukrotnie IchimokuStart.exe. Gdy Windows ostrzeże:
+   „Więcej informacji” → „Uruchom mimo to”.
+3. Na pytanie „Zainstalować?” kliknij „Tak”. Na pulpicie pojawi się
+   ikona „Ichimoku Start”. Od teraz klikasz tylko ją.
+
+Po otwarciu program sam pobiera notowania 13 par walut, jeśli od
+ostatniego razu zamknęła się nowa świeca dzienna (od poniedziałku do
+piątku ok. 23:00 czasu polskiego – świeca kończy się o 17:00 w Nowym
+Jorku). Przycisk „Odśwież dane” robi to na żądanie.
+Zamknięcie okna kończy program.
+
+
+CO WIDZISZ
+----------
+U góry – przyciski 13 par. Strzałka mówi o kierunku fali (↑ wzrost,
+↓ spadek, → bez kierunku), a „zmiana za N” – za ile świec wypada
+najbliższy dzień zmiany. Fioletowe „zmiana!” = dziś albo jutro.
+
+Po wybraniu pary: wykres i cztery punkty obok.
+
+1. FALE A-B-C
+   Rynek porusza się falami. Podstawowa to fala N: ruch A→B,
+   korekta B→C i znów ruch C→D w tę samą stronę.
+   Na wykresie: niebieska linia = ruch A→B, pomarańczowa = korekta B→C,
+   kółka A, B, C. Szare C = korekta jeszcze trwa, C może się przesunąć.
+   Korekta „głęboka” cofnęła ponad połowę ruchu A→B, „płytka” – mniej.
+
+2. DOKĄD MOŻE DOJŚĆ CENA (zasięgi V, N, E, NT)
+     V  = B + (B − C)
+     N  = C + (B − A)
+     E  = B + (B − A)
+     NT = C + (C − A)   (tylko gdy wypada za punktem B)
+   Turkusowe linie na wykresie. „Pierwszy cel” jest wyróżniony:
+   przy głębokiej korekcie to V, przy płytkiej – NT, N lub E.
+   ✔ = cena już tam doszła. Przy zasięgu cena często staje lub zawraca.
+
+3. ZASIĘGI NAWYKOWE I PRZECZĄCE
+   Para ma swoje „zwyczaje” – podobne długości ruchów.
+   ZN (brązowe) – dawny ruch w tę samą stronę, odmierzony od C.
+   ZP (różowe)  – dawny ruch w przeciwną stronę, przeniesiony na obecny.
+   Gdy ZN/ZP wypada blisko V/N/E/NT, to miejsce jest szczególnie ważne.
+
+4. DZIEŃ ZMIANY (Henka-Bi)
+   Dzień, w którym ruch często się odwraca albo przyspiesza. Liczony
+   z liczb Hosody (9, 17, 26…), powtarzających się odstępów między
+   szczytami i dołkami oraz linii T (czas C→D równy czasowi A→B itd.).
+   Fioletowe pionowe linie na wykresie. Dzień zmiany mówi KIEDY uważać,
+   nie W KTÓRĄ STRONĘ pójdzie cena.
+
+Nad wykresem możesz wyłączać warstwy i włączyć chmurę Ichimoku.
+
+
+JAK Z TEGO KORZYSTAĆ (ćwiczenie)
+--------------------------------
+1. Kierunek: czy jest fala ↑ lub ↓? Jeśli →, nic nie rób.
+2. Cena: gdzie jest pierwszy cel i ile pips do niego zostało?
+3. Czas: kiedy jest najbliższy dzień zmiany?
+4. Obserwuj: czy cena dochodzi do zasięgu w okolicy dnia zmiany?
+   Według Hosody to typowe miejsce końca ruchu.
+Zapisuj swoje obserwacje i porównuj je po kilku dniach z wykresem.
+
+
+WAŻNE
+-----
+- Dane: Yahoo Finance (świece dzienne zamykane o 17:00 w Nowym Jorku,
+  jak u większości brokerów FX). Mogą się nieznacznie różnić od
+  wykresu u Twojego brokera.
+- Program nie składa zleceń i niczego nie poleca.
+- Pełną wersję z kartą decyzji, wielkością pozycji, dziennikiem
+  i Telegramem ma „Skaner Ichimoku”.

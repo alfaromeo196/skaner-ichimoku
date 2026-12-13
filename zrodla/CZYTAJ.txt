@@ -1,0 +1,660 @@
+﻿SKANER ICHIMOKU 4.4 – 13 GŁÓWNYCH PAR FX (D1 / H4)
+==================================================
+
+Program do użytku osobistego. Analizuje wykresy po zamknięciu świecy
+metodą Ichimoku (fale, czas, cena) i podpowiada, co zrobić. NIE składa
+zleceń i nie jest rekomendacją inwestycyjną.
+
+
+JAK ZACZĄĆ
+----------
+1. Pobierz plik SkanerIchimoku.exe (jeden plik, bez rozpakowywania).
+2. Kliknij go dwukrotnie.
+   - Jeśli Windows pokaże „System Windows ochronił ten komputer”:
+     kliknij „Więcej informacji”, potem „Uruchom mimo to”
+     (program nie ma płatnego podpisu cyfrowego wydawcy).
+3. Na pytanie „Zainstalować Skaner Ichimoku?” kliknij „Tak”.
+   Program zapisze się w folderze
+       %LOCALAPPDATA%\SkanerIchimoku
+   i doda ikonę „Skaner Ichimoku” na pulpicie i w menu Start.
+4. Od teraz wystarczy kliknąć ikonę na pulpicie.
+
+Po kliknięciu ikony otwiera się okno skanera. Jeśli od ostatniego skanu
+zamknęła się nowa świeca, program sam pobiera dane i liczy (1–2 minuty),
+a raport pojawia się w oknie. Zamknięcie okna kończy program.
+Drugie kliknięcie ikony, gdy program działa, otwiera jego okno.
+
+Aktualizacja: pobierz nowy SkanerIchimoku.exe i kliknij go dwukrotnie –
+program zapyta „Zaktualizować?”. Ustawienia, dziennik sygnałów, token
+Telegrama i raporty zostają. Zadania Harmonogramu Windows są
+przestawiane na nowe miejsce programu automatycznie.
+
+Przenoszenie ze starej wersji (3.x): skopiuj nowy SkanerIchimoku.exe do
+folderu starej wersji i tam kliknij go dwukrotnie – instalator przeniesie
+config.json, dzienniki, token i raporty.
+
+Usunięcie programu: zamknij skaner, usuń folder %LOCALAPPDATA%\SkanerIchimoku
+oraz ikony z pulpitu i menu Start; w Ustawieniach usuń zadania D1/H4.
+
+Jeśli Windows Defender usunie plik albo zgłosi zagrożenie: Zabezpieczenia
+Windows → Ochrona przed wirusami i zagrożeniami → Historia ochrony →
+wpis SkanerIchimoku.exe → Akcje → Przywróć. To częsty fałszywy alarm
+dla nowych, niepodpisanych programów.
+
+
+OKNO SKANERA
+------------
+  D1 · dzienny / H4 · 4 godziny   wybór interwału
+  Skanuj                          skan teraz
+  Test wsteczny                   reguły skanera na historii
+  Ustawienia                      kapitał i ryzyko, progi, potwierdzenie H4,
+                                  dane, skan po otwarciu, skany w tle,
+                                  Harmonogram Windows, Telegram
+  Pomoc                           ta instrukcja
+  lista po lewej                  wcześniejsze raporty
+  Dziennik pracy (na dole)        co program właśnie robi
+
+Skany bez otwierania okna:
+  - „Skanuj D1/H4 automatycznie w tle” (Ustawienia) – program zostaje
+    w tle po zamknięciu okna i skanuje o ustalonej porze;
+  - albo zadania Harmonogramu Windows (Ustawienia → Dodaj zadanie D1/H4) –
+    działają nawet po ponownym uruchomieniu komputera, bez okna.
+
+
+NOWOŚCI W WERSJI 5.3 – HANDEL Z TELEGRAMA, KALENDARZ, POPRAWKI METODY
+======================================================================
+
+Na komputerze:
+- Kalendarz makro (Forex Factory): w planie tygodnia lista ważnych
+  publikacji; przy sygnale ostrzeżenie, gdy publikacja dla waluty pary
+  wypada w ciągu 24–48 h; w trybie początkującego wejście wstrzymane
+  na 24 h przed publikacją.
+- Cele wg głębokości korekty (Kei, rozdz. 5.7): po płytkiej korekcie
+  (< 50%) cel V odpada, po głębokiej – NT odpada.
+- Box Range: konsolidacja jest wykrywana; sygnał w boksie traci punkty
+  („czekaj na wybicie”), wybicie w kierunku trendu dostaje punkt.
+- Zasięgi ZN/ZP liczone także od punktu A (zbieżność z celami).
+- Czas ważniejszy: dzień zmiany przy świeżym punkcie C dodaje punkt.
+
+Tylko w wersji internetowej (GitHub):
+- „✅ WEJDŹ TERAZ” – jedna wiadomość, gdy sytuacja D1 dostaje
+  potwierdzenie z H4, z gotowym zleceniem (wejście, stop, TP, lot).
+- Komendy do bota: /wszedlem EURUSD, /wyszedlem EURUSD 1.0790,
+  /stop EURUSD 1.0870, /pozycje, /pomoc.
+- Prowadzenie pozycji: TP1 (zamknij połowę, stop na wejście), stop, TP2,
+  dzień zmiany, zamknięcie D1 za chmurą, 26 sesji bez TP1.
+- Zakładka „Wyniki” i niedzielne podsumowanie tygodnia.
+Powiadomienia Telegram z aplikacji na komputerze najlepiej wyłączyć
+(Ustawienia → „Wysyłaj powiadomienia o zmianach”), żeby nie dublowały
+wiadomości z GitHuba.
+
+
+NOWOŚCI W WERSJI 5.2 – SYGNAŁY D1 I H4
+======================================
+
+- Tabela „Sytuacje do handlu w tym tygodniu” pokazuje teraz dwa rodzaje:
+  pomysł – spełnia wszystkie warunki dla początkującego,
+  sygnał – KUP/SPRZEDAJ na D1 na dowolnej z 13 par; pod spodem lista
+  warunków pomysłu, których brakuje. Sygnał to większe ryzyko.
+- Telegram i okienko Windows informują o nowym pomyśle i o nowym sygnale.
+  Gdy sygnał zacznie spełniać wszystkie warunki, przyjdzie drugie
+  powiadomienie – „Nowy pomysł D1”.
+- Wersja internetowa (GitHub) skanuje też H4 – po zamknięciu każdej
+  świecy 4h – i pokazuje raport w zakładce „H4”. Telegram przy każdej
+  zmianie sygnału H4. Strona otwiera się w widoku „Pełny”.
+
+
+NOWOŚCI W WERSJI 5.1 – SYTUACJE W CIĄGU TYGODNIA
+=================================================
+
+Plan tygodnia powstaje w poniedziałek, ale okazja na D1 może pojawić
+się w każdy dzień. Skaner prowadzi teraz rejestr sytuacji tygodnia
+(plik sytuacje_D1.json).
+
+Co się dzieje po każdym skanie:
+- Jeśli pojawiła się nowa sytuacja do handlu, na górze raportu i planu
+  tygodnia jest zielona ramka „Nowa sytuacja do handlu (D1)”.
+- Tabela „Sytuacje do handlu w tym tygodniu” pokazuje każdą sytuację
+  z bieżącego tygodnia: kiedy się pojawiła i czy jest jeszcze aktualna.
+  NOWA – pojawiła się po ostatniej świecy dziennej.
+  aktywna – nadal spełnia warunki, poziomy są odświeżane.
+  nieaktualna od … – przestała spełniać warunki; obok powód.
+- Panel sam otwiera okno „Plan tygodnia” i pokazuje komunikat.
+- Przy skanie w tle (Harmonogram) wyskakuje okienko Windows.
+  Wyłączysz je w Ustawienia → „Okienko przy nowej sytuacji”.
+- Jeśli masz Telegram, dostaniesz wiadomość „Nowa sytuacja D1”.
+
+Ważne: żeby to działało w środku tygodnia, skan musi iść codziennie
+po zamknięciu świecy D1 (po 23:00 czasu polskiego). Ustaw to w
+Ustawieniach → „Harmonogram D1” albo korzystaj z wersji na GitHubie,
+która skanuje sama od poniedziałku do piątku.
+Sytuacja aktywna przechodzi na następny tydzień. Nieaktualne znikają
+w poniedziałek.
+
+
+NOWOŚCI W WERSJI 4.4 – TRYB POCZĄTKUJĄCY
+---------------------------------------
+Włączony domyślnie (Ustawienia → Tryb → „Tryb początkujący”).
+
+- „Pomysł na ten tydzień”: najwyżej 2 pomysły, tylko z Twoich par
+  (domyślnie EURUSD, GBPUSD, USDJPY, AUDUSD – zmienisz w Ustawieniach,
+  od 1 do 6 par). Para trafia do pomysłów tylko, gdy spełnia wszystkie
+  ważne warunki:
+    - jest sygnał wejścia (od razu albo zleceniem oczekującym LIMIT),
+    - wykres 4h potwierdza kierunek,
+    - siła walut nie jest wyraźnie przeciw,
+    - trend nie jest dojrzały (brak 3 fal N – Sandan),
+    - fala nie wygląda na zakończoną,
+    - pierwszy cel co najmniej 1,5 raza dalej niż stop,
+    - lista kontrolna scenariusza spełniona co najmniej w 3/4,
+    - przy Twoim kapitale da się otworzyć co najmniej minimalny lot.
+  Gdy nic nie spełnia warunków: „W tym tygodniu brak pomysłu” i para,
+  której jest najbliżej, z listą braków.
+- Każdy pomysł w złotówkach: „Jeśli zadziała stop: −X zł”, „Przy
+  pierwszym celu: +Y zł”, wielkość pozycji. Do tego kroki u brokera
+  (otwórz, ustaw Stop Loss, gdzie zamknąć połowę i przesunąć stop),
+  „Co może pójść źle” i „Kiedy sprawdzić” (dzień zmiany).
+- Ostrożne limity: ryzyko najwyżej 0,5% kapitału na transakcję (nawet
+  jeśli w ustawieniach jest więcej), najwyżej 2 otwarte pozycje, bez
+  dwóch pozycji w tę samą stronę na tej samej walucie.
+- „Twoje pary” – kierunek, najbliższy dzień zmiany i cel w jednej linii.
+- „Pamiętaj w tym tygodniu” – luka po weekendzie, okres świąteczny,
+  dane NFP w pierwszy piątek miesiąca, kalendarz ekonomiczny.
+- Okno skanera jest prostsze: bez przełącznika H4 i testu wstecznego.
+  Raport otwiera się w widoku „Początkujący”; przyciski „Prosty”
+  i „Pełny” pokazują pełną analizę wszystkich 13 par.
+- „Plan tygodnia” w trybie początkującym zaczyna się od pomysłu
+  tygodnia i obejmuje tylko Twoje pary.
+
+Uwaga dla małych rachunków: na wykresie dziennym stop bywa daleko
+(np. 300 pips na parach z jenem). Przy 10 000 zł i ryzyku 0,5% (50 zł)
+taka transakcja wymaga pozycji mniejszej niż 0,01 lota – program ją
+wtedy pomija („stop za daleko przy tym kapitale”). Niektórzy brokerzy
+pozwalają na mniejsze pozycje (np. 0,001 lota) – wtedy zmień „Minimalny
+lot” i „Krok lota” w Ustawieniach → Zaawansowane.
+
+
+NOWOŚCI W WERSJI 4.3 – PLAN TYGODNIA (D1)
+----------------------------------------
+Przycisk „Plan tygodnia” u góry okna. Okienko otwiera się samo raz
+w tygodniu (po pierwszym skanie D1 w nowym tygodniu), potem jest pod
+przyciskiem. Plan powstaje z ostatniego skanu D1:
+
+Ten tydzień (tydzień najbliższej świecy – po piątkowym skanie jest to
+już następny tydzień):
+  1. Wejścia na początek tygodnia – KUP/SPRZEDAJ z poziomami i lotami,
+     dni zmiany w tygodniu, kiedy sprawdzić pozycję.
+  2. Zlecenia oczekujące i alerty – BUY/SELL LIMIT z datą ważności
+     (czy wygasa w tym tygodniu), alerty w strefie, CZEKAJ NA H4.
+  3. Otwarte pozycje z dziennika – stop, proponowany stop, co zrobić.
+  Dni zmiany w tygodniu – tabelka pon–pt z parami, które mają znaczenie.
+
+Plany na następny tydzień:
+  - pary w korekcie w trendzie: strefa wejścia, unieważnienie i dzień
+    zmiany, w którym korekta może się skończyć (punkt C);
+  - gotowe układy A-B-C czekające na wybicie B: poziom B i cel;
+  - pary z prawie spełnioną listą kontrolną;
+  - pary blisko celu z dniem zmiany – czas na realizację, nie wejście;
+  - zlecenia LIMIT ważne także w następnym tygodniu;
+  oraz tabelka dni zmiany na następny tydzień.
+
+Plan zmienia się po każdym skanie – „następny tydzień” to lista par
+do obserwacji, nie gotowe zlecenia. Plan jest też w raporcie (pod kartą
+„Co dziś zrobić”) i w pliku raporty\RRRR-MM-DD\plan_tygodnia.html.
+
+
+NOWOŚCI W WERSJI 4.2 – PROŚCIEJ
+-------------------------------
+- Jedna karta „Co dziś zrobić” zamiast tabeli i osobnej sekcji list
+  kontrolnych. Przy każdej parze trzy pytania z książki Kei (rozdz. 7):
+    Kierunek – fale   wzrost / spadek / bez kierunku, linie Ichimoku,
+                      ostrzeżenie przy Sandan (trend dojrzały)
+    Kiedy – czas      najbliższy dzień zmiany (Henka-Bi, linie T)
+    Dokąd – cena      najbliższy cel (V/N/E/NT), odległość w pipsach
+  pod nimi jedna linijka zlecenia: cena, stop, TP1, wielkość pozycji.
+- Kliknięcie pary rozwija „Co zrobić”, czego brakuje, spełnione warunki,
+  wykres skanera, wykres H4 i TradingView. Pary z KUP/SPRZEDAJ są
+  rozwinięte od razu, pary bez działania – zwinięte na dole.
+- Ustawienia: na wierzchu kapitał, ryzyko, automatyczne skany i Telegram;
+  progi sygnałów, źródło danych i lot u brokera w sekcji „Zaawansowane”.
+
+
+NOWOŚCI W WERSJI 4.0
+--------------------
+- Program to aplikacja: jeden plik, instalacja jednym kliknięciem,
+  ikona na pulpicie, własne okno (bez paska przeglądarki), bez czarnego
+  okna konsoli.
+- Skan po otwarciu, gdy zamknęła się nowa świeca.
+- Pomoc wbudowana w program.
+
+
+NOWOŚCI W WERSJI 3.3 – LISTY KONTROLNE
+-------------------------------------
+Każda para w sekcji „Listy kontrolne” ma teraz:
+- „Co zrobić” – jedno zdanie: zlecenie z karty, ile warunków brakuje,
+  na jaki poziom ustawić alert cenowy i ewentualny scenariusz alternatywny;
+- „Czego brakuje” – przy każdym ✖ konkretny opis z poziomami cen
+  i odległością w pipsach (np. „Punkt B to 1.33834, zamknięcie 1.33523 –
+  czekaj na zamknięcie powyżej 1.33834, brakuje 31 pips”);
+- spełnione warunki do rozwinięcia;
+- wykres skanera (fale, A-B-C, plan), wykres H4 i przycisk TradingView.
+Lista jest dobrana do decyzji z karty: przy „CZEKAJ NA STREFĘ” pokazuje
+scenariusz korekty (punkt C), przy KUP/SPRZEDAJ – najlepiej pasujący.
+Opisy braków są też w pełnych listach w szczegółach instrumentu.
+
+
+NOWOŚCI W WERSJI 3.2
+--------------------
+Dziennik sygnałów
+- Zapisuje też zlecenia BUY/SELL LIMIT z „CZEKAJ NA STREFĘ”. Zlecenie
+  realizuje się, gdy cena dotknie poziomu wejścia (przy luce – po cenie
+  otwarcia). Jest anulowane po terminie ważności (najbliższa data zmiany,
+  co najmniej 3 świece), gdy korekta zamknie się za poziomem unieważnienia,
+  gdy pojawi się sygnał rynkowy albo nowe zlecenie na innym poziomie.
+- Wejście rynkowe liczone jest po otwarciu następnej świecy, nie po
+  zamknięciu świecy sygnału. Gdy otwarcie wypada już za stopem, transakcja
+  nie jest otwierana.
+- Luka przez stop: wyjście po cenie otwarcia, więc strata może być większa
+  niż 1R (jak w rzeczywistości, np. po weekendzie).
+- Od każdego wyniku odejmowany jest spread (tabela "spread_pips"
+  w config.json, w pipsach – ustaw wartości ze swojego rachunku).
+- Statystyki osobno dla wejść rynkowych i zleceń LIMIT.
+
+Test wsteczny
+- Historia każdej pary jest dzielona: pierwsze 70% to „uczenie” (na nim
+  porównuje się progi), ostatnie 30% to „sprawdzian”, którego nie używa się
+  do wyboru. Raport ocenia, czy najlepszy wariant utrzymał wynik na
+  sprawdzianie – jeśli nie, ustawienie jest dopasowane do przeszłości.
+- Sekcja „Obecne ustawienia”: decyzje karty KUP/SPRZEDAJ, osobno zlecenia
+  LIMIT, oraz porównanie bez i z wymogiem potwierdzenia H4 (dla okresu,
+  w którym są dane H4 – ok. 2 lata).
+- Te same zasady co dziennik: wejście po otwarciu, luki, spread, sygnał
+  przeciwny zamyka pozycję.
+
+Dłuższa historia D1
+- Przed danymi godzinowymi (ok. 2 lata) program dokleja starsze świece
+  dzienne Yahoo – domyślnie 10 lat ("historia_d1_lat", 0 = wyłączone).
+  Więcej zakończonych fal daje pewniejsze statystyki zasięgów ZN/ZP,
+  historii fal i test wsteczny. Ostatnie 2 lata zostają ze świec
+  zamykanych o 17:00 NY; starsza część ma granice dnia Yahoo.
+
+
+POPRAWKI W WERSJI 3.1
+---------------------
+- Powiadomienia Telegram tylko o zmianach także przy wyłączonym dzienniku
+  (wcześniej każdy skan wysyłał wszystkie decyzje od nowa).
+- Opcja „Yahoo – świece dzienne Yahoo” w panelu działa (wartość "yahoo_d1").
+- Każda para jest pobierana z Yahoo raz – D1 i potwierdzenie H4 korzystają
+  z tych samych danych. Skan jest ok. 2 razy szybszy.
+- Sygnał przeciwny do otwartej pozycji: w dzienniku pozycja jest zamykana
+  po cenie zamknięcia (wynik „sygnał przeciwny”), a rada przy pozycji
+  brzmi „SYGNAŁ PRZECIWNY – zamknij pozycję”. Tak samo liczy test wsteczny.
+- Dni bez notowań (25.12 i 1.01) nie są liczone przy datach Henka-Bi,
+  terminach T i w kalendarzu. Program sprawdza w historii, czy w te dni
+  były świece. Listę zmienisz w config.json: "dni_bez_notowan".
+- Token Telegrama wklejasz w panelu (Ustawienia → Powiadomienia Telegram).
+  Wiersz poleceń nie jest już potrzebny.
+
+
+NOWOŚCI W WERSJI 3.0
+--------------------
+6. Siła walut i ekspozycja. Ranking 8 walut (USD, EUR, GBP, JPY, CHF, CAD,
+   AUD, NZD) od −10 do +10, liczony z 13 par: ruch z 5 i 20 świec
+   w jednostkach ATR oraz układ Ichimoku. Raport podaje pary z największą
+   różnicą sił. W karcie decyzji: „zgodne z siłą walut” albo ostrzeżenie
+   „przeciw sile walut”.
+   Ekspozycja: ile otwartych sygnałów kupuje lub sprzedaje każdą walutę
+   i jakie jest łączne ryzyko. Dwie lub więcej pozycji w tę samą stronę
+   na jednej walucie (np. kupno EURJPY i GBPJPY = dwa razy sprzedany jen)
+   są podświetlone, z ostrzeżeniem o skumulowanym ryzyku.
+
+7. Prowadzenie pozycji. Dla każdego otwartego sygnału z dziennika:
+   - przed TP1: stop i cele bez zmian;
+   - po TP1: proponowany stop podąża za Kijun (Kijun − 0,5 ATR),
+     nigdy gorzej niż wejście;
+   - ostrzeżenia: zamknięcie po złej stronie Kijun, Chikou po złej
+     stronie ceny, wyjście ceny za chmurę (= zamknij), fala N zakończona,
+     jutro Henka-Bi lub termin T, zbliża się limit czasu.
+   Kolumna „Proponowany stop” i „Co zrobić” w Dzienniku sygnałów.
+   Uwaga: statystyki dziennika liczą prostą zasadę (połowa na TP1, reszta
+   na TP2 albo na wejściu), bez przesuwania stopu za Kijun.
+
+8. Trzy scenariusze z listami kontrolnymi:
+   Wybicie punktu B        kontynuacja fali N po korekcie
+   Kupno/sprzedaż korekty  wejście w punkcie C (Kijun, chmura, 50% fali)
+   Wybicie chmury          klasyczny sygnał linii Ichimoku
+   Każdy ma 7–9 warunków liczonych automatycznie (✔/✖), m.in. chmura,
+   Tenkan/Kijun, Chikou, zysk/ryzyko, Sandan, siła walut, potwierdzenie H4.
+   Karta decyzji pokazuje najlepiej pasujący scenariusz (np. „5/7”),
+   sekcja „Listy kontrolne” – jego listę dla par z działaniem,
+   a szczegóły instrumentu – wszystkie trzy listy.
+
+9. Kalendarz na 10 dni roboczych: daty Henka-Bi (HB), terminy T1–T4
+   i limity czasu otwartych sygnałów dla każdej pary. Najedź na znacznik,
+   żeby zobaczyć szczegóły. Raport wskazuje dzień z największą liczbą
+   dat zmiany. Kalendarz nie zawiera świąt ani danych makro (NFP, decyzje
+   banków centralnych) – sprawdź je w kalendarzu ekonomicznym.
+
+10. Widok prosty / pełny. Przyciski „Prosty” i „Pełny” na górze raportu.
+   Prosty: karta decyzji, listy kontrolne, siła walut, ekspozycja,
+   dziennik i kalendarz. Pełny: dodatkowo wszystkie analizy, wykresy
+   i szczegóły instrumentów. Widok na start ustawisz w panelu (Ustawienia)
+   albo w config.json: "tryb_raportu": "prosty" lub "pelny".
+   Przeglądarka pamięta ostatnio wybrany widok.
+
+
+NOWOŚCI W WERSJI 2.0
+--------------------
+1. „Co dziś zrobić” – karta decyzji na górze raportu. Jedna linia na parę:
+   KUP / SPRZEDAJ        wejście teraz (zlecenie rynkowe), z SL, TP1, TP2
+   CZEKAJ NA H4          D1 daje sygnał, ale wykres 4h jeszcze nie potwierdza
+   CZEKAJ NA STREFĘ      zlecenie oczekujące (BUY/SELL LIMIT) albo alert
+                         w strefie korekty
+   ZAMKNIJ CZĘŚĆ         tylko dla już otwartej pozycji – cel osiągnięty
+   NIC                   pary bez działania wypisane jednym wierszem
+   Przy każdej decyzji: do kiedy ważna (najbliższa data T lub Henka-Bi)
+   i kiedy ją unieważnić.
+
+2. Wielkość pozycji w lotach. Liczona tak, żeby strata na stopie wynosiła
+   ryzyko_proc % kapitału (domyślnie 1% z 10 000 PLN = 100 PLN).
+   Kursy do przeliczenia na walutę konta program pobiera sam.
+   Gdy wychodzi mniej niż min_lot, raport pisze, że stop jest za daleko
+   przy tym kapitale – wtedy pomiń transakcję albo zmniejsz ryzyko inaczej.
+
+3. D1 + H4 w jednym raporcie. W trybie D1 każda para jest też sprawdzana
+   na świecach 4h (sekcja „Potwierdzenie H4” z osobnym wykresem):
+   - H4 potwierdza: na 4h zakończyła się korekta i cena wybiła punkt B
+     w kierunku D1 (albo trend i Ichimoku 4h są zgodne z D1);
+   - H4 w strefie D1: gdy D1 czeka na koniec korekty, a 4h już odwraca –
+     wejście z ciaśniejszym stopem z wykresu 4h i celami z D1.
+   Przy "wymagaj_zgodnosci_h4": true sygnał D1 bez potwierdzenia H4
+   zamienia się w CZEKAJ NA H4.
+
+4. Dziennik sygnałów. Każdy KUP/SPRZEDAJ z karty jest zapisywany
+   (dziennik_sygnalow_D1.json / _H4.json) i sprawdzany przy kolejnych
+   skanach: połowa na TP1 i stop na wejście, reszta na TP2 albo na wejściu,
+   stop przed TP1 = −1R, limit czasu 60 świec (D1) / 90 (H4).
+   W raporcie: otwarte sygnały z informacją, co zrobić, zamknięte z wynikiem
+   w R oraz statystyka (skuteczność, średni wynik, największe obsunięcie).
+
+   Test wsteczny:  SkanerIchimoku.exe -test-wsteczny   (D1)
+                   SkanerIchimoku.exe -h4 -test-wsteczny   (H4)
+   Reguły skanera stosowane na każdej świecy historii, bez zaglądania
+   w przyszłość. Tabela pokazuje wyniki dla progów 6–10 pkt i minimalnego
+   zysku/ryzyka 1,0 / 1,5 / 2,0 – pomaga dobrać prog_okazji i min_rr.
+   D1 liczy na pełnej historii (do 10 lat), H4 na ok. 2 latach.
+
+5. Powiadomienia Telegram – tylko o zmianach: nowy sygnał, zmiana decyzji
+   dla pary, TP1/TP2/stop otwartego sygnału. Gdy nic się nie zmieniło,
+   wiadomości nie ma. Konfiguracja – punkt 9 niżej.
+
+
+1. PIERWSZE URUCHOMIENIE
+------------------------
+Patrz „JAK ZACZĄĆ” na początku instrukcji.
+
+
+2. SKAN AUTOMATYCZNY (domyślnie 23:05)
+--------------------------------------
+W oknie skanera: Ustawienia → „Automatyczne skany”:
+  - „Dodaj zadanie D1” – Harmonogram zadań Windows uruchomi skan w dni
+    i o godzinie z ustawień (domyślnie 23:05, po zamknięciu dnia FX),
+    bez otwierania okna. Komputer musi być włączony.
+  - „Dodaj zadanie H4” – skan 5 minut po zamknięciu każdej świecy 4h, pon–pt.
+  - „Usuń D1” / „Usuń H4” – usunięcie zadania.
+Po zmianie godziny skanu dodaj zadanie D1 ponownie.
+Raport ze skanu w tle zobaczysz po kliknięciu ikony (lista po lewej),
+a o zmianach dowiesz się z Telegrama, jeśli jest włączony.
+
+
+3. INNE OPCJE
+-------------
+    SkanerIchimoku.exe -testy          sprawdza wzory na przykładach z książki
+    SkanerIchimoku.exe -harmonogram    praca ciągła w otwartym oknie
+    SkanerIchimoku.exe -csv dane       skan na własnych plikach CSV
+                                       (SYMBOL.csv z kolumnami Date,Open,High,Low,Close)
+    SkanerIchimoku.exe -bez-pauzy      bez czekania na Enter i bez otwierania raportu
+    SkanerIchimoku.exe -d1 / -h4       wybór interwału (ma pierwszeństwo przed config.json)
+    SkanerIchimoku.exe -test-wsteczny  test reguł na historii (raport w folderze raporty)
+    SkanerIchimoku.exe -telegram-test  sprawdzenie Telegrama i odczyt chat_id
+    SkanerIchimoku.exe -panel -port 9000   panel na innym porcie
+    SkanerIchimoku.exe -panel -bez-przegladarki   panel bez otwierania strony
+
+Pliki CSV dla H4 i potwierdzenia H4: SYMBOL_H4.csv (np. EURUSD_X_H4.csv),
+kolumna Date w formacie RRRR-MM-DD GG:MM (czas polski).
+
+
+4. USTAWIENIA (config.json – otwórz Notatnikiem)
+-----------------------------------------------
+instrumenty         grupy i symbole w notacji Yahoo Finance: pary FX z końcówką =X
+                    (np. EURUSD=X). Inną parę dopiszesz w tej samej formie.
+tradingview_wykres  true/false – przycisk z wykresem TradingView w raporcie
+tradingview_gielda  źródło notowań na wykresie TradingView, domyślnie OANDA
+                    (inne możliwości: FX, FX_IDC, PEPPERSTONE, FOREXCOM)
+wykres_sesje        liczba świec na wykresie w raporcie, domyślnie 120
+interwal            "D1" – świece dzienne (domyślnie); "H4" – świece 4h
+
+Karta decyzji, potwierdzenie H4, dziennik:
+kapital             kapitał rachunku, domyślnie 10000
+waluta_konta        waluta rachunku, domyślnie "PLN" (np. "EUR", "USD")
+ryzyko_proc         ryzyko na transakcję w % kapitału, domyślnie 1.0
+jednostek_w_locie   wielkość 1 lota, domyślnie 100000 (standard FX)
+min_lot, krok_lota  najmniejsza pozycja i krok u brokera, domyślnie 0.01
+potwierdzenie_h4    true – w trybie D1 sprawdzaj też wykres 4h
+wymagaj_zgodnosci_h4 true – KUP/SPRZEDAJ tylko przy zgodnym H4
+sledzenie_sygnalow  true – prowadź dziennik sygnałów
+maks_swiec_pozycji  limit czasu sygnału w dzienniku; 0 = 60 (D1) / 90 (H4)
+historia_d1_lat     ile lat starszych świec dziennych doklejać, domyślnie 10
+spread_pips         spread każdej pary w pipsach (koszt w dzienniku i teście)
+telegram            sekcja powiadomień – punkt 9
+tryb_raportu        "prosty" albo "pelny" – widok raportu na start
+dni_bez_notowan     dni bez świec, MM-DD, domyślnie ["12-25", "01-01"]
+auto_skan_d1_w_panelu, auto_skan_h4_w_panelu
+                    automatyczne skany, gdy panel jest otwarty
+                    (do H4 jest osobny program SkanerIchimoku_H4.exe)
+pomiar              "E" – szczyty i dołki z ekstremów (knotów, domyślnie),
+                    "Z" – z cen zamknięcia
+kyushu_okres        okres nóg Kyushu, domyślnie 9
+zrodlo_danych       skąd pobierać notowania:
+                    "yahoo_1h" (domyślnie) – świece godzinowe Yahoo składane
+                               w dzienne zamykane o 17:00 czasu nowojorskiego,
+                               jak u brokerów i na TradingView; bez konta
+                    "oanda"    – dane z OANDA (konto z kluczem API v20); te same
+                               świece co wykres OANDA na TradingView
+                    "yahoo_d1" – świece dzienne Yahoo (granice dnia inne
+                               niż na TradingView – niezalecane)
+tylko_zamkniete_swiece  true – pomija świecę, której dzień jeszcze trwa
+                    (przed 17:00 NY = 23:00 w Polsce); false – analizuje
+                    także niepełną świecę bieżącego dnia
+oanda_konto         "practice" (demo) albo "live" (konto rzeczywiste)
+oanda_zmienna_tokenu  nazwa zmiennej środowiskowej Windows z kluczem API,
+                    domyślnie OANDA_TOKEN (klucza NIE wpisuj do config.json)
+oanda_cena          "M" – średnia bid/ask (domyślnie), "B" – bid, "A" – ask
+godzina_skanu       np. "22:00"
+dni_skanu           1 = poniedziałek ... 5 = piątek, 6 = sobota, 0 = niedziela
+zigzag_atr_mnoznik  czułość wyznaczania fal (mniej = więcej drobnych fal), domyślnie 2
+tolerancja_swiec    tolerancja liczenia cykli czasu, domyślnie 1 świeca
+kihon_max           największa liczba Kihon Suchi brana pod uwagę, domyślnie 76
+prog_okazji         minimalna liczba punktów sygnału, domyślnie 8 (maks. 13)
+min_rr              minimalny stosunek zysku do ryzyka, domyślnie 1.5
+otworz_raport       czy otwierać raport po ręcznym skanie
+email               wysyłka raportu; ustaw "wlaczony": true i dane serwera.
+                    Hasło NIE w pliku – w zmiennej środowiskowej Windows
+                    ICHIMOKU_SMTP_HASLO. Dla Gmaila: hasło aplikacji, port 587.
+
+Przy błędzie w config.json program pokaże komunikat i nie wykona skanu.
+Usunięcie config.json przywraca ustawienia domyślne przy następnym uruchomieniu.
+
+
+5. CO OZNACZAJĄ SYGNAŁY
+-----------------------
+KUPNO / SPRZEDAŻ   co najmniej 8 pkt, brak zakończonego Sandan, fala N nie jest
+                   zakończona (3 warunki), zysk/ryzyko do najbliższego celu
+                   co najmniej 1,5 (stop za punktem C)
+REALIZACJA ZYSKU   bieżąca fala N spełnia trzy warunki zakończenia (czas T,
+                   czas A–D, zasięg ceny) albo cena doszła do celu w dniu Henka-Bi
+OBSERWUJ           dziś Henka-Bi przy aktywnym układzie A–B–C albo korekta
+                   w trendzie przed nadchodzącym Henka-Bi
+TREND              kierunek zgodny z metodą, ale wejście spóźnione
+
+Punktacja (maks. 13): linie Ichimoku 0–5, struktura fal +2, układ A–B–C +1,
+zamknięcie za B +1, punkt C w cyklu +1, zysk/ryzyko +1, nogi Kyushu zgodne
+z kierunkiem +1 (przeciwne −1), interwał tygodniowy zgodny +1 (przeciwny −1),
+zakończony Sandan −3, fala N zakończona wg 3 warunków −2.
+
+Wzory (A – start, B – koniec pierwszej fali, C – koniec korekty):
+V = B + (B − C), N = C + (B − A), E = B + (B − A), NT = C + (C − A),
+wielokrotności kV = B + k(B − C) i kE = B + k(B − A) dla k = 2…7.
+
+
+NOWOŚCI W WERSJI 1.5 (wg instrukcji Ichimoku waves meter)
+--------------------------------------------------------
+Pomiar bieżący ABC   punkty A, B, C bieżącej fali; gdy korekta trwa, C jest
+                     „wstępny” (bieżące ekstremum korekty).
+Zasięgi czasowe      T1: |BD| = |AB|, T2 (kakugi): |CD| = |AB| (wariant T2':
+                     |BD| = |AC|), T3: |CD| = |AC|, T4: |CD| = |BC|.
+                     Przy każdej dacie: ile świec od A i czy to liczba Hosody.
+Liczby Hosody        podstawowe 9, 17, 26, 33, 42, 65, 76, 129, 172, 226;
+                     dodatkowe 51, 59, 67, 74, 83, 91, 97, 101, 126, 151, 200,
+                     201, 257, 676; średnie 13, 37, 47, 87 – z tabelą tolerancji
+                     (np. 26: 24–28, 65: 56–72). Świeca początkowa = pierwsza.
+Liczniki świec       ile świec od A, B i C do dziś; wyróżnienie, gdy licznik
+                     trafia w liczbę Hosody (także „jutro”).
+Zakończenie fali N   trzy warunki: (1) czas T1/T2/T3, (2) czas A–D bliski liczbie
+                     Hosody, (3) cena doszła do V/N/E/NT (lub wielokrotności)
+                     albo do zasięgu zwyczajowego. Skaner przyjmuje tolerancję
+                     ±1 świecy dla T, a sygnał REALIZACJA wymaga klasycznego celu
+                     (sam zasięg zwyczajowy wystarcza tylko przy dokładnym czasie).
+Zasięgi zwyczajowe   ZN (nawykowe) – wielkość dawnych impulsów w tym samym
+                     kierunku, ZP (przeczące) – w kierunku przeciwnym; odkładane
+                     od punktu C z czasem trwania impulsu. Pomijane są impulsy
+                     sąsiadujące z bieżącą falą i ruchy nietypowo duże.
+Historia fal         automatyczny pomiar zakończonych fal N, Y, P, S; statystyka,
+                     który cel (V, N, E, NT…) para najczęściej realizowała i w
+                     którym czasie T kończyły się fale.
+Cykl Jūgi            czas |AD| ostatniej zakończonej fali odłożony od jej B i C.
+Głębokość korekty    C z ABD: gdzie powinna skończyć się korekta, żeby cel N, NT
+                     lub V trafił w zasięg zwyczajowy (pojawia się w trakcie korekty).
+Zasięgi średnie      (N+E)/2, (V+E)/2, (V+N)/2, (E+NT)/2, (N+NT)/2, (V+NT)/2.
+Nogi Kyushu          słupek: zamknięcie wobec otwarcia sprzed 9 sesji (bez cieni);
+                     biały = przewaga kupujących, czarny = sprzedających.
+
+Propozycje własne (na podstawie książki i instrukcji):
+- filtr interwału tygodniowego (książka: zawsze sprawdzaj wyższy interwał),
+- zbieżność celów z zasięgami zwyczajowymi („wzmocnienie” z instrukcji),
+- w planie przy take profit: „historycznie trafiony x/y” i zbieżności.
+
+Na wykresie: linie T1–T4 (pomarańczowe, pogrubione gdy trafiają w liczbę
+Hosody) i zasięgi ZN/ZP (brązowe) w przyszłości.
+
+
+6. OBJAŚNIENIA, WYKRESY I PRZYKŁADOWY PLAN
+-----------------------------------------
+Pod każdą pozycją raportu jest zwinięty przycisk „Co to znaczy?”. Kliknięcie
+rozwija wyjaśnienie dopasowane do sytuacji na wykresie. Na górze raportu są
+przyciski „Rozwiń wszystkie wyjaśnienia”, „Zwiń wszystkie wyjaśnienia”
+i „Pokaż / ukryj plany”. Przeglądarka zapamiętuje, czy wyjaśnienia mają być
+rozwinięte.
+
+Wykres w raporcie (120 sesji): świece, Tenkan, Kijun, Chikou, chmura
+z krawędziami (także na kolejne sesje), fale z punktami A, B, C, wejście,
+stop loss i take profit z cenami na osi, strefy zysku i ryzyka, dni Henka-Bi
+(HB+3 = za 3 sesje, „HB dziś” = dziś).
+
+Pod wykresem są przyciski TradingView:
+  „Pokaż wykres TradingView” – interaktywny wykres dzienny z Ichimoku
+                               (widżet TradingView, wymaga internetu)
+  „otwórz … w TradingView”   – pełny wykres w serwisie TradingView
+Widżet TradingView pokazuje notowania i Ichimoku, ale nie poziomy skanera
+(A, B, C, SL, TP) – te są na wykresie skanera powyżej.
+Na górze raportu jest rozwijany słowniczek „Jak czytać raport”.
+Szczegóły instrumentów bez sygnału są na końcu raportu – kliknij nazwę.
+
+Każdy instrument ma przykładowy plan:
+  Plan wejścia        sygnał KUPNO/SPRZEDAŻ – wejście po bieżącej cenie,
+                      stop za punktem C, cele V/N/E/NT jako take profit
+  Plan warunkowy      układ jest, ale sygnał za słaby – poziomy orientacyjne
+  Plan na koniec      trwa korekta – strefa wejścia (Kijun, chmura, 50% fali),
+  korekty             stop za strefą lub za punktem A, cele przy założeniu,
+                      że tam powstanie punkt C
+  Czekaj na cofnięcie trend trwa, ale cena za daleko – zlecenie przy Kijun
+  Realizacja zysku    cel osiągnięty w dniu Henka-Bi – plan dla otwartej pozycji
+  Brak planu          brak kierunku albo fale i linie Ichimoku są sprzeczne
+
+Zasady stopu: bufor 0,5 × ATR za punktem odniesienia, minimum 1 × ATR
+od wejścia; stop tuż przed punktem A przenoszony jest za A.
+Take profit: do 3 najbliższych celów; cele leżące prawie w tym samym
+miejscu są łączone (np. „NT/V”). Przy każdym celu podany jest stosunek
+zysku do ryzyka. Poziomy SL i TP są też w wyniki.csv i na wykresie.
+
+Plan jest wyliczony mechanicznie i ma charakter przykładu.
+
+
+7. GODZINA SKANU I ZGODNOŚĆ Z TRADINGVIEW
+----------------------------------------
+Dzień handlowy FX kończy się o 17:00 w Nowym Jorku, czyli o 23:00
+czasu polskiego. Skaner buduje świece według tej samej zasady co brokerzy
+i TradingView (5 świec w tygodniu, handel z niedzielnego wieczoru należy
+do poniedziałku). Dlatego domyślny skan jest o 23:05.
+Przy skanie wcześniej (np. o 22:00) niezamknięta świeca bieżącego dnia
+zostanie pominięta i analiza obejmie dzień poprzedni (raport to pokazuje
+przy „Zamknięcie … dane: …”).
+
+Jeżeli wykres skanera dalej różni się od TradingView:
+- ustaw na TradingView te same notowania co w config.json
+  (domyślnie OANDA, np. OANDA:EURUSD), interwał 1D;
+- różnica kilku pipsów to inny dostawca notowań – dla pełnej zgodności
+  użyj zrodlo_danych "oanda";
+- sprawdź, czy porównujesz tę samą datę świecy.
+
+Klucz API OANDA (dla zrodlo_danych "oanda"): w panelu konta OANDA
+wygeneruj klucz (personal access token), potem w wierszu poleceń:
+    setx OANDA_TOKEN "twój-klucz"
+i otwórz nowe okno poleceń. Dostęp do API zależy od rodzaju konta
+i kraju – jeśli OANDA go nie udostępnia, zostań przy "yahoo_1h".
+
+
+8. OGRANICZENIA
+---------------
+- Wielkość pozycji nie uwzględnia spreadu ani prowizji. Sprawdź wartość
+  pipsa u swojego brokera przy pierwszych transakcjach.
+- Dziennik i test wsteczny uwzględniają spread i luki, ale nie swapy
+  ani poślizgi. Przy SL i TP w tej samej świecy liczona jest strata.
+- Starsza część historii D1 (sprzed ok. 2 lat) ma granice dnia Yahoo,
+  więc wyniki z tego okresu są przybliżeniem.
+- Dane "yahoo_1h" obejmują ok. 2 lata (limit Yahoo dla świec godzinowych).
+- Instrukcja Ichimoku waves meter nie podaje tolerancji dla warunków zakończenia
+  fali N ani sposobu automatycznego wyboru impulsów do zasięgów zwyczajowych –
+  te elementy skaner ustala sam (opisane w raporcie).
+- Sygnały „Y” i „B” nóg Kyushu nie są wykrywane (instrukcja odsyła do kursu).
+- Fale wyznaczane są mechanicznie. Przed decyzją porównaj punkty A, B, C
+  z wykresem w raporcie.
+- Cykle Kakugi i Jugi nie są wykrywane automatycznie.
+- Daty Henka-Bi liczone są w dniach roboczych, bez świąt giełdowych.
+- Yahoo Finance to źródło bezpłatne i nieoficjalne. Mogą zdarzyć się braki,
+  opóźnienia lub zmiana zasad dostępu.
+
+9. POWIADOMIENIA TELEGRAM
+-------------------------
+1. W Telegramie wyszukaj @BotFather, kliknij Start, wyślij /newbot,
+   podaj nazwę bota i nazwę użytkownika kończącą się na „bot”.
+   BotFather poda token (np. 1234567890:ABCdef...). Nikomu go nie wysyłaj.
+2. Otwórz link do swojego bota (t.me/...), kliknij Start i napisz „cześć”.
+3. W panelu: Ustawienia → Powiadomienia Telegram → wklej token w pole
+   „Token bota” → Zapisz. Token zapisuje się w pliku telegram_token.txt
+   w folderze programu (nie w config.json).
+4. Kliknij „Sprawdź Telegram / pokaż chat_id”. Numer pojawi się
+   w Dzienniku pracy na dole panelu.
+5. Wpisz go w pole chat_id, zaznacz „Wysyłaj powiadomienia o zmianach”,
+   Zapisz i kliknij „Sprawdź” jeszcze raz – przyjdzie wiadomość testowa.
+„Dołącz raport” dodaje do powiadomienia plik raport.html.
+Jeśli token wyciekł: w BotFather /mybots → bot → API Token → Revoke,
+nowy token wklej w panelu.
+Zamiast pliku można użyć zmiennej środowiskowej ICHIMOKU_TELEGRAM_TOKEN
+(ma pierwszeństwo przed plikiem).
+
+
+Program jest narzędziem analitycznym. Nie jest rekomendacją inwestycyjną
+ani doradztwem finansowym.
+
+Kod źródłowy (Go) jest w folderze zrodlo. Kompilacja: go build

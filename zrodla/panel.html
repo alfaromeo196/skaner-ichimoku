@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skaner Ichimoku – panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spokojny pulpit tradera, rzeczowy. IDEA: pulpit z wykresem Ichimoku – chmura i linie wyznaczają kolory.
+   PICTURE: raport w dużym oknie, z boku lista raportów, pod spodem dziennik pracy. COLOUR: grafit, zieleń/czerwień chmury, błękit Tenkan.
+   TYPE: Schibsted Grotesk. LAYOUT: pasek u góry, lista po lewej, raport na całą resztę ekranu. */
+:root{--ink:#14181f;--bg:#eef0f3;--pan:#fff;--mut:#5d6675;--lin:#d9dde3;--zie:#1f8a5b;--cze:#c9392f;--nie:#2f6fd6;--zie-t:#e3f3eb;--cze-t:#fbe7e5;--nie-t:#e6eefb}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,"Segoe UI",sans-serif;display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--nie);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--ink);color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:-.01em;margin-right:6px}
+.logo small{font-weight:400;color:#9aa4b2;font-size:13px}
+.seg{display:inline-flex;background:#262c36;border-radius:10px;padding:3px}
+.seg button{border:0;background:none;color:#c5ccd6;padding:7px 16px;border-radius:8px;font-weight:500;min-height:38px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.btn{border:1px solid transparent;border-radius:10px;padding:8px 16px;min-height:40px;font-weight:500;background:#262c36;color:#fff}
+.btn.glow{background:var(--zie);color:#fff}
+.btn.glow:hover{background:#1a774e}
+.btn:hover{background:#323a46}
+.btn:disabled{opacity:.55;cursor:wait}
+.sp{flex:1}
+.status{font-size:13px;color:#c5ccd6;text-align:right;line-height:1.35}
+.status b{color:#fff;font-weight:500}
+.pasek{height:3px;background:#262c36;grid-column:1/-1}
+.pasek i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--zie),var(--nie));transition:width .4s}
+</style>
+<div>
+<header>
+  <div class="logo">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 20 C8 9 12 22 17 13 S25 6 28 9 L28 18 C24 15 21 25 16 22 S7 26 2 26Z" fill="#1f8a5b" opacity=".85"/><path d="M2 17 L9 12 L14 15 L20 7 L28 5" fill="none" stroke="#5b9cff" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span>Skaner Ichimoku <small>v{{WERSJA}}</small></span>
+  </div>
+  <div class="seg" role="group" aria-label="Interwał">
+    <button id="iwD1" aria-pressed="true">D1 · dzienny</button>
+    <button id="iwH4" aria-pressed="false">H4 · 4 godziny</button>
+  </div>
+  <button class="btn glow" id="bSkan">Skanuj D1</button>
+  <button class="btn" id="bTest">Test wsteczny</button>
+  <button class="btn" id="bPlan" hidden>Plan tygodnia</button>
+  <button class="btn" id="bUst">Ustawienia</button>
+  <a class="btn" id="bPomoc" href="/pomoc" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Pomoc</a>
+  <span class="sp"></span>
+  <div class="status" id="status">Łączenie…</div>
+  <button class="btn" id="bKoniec" title="Zamknij program skanera">Zamknij</button>
+</header>
+<div class="pasek"><i id="postep"></i></div>
+</div>
+
+<style>
+main{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0}
+aside{background:var(--pan);border-right:1px solid var(--lin);display:flex;flex-direction:column;min-height:0}
+aside h2{font-size:13px;font-weight:500;color:var(--mut);margin:14px 16px 6px}
+.filtr{display:flex;gap:6px;padding:0 12px 10px;flex-wrap:wrap}
+.filtr button{border:1px solid var(--lin);background:none;border-radius:999px;padding:4px 12px;font-size:13px;min-height:32px}
+.filtr button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#lista{list-style:none;margin:0;padding:0 8px 12px;overflow-y:auto;flex:1}
+#lista li button{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:9px 10px;align-items:center}
+#lista li button:hover{background:var(--bg)}
+#lista li button[aria-current=true]{background:var(--nie-t)}
+.tag{grid-row:span 2;font-size:12px;font-weight:700;border-radius:7px;padding:5px 7px;min-width:38px;text-align:center}
+.tag.D1{background:var(--zie-t);color:var(--zie)}.tag.H4{background:var(--nie-t);color:var(--nie)}.tag.test{background:#efe9dd;color:#7a5a12}
+.li-t{font-weight:500}.li-d{font-size:13px;color:var(--mut)}
+.widok{position:relative;min-height:0;background:var(--pan)}
+.widok iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.pusto{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;gap:12px;color:var(--mut)}
+.pusto h1{font-size:32px;line-height:1.1;color:var(--ink);margin:0;text-wrap:balance}
+.pusto .btn{justify-self:center;font-size:16px;padding:12px 24px}
+.chmura{width:min(420px,80vw);justify-self:center}
+@media (max-width:760px){main{grid-template-columns:1fr;grid-template-rows:200px 1fr}aside{border-right:0;border-bottom:1px solid var(--lin)}}
+</style>
+<main>
+  <aside>
+    <h2>Raporty</h2>
+    <div class="filtr" role="group" aria-label="Pokaż">
+      <button data-f="iw" aria-pressed="true">Bieżący interwał</button>
+      <button data-f="all" aria-pressed="false">Wszystkie</button>
+    </div>
+    <ul id="lista"></ul>
+  </aside>
+  <section class="widok">
+    <iframe id="ramka" title="Raport skanera" hidden></iframe>
+    <div class="pusto" id="pusto">
+      <svg class="chmura" viewBox="0 0 420 150" aria-hidden="true">
+        <path d="M0 110 C60 60 110 120 170 80 S280 30 330 55 S400 70 420 50 L420 95 C380 120 330 80 280 105 S170 140 120 125 S40 130 0 140Z" fill="#1f8a5b" opacity=".18"/>
+        <path d="M0 95 L50 80 L95 92 L150 60 L210 66 L260 35 L330 44 L420 22" fill="none" stroke="#2f6fd6" stroke-width="3" stroke-linecap="round"/>
+        <path d="M0 105 L70 100 L130 84 L200 82 L270 58 L340 60 L420 40" fill="none" stroke="#c9392f" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      </svg>
+      <h1 id="pustoT">Brak raportów dla tego interwału</h1>
+      <p id="pustoP">Pierwszy skan pobiera notowania 13 par i trwa zwykle 1–2 minuty.</p>
+      <button class="btn glow" id="bSkan2">Skanuj teraz</button>
+    </div>
+  </section>
+</main>
+
+<style>
+footer{background:var(--ink);color:#c5ccd6;font:12.5px/1.45 ui-monospace,Consolas,monospace}
+footer summary{cursor:pointer;padding:7px 18px;font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:13px;color:#fff;list-style:none}
+footer summary::before{content:"▸ ";color:#9aa4b2}footer details[open] summary::before{content:"▾ "}
+#log{max-height:180px;overflow-y:auto;margin:0;padding:0 18px 10px;white-space:pre-wrap}
+#log .e{color:#ff9b91}
+</style>
+<footer>
+  <details id="logBox"><summary id="logSum">Dziennik pracy</summary><pre id="log">Brak wpisów.</pre></details>
+</footer>
+
+<style>
+.tlo{position:fixed;inset:0;background:rgba(20,24,31,.45);display:none;z-index:9}
+.tlo.on{display:block}
+.arkusz{position:fixed;top:0;right:0;bottom:0;width:min(470px,100vw);background:var(--pan);z-index:10;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.15)}
+.arkusz.on{transform:none}
+.ark-g{display:flex;align-items:center;padding:16px 20px;border-bottom:1px solid var(--lin)}
+.ark-g h2{margin:0;font-size:20px;flex:1}
+.x{border:0;background:none;font-size:26px;line-height:1;width:44px;height:44px;border-radius:10px}
+.x:hover{background:var(--bg)}
+form{overflow-y:auto;padding:4px 20px 20px;flex:1}
+fieldset{border:0;border-top:1px solid var(--lin);margin:14px 0 0;padding:14px 0 0}
+legend{font-weight:700;padding:0 0 6px}
+.pola{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut)}
+label input:not([type=checkbox]),label select{border:1px solid var(--lin);border-radius:9px;padding:9px 11px;font-size:16px;color:var(--ink);background:#fff;min-height:44px}
+.chk{display:flex;align-items:flex-start;gap:10px;color:var(--ink);font-size:14px;grid-column:1/-1}
+.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--zie);flex:none}
+.chk small{display:block;color:var(--mut)}
+.pom{font-size:13px;color:var(--mut);margin:6px 0 0}
+.rz{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.b2{border:1px solid var(--lin);background:#fff;border-radius:9px;padding:8px 13px;min-height:40px;font-size:14px}
+.b2:hover{background:var(--bg)}
+.zaaw{border-top:1px solid var(--lin);margin-top:16px;padding-top:10px}
+.zaaw>summary{cursor:pointer;font-weight:700;padding:8px 0}
+.arkusz.szeroki{width:min(860px,100vw)}
+.ark-d{border-top:1px solid var(--lin);padding:14px 20px;display:flex;gap:10px;align-items:center}
+.ark-d .btn{background:var(--ink)}.ark-d .btn.glow{background:var(--zie)}
+#komunikat{font-size:13px;flex:1}
+.ok{color:var(--zie)}.zle{color:var(--cze)}
+.toast{position:fixed;left:50%;bottom:54px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.25);display:none;max-width:90vw}
+.toast.on{display:block}
+</style>
+<div class="tlo" id="tlo"></div>
+<div class="arkusz" id="ark" role="dialog" aria-modal="true" aria-labelledby="arkT">
+  <div class="ark-g"><h2 id="arkT">Ustawienia</h2><button class="x" id="arkX" aria-label="Zamknij ustawienia">×</button></div>
+  <form id="fUst" novalidate>
+    <fieldset><legend>Tryb</legend>
+      <div class="pola">
+        <label class="chk"><input type="checkbox" id="tryb_poczatkujacy"><span>Tryb początkujący<small>Najwyżej 2 pomysły tygodniowo z kilku par, tylko gdy spełnione są wszystkie ważne warunki; kwoty w złotówkach; ryzyko najwyżej 0,5% i najwyżej 2 otwarte pozycje. Ukrywa H4 i test wsteczny.</small></span></label>
+        <label style="grid-column:1/-1">Pary w trybie początkującym (od 1 do 6, po przecinku)<input id="pary_poczatkujacego" placeholder="EURUSD, GBPUSD, USDJPY, AUDUSD"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Rachunek – ile ryzykujesz na transakcję</legend>
+      <div class="pola">
+        <label>Kapitał<input id="kapital" type="number" step="100" min="0"></label>
+        <label>Waluta konta<input id="waluta_konta" maxlength="3"></label>
+        <label>Ryzyko na transakcję, %<input id="ryzyko_proc" type="number" step="0.1" min="0.1" max="10"></label>
+        <label>Ryzyko kwotowo<input id="ryzKw" disabled></label>
+      </div>
+    </fieldset>
+    
+    
+    <fieldset><legend>Automatyczne skany</legend>
+      <div class="pola">
+        <label>Godzina skanu D1<input id="godzina_skanu" placeholder="23:05" inputmode="numeric"></label>
+        <span></span>
+        <label class="chk"><input type="checkbox" id="skan_przy_starcie"><span>Skanuj po otwarciu programu<small>Gdy od ostatniego skanu zamknęła się nowa świeca – wtedy kliknięcie ikony wystarczy, żeby mieć aktualny raport.</small></span></label>
+        <label class="chk"><input type="checkbox" id="okienko_nowa_sytuacja"><span>Okienko Windows przy nowej sytuacji<small>Gdy skan w tle (zadanie D1) znajdzie nową sytuację do handlu, pokaże okienko na ekranie.</small></span></label>
+        <label class="chk"><input type="checkbox" id="auto_skan_d1_w_panelu"><span>Skanuj D1 automatycznie w tle<small>Program działa wtedy w tle także po zamknięciu okna (do wyłączenia komputera albo przycisku „Zamknij”).</small></span></label>
+        <label class="chk"><input type="checkbox" id="auto_skan_h4_w_panelu"><span>Skanuj H4 automatycznie w tle<small>5 minut po zamknięciu każdej świecy 4h, pon–pt.</small></span></label>
+      </div>
+      <p class="pom">Gdy panel jest zamknięty, skany może uruchamiać Harmonogram zadań Windows (komputer musi być włączony):</p>
+      <div class="rz">
+        <button type="button" class="b2" data-h="D1">Dodaj zadanie D1</button>
+        <button type="button" class="b2" data-h="H4">Dodaj zadanie H4</button>
+        <button type="button" class="b2" data-h="D1" data-u="1">Usuń D1</button>
+        <button type="button" class="b2" data-h="H4" data-u="1">Usuń H4</button>
+      </div>
+      <p class="pom">Po zmianie godziny skanu dodaj zadanie D1 ponownie.</p>
+    </fieldset>
+    <fieldset><legend>Powiadomienia Telegram</legend>
+      <div class="pola">
+        <label style="grid-column:1/-1">Token bota (od BotFather)<input id="telegram_nowy_token" type="password" autocomplete="off" spellcheck="false" placeholder="wklej token i kliknij Zapisz"></label>
+        <label class="chk"><input type="checkbox" id="telegram_wlaczony"><span>Wysyłaj powiadomienia o zmianach</span></label>
+        <label>chat_id<input id="telegram_chat_id" inputmode="numeric"></label>
+        <label class="chk" style="grid-column:auto;align-self:end"><input type="checkbox" id="telegram_wyslij_raport"><span>Dołącz raport</span></label>
+      </div>
+      <p class="pom" id="tgTok"></p>
+      <label class="chk" id="usunTokWiersz" hidden><input type="checkbox" id="telegram_usun_token"><span>Usuń token zapisany w pliku</span></label>
+      <div class="rz"><button type="button" class="b2" id="bTg">Sprawdź Telegram / pokaż chat_id</button></div>
+      <p class="pom">Kolejność: 1) wklej token i Zapisz, 2) napisz do bota w Telegramie, 3) kliknij „Sprawdź”, 4) wpisz chat_id, zaznacz „Wysyłaj” i Zapisz, 5) „Sprawdź” jeszcze raz – przyjdzie wiadomość testowa.</p>
+    </fieldset>
+    <details class="zaaw"><summary>Zaawansowane – progi sygnałów, dane, wielkość lota</summary>
+    <fieldset><legend>Lot u brokera</legend>
+      <div class="pola">
+        <label>Minimalny lot<input id="min_lot" type="number" step="0.01" min="0.01"></label>
+        <label>Krok lota<input id="krok_lota" type="number" step="0.01" min="0.01"></label>
+      </div>
+    </fieldset>
+    <fieldset><legend>Sygnały</legend>
+      <div class="pola">
+        <label>Próg okazji, pkt (max 13)<input id="prog_okazji" type="number" min="1" max="13"></label>
+        <label>Minimalny zysk / ryzyko<input id="min_rr" type="number" step="0.1" min="0.5" max="5"></label>
+        <label class="chk"><input type="checkbox" id="potwierdzenie_h4"><span>Sprawdzaj H4 przy skanie D1<small>W raporcie D1 każda para dostaje sekcję „Potwierdzenie H4”.</small></span></label>
+        <label class="chk"><input type="checkbox" id="wymagaj_zgodnosci_h4"><span>KUP/SPRZEDAJ tylko przy zgodnym H4<small>Bez zgody wykresu 4h karta pokaże „CZEKAJ NA H4”.</small></span></label>
+        <label class="chk"><input type="checkbox" id="sledzenie_sygnalow"><span>Prowadź dziennik sygnałów<small>Sprawdza zapisane sygnały przy kolejnych skanach.</small></span></label>
+      </div>
+      <p class="pom">Test wsteczny pokazuje, jak wypadały różne progi na historii – warto go uruchomić przed zmianą.</p>
+    </fieldset>
+    <fieldset><legend>Dane</legend>
+      <div class="pola">
+        <label>Źródło notowań<select id="zrodlo_danych"><option value="yahoo_1h">Yahoo – świece jak u brokera (zalecane)</option><option value="yahoo_d1">Yahoo – świece dzienne Yahoo</option><option value="oanda">OANDA – klucz API w OANDA_TOKEN</option></select></label>
+        <label>Notowania TradingView<input id="tradingview_gielda" placeholder="OANDA"></label>
+        <label>Widok raportu na start<select id="tryb_raportu"><option value="prosty">Prosty – decyzje i listy</option><option value="pelny">Pełny – wszystkie analizy</option></select></label>
+      </div>
+    </fieldset>
+    </details>
+  </form>
+  <div class="ark-d"><span id="komunikat"></span><button class="btn" type="button" id="arkAn">Anuluj</button><button class="btn glow" type="button" id="arkZ">Zapisz</button></div>
+</div>
+<div class="arkusz szeroki" id="arkPlan" role="dialog" aria-modal="true" aria-labelledby="planT">
+  <div class="ark-g"><h2 id="planT">Plan tygodnia – D1</h2><button class="x" id="planX" aria-label="Zamknij plan tygodnia">×</button></div>
+  <iframe id="planRamka" title="Plan tygodnia" style="flex:1;border:0;width:100%"></iframe>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const TOKEN = '{{TOKEN}}';
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let iw = 'D1', filtr = 'iw', stan = null, wybrany = '', bylTrwa = false, ostKoniec = null, timer = null, startIw = true;
+try { iw = localStorage.getItem('skaner.iw') || ''; filtr = localStorage.getItem('skaner.filtr') || 'iw'; } catch (e) {}
+
+async function api(sciezka, dane) {
+  const opcje = { headers: { 'X-Token': TOKEN } };
+  if (dane !== undefined) { opcje.method = 'POST'; opcje.headers['Content-Type'] = 'application/json'; opcje.body = JSON.stringify(dane); }
+  const r = await fetch(sciezka, opcje);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.blad || ('błąd ' + r.status));
+  return j;
+}
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 4000); }
+const dzien = d => new Date(d).toLocaleDateString('pl-PL', { weekday: 'short', day: 'numeric', month: 'short' });
+const godz = d => new Date(d).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
+
+function ustawIw(n, zapisz) {
+  iw = n;
+  $('iwD1').setAttribute('aria-pressed', n === 'D1'); $('iwH4').setAttribute('aria-pressed', n === 'H4');
+  $('bSkan').textContent = 'Skanuj ' + n; $('bSkan2').textContent = 'Skanuj ' + n;
+  $('bTest').textContent = 'Test wsteczny ' + n;
+  if (zapisz) { try { localStorage.setItem('skaner.iw', n); } catch (e) {} }
+  rysujListe(true);
+}
+
+function rysujListe(wybierz) {
+  if (!stan) return;
+  document.querySelectorAll('.filtr button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtr));
+  const r = stan.raporty.filter(x => filtr === 'all' || x.interwal === iw);
+  $('lista').innerHTML = r.map(x => `<li><button data-u="${esc(x.url)}" aria-current="${x.url === wybrany}">
+    <span class="tag ${x.rodzaj === 'test' ? 'test' : esc(x.interwal)}">${x.rodzaj === 'test' ? 'TEST' : esc(x.interwal)}</span>
+    <span class="li-t">${esc(x.nazwa)}</span><span class="li-d">${esc(dzien(x.czas))}, ${esc(godz(x.czas))}</span></button></li>`).join('')
+    || '<li class="li-d" style="padding:8px 12px">Brak raportów.</li>';
+  if (wybierz) {
+    const pierwszy = stan.raporty.find(x => x.interwal === iw && x.rodzaj === 'skan');
+    pokaz(pierwszy ? pierwszy.url : '');
+  }
+}
+
+function pokaz(url) {
+  wybrany = url;
+  const f = $('ramka');
+  if (url) { if (f.dataset.u !== url) { f.src = url; f.dataset.u = url; } f.hidden = false; $('pusto').hidden = true; }
+  else { f.hidden = true; f.removeAttribute('src'); f.dataset.u = ''; $('pusto').hidden = false; $('pustoT').textContent = 'Brak raportów ' + iw; }
+  document.querySelectorAll('#lista button').forEach(b => b.setAttribute('aria-current', b.dataset.u === url));
+}
+
+function rysujStan() {
+  const z = stan.zadanie, trwa = z.trwa;
+  ['bSkan', 'bSkan2', 'bTest'].forEach(id => $(id).disabled = trwa);
+  let s;
+  if (trwa) {
+    const co = z.rodzaj === 'test' ? 'Test wsteczny ' : 'Skan ';
+    s = `<b>${co}${esc(z.interwal)} trwa…</b><br>${Math.min(z.gotowe, z.wszystkie)} z ${z.wszystkie} par`;
+    $('postep').style.width = (z.wszystkie ? Math.min(98, 4 + 94 * z.gotowe / z.wszystkie) : 30) + '%';
+  } else {
+    $('postep').style.width = '0';
+    const auto = [];
+    if (stan.auto_d1) auto.push('D1 ' + dzien(stan.nast_d1) + ' ' + godz(stan.nast_d1));
+    if (stan.auto_h4) auto.push('H4 ' + godz(stan.nast_h4));
+    s = z.koniec && !z.koniec.startsWith('0001')
+      ? (z.blad ? `<b style="color:#ff9b91">Błąd: ${esc(z.blad)}</b>` : `<b>Gotowe</b> · ostatnie zadanie ${esc(godz(z.koniec))}`)
+      : '<b>Gotowy</b>';
+    s += '<br>' + (auto.length ? 'Następny auto-skan: ' + esc(auto.join(' · ')) : 'Auto-skany wyłączone (Ustawienia)');
+  }
+  $('status').innerHTML = s;
+  const log = stan.log || [];
+  if (log.length) {
+    $('log').innerHTML = log.map(l => { const t = l.length > 20 ? l.slice(11) : l; return `<span${/BŁĄD|błąd|nieudany/i.test(t) ? ' class="e"' : ''}>${esc(t)}</span>`; }).join('\n');
+    $('log').scrollTop = 1e6;
+    $('logSum').textContent = 'Dziennik pracy · ' + log[log.length - 1].slice(11, 120);
+  }
+  if (ostKoniec === null && trwa) ostKoniec = '';
+  if (trwa && !wybrany) { $('pustoT').textContent = 'Pobieram notowania i liczę analizę ' + z.interwal + '…'; $('pustoP').textContent = 'Zwykle trwa to 1–2 minuty. Raport otworzy się tu sam.'; $('bSkan2').hidden = true; }
+  else if (!wybrany) { $('pustoP').textContent = 'Pierwszy skan pobiera notowania 13 par i trwa zwykle 1–2 minuty.'; $('bSkan2').hidden = false; }
+  const nowyKoniec = !trwa && z.koniec && !z.koniec.startsWith('0001') && ostKoniec !== null && z.koniec !== ostKoniec;
+  if (!trwa) ostKoniec = z.koniec || '';
+  if (nowyKoniec) {
+    if (z.blad) { toast('Zadanie nie powiodło się: ' + z.blad); $('logBox').open = true; }
+    else { toast((z.rodzaj === 'test' ? 'Test wsteczny ' : 'Skan ') + z.interwal + ' gotowy.'); if (z.url) { if (z.interwal !== iw) ustawIw(z.interwal, true); pokaz(z.url); rysujListe(false); } }
+  }
+  bylTrwa = trwa;
+}
+
+async function odswiez() {
+  clearTimeout(timer);
+  try {
+    stan = await api('/api/stan');
+    if (startIw) { startIw = false; ustawIw(iw === 'D1' || iw === 'H4' ? iw : stan.interwal || 'D1', false); }
+    else rysujListe(false);
+    rysujStan();
+    sprawdzPlan();
+    trybPocz(stan.poczatkujacy);
+  } catch (e) {
+    $('status').innerHTML = '<b style="color:#ff9b91">Brak połączenia z programem</b><br>Uruchom SkanerIchimoku.exe ponownie.';
+  }
+  timer = setTimeout(odswiez, stan && stan.zadanie.trwa ? 1200 : 6000);
+}
+
+async function uruchom(rodzaj) {
+  try { await api('/api/uruchom', { rodzaj, interwal: iw }); odswiez(); }
+  catch (e) { toast(e.message); }
+}
+
+// ---- ustawienia
+const POLA = ['kapital', 'waluta_konta', 'ryzyko_proc', 'min_lot', 'krok_lota', 'prog_okazji', 'min_rr', 'potwierdzenie_h4', 'wymagaj_zgodnosci_h4',
+  'sledzenie_sygnalow', 'zrodlo_danych', 'tradingview_gielda', 'godzina_skanu', 'auto_skan_d1_w_panelu', 'auto_skan_h4_w_panelu',
+  'telegram_wlaczony', 'telegram_chat_id', 'telegram_wyslij_raport', 'tryb_raportu', 'telegram_nowy_token', 'telegram_usun_token', 'skan_przy_starcie',
+  'tryb_poczatkujacy', 'pary_poczatkujacego', 'okienko_nowa_sytuacja'];
+function ryzKw() { const k = +$('kapital').value, r = +$('ryzyko_proc').value; $('ryzKw').value = k && r ? (k * r / 100).toLocaleString('pl-PL', { maximumFractionDigits: 2 }) + ' ' + $('waluta_konta').value.toUpperCase() : ''; }
+async function otworzUst() {
+  $('komunikat').textContent = ''; $('komunikat').className = '';
+  try {
+    const u = await api('/api/ustawienia');
+    POLA.forEach(p => { const e = $(p); if (e.type === 'checkbox') e.checked = !!u[p]; else e.value = u[p] ?? ''; });
+    const zr = u.telegram_token_zrodlo;
+    $('tgTok').innerHTML = zr === 'zmienna' ? '<span class="ok">Token bota jest ustawiony (zmienna środowiskowa ICHIMOKU_TELEGRAM_TOKEN).</span>'
+      : zr === 'plik' ? '<span class="ok">Token bota jest zapisany (plik telegram_token.txt w folderze programu).</span> Nowy token wklej w pole wyżej.'
+      : 'Token bota nie jest ustawiony – wklej go w pole wyżej i kliknij Zapisz.';
+    $('usunTokWiersz').hidden = zr !== 'plik';
+    ryzKw();
+  } catch (e) { toast(e.message); return; }
+  $('tlo').classList.add('on'); $('ark').classList.add('on'); $('kapital').focus();
+}
+function zamknijUst() { $('tlo').classList.remove('on'); $('ark').classList.remove('on'); $('arkPlan').classList.remove('on'); }
+// plan tygodnia: z ostatniego skanu D1; otwiera się sam raz na tydzień
+// tryb początkujący: tylko D1, bez testu wstecznego
+function trybPocz(on) {
+  document.querySelector('.seg').hidden = !!on;
+  $('bTest').hidden = !!on;
+  if (on && iw !== 'D1') ustawIw('D1', true);
+}
+function ostatniD1() { return stan && (stan.raporty || []).find(r => r.rodzaj === 'skan' && r.interwal === 'D1'); }
+function kluczTygodnia(czas) { const d = new Date(czas); const dz = d.getDay(); const doPon = dz === 5 ? 3 : dz === 6 ? 2 : dz === 0 ? 1 : 1 - dz; d.setDate(d.getDate() + doPon); return d.toISOString().slice(0, 10); }
+function otworzPlan() {
+  const r = ostatniD1(); if (!r) return;
+  $('planRamka').src = r.url.replace(/raport\.html$/, 'plan_tygodnia.html') + '?t=' + Date.now();
+  $('tlo').classList.add('on'); $('arkPlan').classList.add('on');
+  try { localStorage.setItem('skaner.plan', kluczTygodnia(r.czas)); } catch (e) {}
+}
+function sprawdzPlan() {
+  const r = ostatniD1();
+  $('bPlan').hidden = !r;
+  if (!r || stan.zadanie.trwa) return;
+  // nowa sytuacja do handlu od ostatniego oglądania – plan otwiera się sam (także w środku tygodnia)
+  const nowa = stan.nowa_sytuacja && !stan.nowa_sytuacja.startsWith('0001') ? stan.nowa_sytuacja : '';
+  let widzianaNowa = null; try { widzianaNowa = localStorage.getItem('skaner.nowa'); } catch (e) {}
+  if (nowa && widzianaNowa !== nowa) {
+    try { localStorage.setItem('skaner.nowa', nowa); } catch (e) {}
+    if (widzianaNowa !== null || Date.now() - new Date(nowa).getTime() < 3 * 864e5) { toast('Nowa sytuacja do handlu (D1) – szczegóły w planie tygodnia.'); otworzPlan(); return; }
+  }
+  let widziany = ''; try { widziany = localStorage.getItem('skaner.plan') || ''; } catch (e) {}
+  if (widziany !== kluczTygodnia(r.czas)) otworzPlan();
+}
+async function zapiszUst() {
+  const u = {};
+  POLA.forEach(p => { const e = $(p); u[p] = e.type === 'checkbox' ? e.checked : e.type === 'number' ? +e.value : e.value; });
+  const zTokenem = !!u.telegram_nowy_token || u.telegram_usun_token;
+  try { await api('/api/ustawienia', u); $('komunikat').textContent = 'Zapisano.'; $('komunikat').className = 'ok'; odswiez();
+    if (zTokenem) otworzUst().then(() => { $('komunikat').textContent = 'Zapisano.'; $('komunikat').className = 'ok'; }); else setTimeout(zamknijUst, 600); }
+  catch (e) { $('komunikat').textContent = e.message; $('komunikat').className = 'zle'; }
+}
+
+$('iwD1').onclick = () => ustawIw('D1', true);
+$('iwH4').onclick = () => ustawIw('H4', true);
+$('bSkan').onclick = $('bSkan2').onclick = () => uruchom('skan');
+$('bTest').onclick = () => uruchom('test');
+$('bUst').onclick = otworzUst;
+$('bPlan').onclick = otworzPlan;
+$('planX').onclick = zamknijUst;
+$('arkX').onclick = $('arkAn').onclick = $('tlo').onclick = zamknijUst;
+$('arkZ').onclick = zapiszUst;
+['kapital', 'ryzyko_proc', 'waluta_konta'].forEach(p => $(p).addEventListener('input', ryzKw));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && ($('ark').classList.contains('on') || $('arkPlan').classList.contains('on'))) zamknijUst(); });
+document.querySelector('.filtr').onclick = e => { const b = e.target.closest('button'); if (!b) return; filtr = b.dataset.f; try { localStorage.setItem('skaner.filtr', filtr); } catch (x) {} rysujListe(false); };
+$('lista').onclick = e => { const b = e.target.closest('button[data-u]'); if (b) pokaz(b.dataset.u); };
+document.querySelectorAll('[data-h]').forEach(b => b.onclick = async () => {
+  try { const r = await api('/api/harmonogram', { interwal: b.dataset.h, usun: !!b.dataset.u }); $('komunikat').textContent = r.tekst; $('komunikat').className = 'ok'; }
+  catch (e) { $('komunikat').textContent = e.message; $('komunikat').className = 'zle'; }
+});
+$('bTg').onclick = async () => {
+  $('komunikat').textContent = 'Sprawdzam…'; $('komunikat').className = '';
+  try { const r = await api('/api/telegram-test', {}); $('komunikat').textContent = r.tekst; $('komunikat').className = 'ok'; $('logBox').open = true; odswiez(); }
+  catch (e) { $('komunikat').textContent = e.message; $('komunikat').className = 'zle'; }
+};
+$('bKoniec').onclick = async () => {
+  if (!confirm('Zamknąć program skanera? Automatyczne skany w tle przestaną działać (zadania Harmonogramu Windows zostają).')) return;
+  try { await api('/api/koniec', {}); } catch (e) {}
+  zamkniety = true;
+  document.body.innerHTML = '<div style="display:grid;place-content:center;height:100vh;text-align:center;font:18px system-ui;color:#14181f;grid-row:1/-1">Program skanera zamknięty.<br><small style="color:#5d6675">Aby wrócić, kliknij ikonę „Skaner Ichimoku” na pulpicie.</small></div>';
+  setTimeout(() => window.close(), 800);
+};
+let zamkniety = false;
+window.addEventListener('pagehide', () => { if (!zamkniety) { try { navigator.sendBeacon('/api/zamknieto?t=' + TOKEN); } catch (e) {} } });
+odswiez();
+}
+</script>
+</body>
+</html>
