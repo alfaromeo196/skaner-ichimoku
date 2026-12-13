@@ -5,7 +5,8 @@ name: Skan Ichimoku
 #  H4      :12 po zamknięciu świec 4h (zimą 02, 06, 10, 14, 18; latem godzinę wcześniej – stąd obie godziny);
 #          sprawdza sytuacje D1 z aktualnym potwierdzeniem H4 → „WEJDŹ TERAZ”
 #  TG      :40 co godzinę – komendy z Telegrama (/wszedlem, /wyszedlem, /stop, /pozycje) i prowadzenie pozycji
-#  TYDZIEN niedziela 17:07 – podsumowanie tygodnia na Telegram
+#  TYDZIEN niedziela 17:07 – podsumowanie tygodnia na Telegram + wideo z okazjami D1 (3 wersje, z lektorem)
+#  WIDEO   tylko wideo tygodnia (ręcznie, bez skanu i bez publikacji strony)
 # Przycisk „Run workflow” uruchamia wybrany tryb od razu.
 on:
   schedule:
@@ -19,7 +20,7 @@ on:
       interwal:
         description: "Tryb skanu"
         type: choice
-        options: [D1, H4, TG, TYDZIEN]
+        options: [D1, H4, TG, TYDZIEN, WIDEO]
         default: D1
 
 permissions:
@@ -58,6 +59,7 @@ jobs:
           echo "IV=$IV" >> "$GITHUB_ENV"
 
       - name: Skan i strona
+        if: env.IV != 'WIDEO'
         env:
           TZ: Europe/Warsaw
           ICHIMOKU_TELEGRAM_TOKEN: ${{ secrets.ICHIMOKU_TELEGRAM_TOKEN }}
@@ -81,17 +83,41 @@ jobs:
           git commit -q -m "Skan $IV $(date -u +%Y-%m-%d_%H%M)" || echo "Bez zmian"
           git push
 
+      - name: Wideo tygodnia (prywatne, na Telegram)
+        if: env.IV == 'TYDZIEN' || env.IV == 'WIDEO'
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          TZ: Europe/Warsaw
+          ICHIMOKU_TELEGRAM_TOKEN: ${{ secrets.ICHIMOKU_TELEGRAM_TOKEN }}
+          ICHIMOKU_TELEGRAM_CHAT: ${{ secrets.ICHIMOKU_TELEGRAM_CHAT }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin fonts-dejavu-core ffmpeg > /dev/null
+          pip install -q edge-tts requests beautifulsoup4 pillow
+          python3 wideo/wideo_tygodnia.py
+
+      - name: Kopia wideo (7 dni, tylko dla zalogowanych)
+        if: env.IV == 'TYDZIEN' || env.IV == 'WIDEO'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: wideo-tygodnia
+          path: wideo_out/*.mp4
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Przygotuj stronę
-        if: env.IV != 'TG'
+        if: env.IV != 'TG' && env.IV != 'WIDEO'
         uses: actions/configure-pages@v5
 
       - name: Spakuj stronę
-        if: env.IV != 'TG'
+        if: env.IV != 'TG' && env.IV != 'WIDEO'
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs
 
       - name: Opublikuj stronę
-        if: env.IV != 'TG'
+        if: env.IV != 'TG' && env.IV != 'WIDEO'
         id: publikacja
         uses: actions/deploy-pages@v4
