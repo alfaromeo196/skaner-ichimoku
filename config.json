@@ -1,0 +1,120 @@
+{
+  "godzina_skanu": "23:05",
+  "strefa_czasowa": "Europe/Warsaw",
+  "dni_skanu": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "okres_danych": "3y",
+  "katalog_raportow": "raporty",
+  "ichimoku": {
+    "tenkan": 9,
+    "kijun": 26,
+    "senkou_b": 52
+  },
+  "zigzag_atr_okres": 14,
+  "zigzag_atr_mnoznik": 2,
+  "tolerancja_swiec": 1,
+  "horyzont_henka_bi": 5,
+  "kihon_max": 76,
+  "punkty_cyklu": 3,
+  "prog_okazji": 8,
+  "min_rr": 1.5,
+  "wykresy": true,
+  "otworz_raport": true,
+  "kolejnosc_grup": [
+    "Pary z USD",
+    "Pary z JPY"
+  ],
+  "instrumenty": {
+    "Pary z JPY": [
+      "EURJPY=X",
+      "GBPJPY=X",
+      "CHFJPY=X",
+      "CADJPY=X",
+      "AUDJPY=X",
+      "NZDJPY=X"
+    ],
+    "Pary z USD": [
+      "EURUSD=X",
+      "USDCHF=X",
+      "GBPUSD=X",
+      "USDCAD=X",
+      "AUDUSD=X",
+      "NZDUSD=X",
+      "USDJPY=X"
+    ]
+  },
+  "tradingview_wykres": true,
+  "tradingview_gielda": "OANDA",
+  "wykres_sesje": 120,
+  "interwal": "D1",
+  "kapital": 10000,
+  "waluta_konta": "PLN",
+  "ryzyko_proc": 1,
+  "jednostek_w_locie": 100000,
+  "min_lot": 0.01,
+  "krok_lota": 0.01,
+  "potwierdzenie_h4": true,
+  "wymagaj_zgodnosci_h4": true,
+  "sledzenie_sygnalow": true,
+  "maks_swiec_pozycji": 0,
+  "spread_pips": {
+    "AUDJPY": 1.9,
+    "AUDUSD": 1.3,
+    "CADJPY": 2.5,
+    "CHFJPY": 2.8,
+    "EURJPY": 1.8,
+    "EURUSD": 1,
+    "GBPJPY": 2.8,
+    "GBPUSD": 1.5,
+    "NZDJPY": 2.5,
+    "NZDUSD": 1.8,
+    "USDCAD": 1.8,
+    "USDCHF": 1.6,
+    "USDJPY": 1.2
+  },
+  "historia_d1_lat": 10,
+  "telegram": {
+    "wlaczony": false,
+    "zmienna_tokenu": "ICHIMOKU_TELEGRAM_TOKEN",
+    "chat_id": "",
+    "wyslij_raport": false
+  },
+  "auto_skan_d1_w_panelu": false,
+  "auto_skan_h4_w_panelu": false,
+  "tryb_raportu": "prosty",
+  "skan_przy_starcie": true,
+  "tryb_poczatkujacy": true,
+  "pary_poczatkujacego": [
+    "EURUSD=X",
+    "GBPUSD=X",
+    "USDJPY=X",
+    "AUDUSD=X"
+  ],
+  "dni_bez_notowan": [
+    "12-25",
+    "01-01"
+  ],
+  "zrodlo_danych": "yahoo_1h",
+  "tylko_zamkniete_swiece": true,
+  "oanda_konto": "practice",
+  "oanda_zmienna_tokenu": "OANDA_TOKEN",
+  "oanda_cena": "M",
+  "pomiar": "E",
+  "kyushu_okres": 9,
+  "email": {
+    "wlaczony": false,
+    "serwer": "smtp.gmail.com",
+    "port": 587,
+    "login": "twoj.adres@gmail.com",
+    "zmienna_hasla": "ICHIMOKU_SMTP_HASLO",
+    "nadawca": "twoj.adres@gmail.com",
+    "odbiorcy": [
+      "twoj.adres@gmail.com"
+    ]
+  }
+}
