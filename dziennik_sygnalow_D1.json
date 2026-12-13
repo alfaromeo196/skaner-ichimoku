@@ -92,10 +92,10 @@
       ],
       "loty": 0.01,
       "tp1_osiagniety": false,
-      "otwarta": true,
-      "wynik": "",
+      "otwarta": false,
+      "wynik": "anulowane – wejście z H4 bez fali N na H4 (błąd poprawiony w 5.4)",
       "r": 0,
-      "data_zamkniecia": "0001-01-01T00:00:00Z",
+      "data_zamkniecia": "2026-12-13T18:52:13Z",
       "ostatnia_sprawdzona": "2026-12-11T00:00:00Z",
       "swiec": 0,
       "typ": "rynkowe",
@@ -104,7 +104,7 @@
       "czeka_swiec": 0,
       "uniewaznienie": 0,
       "wejscie_na_otwarciu": true,
-      "anulowana": false,
+      "anulowana": true,
       "data_wejscia": "0001-01-01T00:00:00Z",
       "koszt_r": 0.012541852426944933
     }
