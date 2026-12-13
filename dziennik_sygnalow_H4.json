@@ -1,0 +1,91 @@
+{
+  "pozycje": [
+    {
+      "id": "EURJPY-20261211-1900",
+      "symbol": "EURJPY=X",
+      "interwal": "H4",
+      "kierunek": "spadek",
+      "zrodlo": "H4",
+      "data_sygnalu": "2026-12-11T19:00:00+01:00",
+      "wejscie": 174.00399780273438,
+      "sl_start": 175.07167380196708,
+      "sl": 175.07167380196708,
+      "tp": [
+        172.7570037841797,
+        172.18701171875
+      ],
+      "tp_nazwy": [
+        "N",
+        "V"
+      ],
+      "loty": 0.03,
+      "tp1_osiagniety": false,
+      "otwarta": true,
+      "wynik": "",
+      "r": 0,
+      "data_zamkniecia": "0001-01-01T00:00:00Z",
+      "ostatnia_sprawdzona": "2026-12-11T19:00:00+01:00",
+      "swiec": 0,
+      "typ": "rynkowe",
+      "oczekuje": false,
+      "waznosc_swiec": 0,
+      "czeka_swiec": 0,
+      "uniewaznienie": 0,
+      "wejscie_na_otwarciu": true,
+      "anulowana": false,
+      "data_wejscia": "0001-01-01T00:00:00Z",
+      "koszt_r": 0.01685904713877231
+    },
+    {
+      "id": "AUDJPY-20261211-1900-L",
+      "symbol": "AUDJPY=X",
+      "interwal": "H4",
+      "kierunek": "spadek",
+      "zrodlo": "H4",
+      "data_sygnalu": "2026-12-11T19:00:00+01:00",
+      "wejscie": 105.63999938964844,
+      "sl_start": 106.78392492021833,
+      "sl": 106.78392492021833,
+      "tp": [
+        104.82699584960938,
+        103.5260009765625
+      ],
+      "tp_nazwy": [
+        "N",
+        "V"
+      ],
+      "loty": 0.03,
+      "tp1_osiagniety": false,
+      "otwarta": true,
+      "wynik": "",
+      "r": 0,
+      "data_zamkniecia": "0001-01-01T00:00:00Z",
+      "ostatnia_sprawdzona": "2026-12-11T19:00:00+01:00",
+      "swiec": 0,
+      "typ": "limit",
+      "oczekuje": true,
+      "waznosc_swiec": 3,
+      "czeka_swiec": 0,
+      "uniewaznienie": 106.77899932861328,
+      "wejscie_na_otwarciu": false,
+      "anulowana": false,
+      "data_wejscia": "0001-01-01T00:00:00Z",
+      "koszt_r": 0.01660947281291507
+    }
+  ],
+  "ostatnie_akcje": {
+    "AUDJPY=X": "CZEKAJ NA STREFĘ",
+    "AUDUSD=X": "CZEKAJ NA STREFĘ",
+    "CADJPY=X": "NIC",
+    "CHFJPY=X": "NIC",
+    "EURJPY=X": "SPRZEDAJ",
+    "EURUSD=X": "NIC",
+    "GBPJPY=X": "NIC",
+    "GBPUSD=X": "CZEKAJ NA STREFĘ",
+    "NZDJPY=X": "NIC",
+    "NZDUSD=X": "CZEKAJ NA STREFĘ",
+    "USDCAD=X": "NIC",
+    "USDCHF=X": "CZEKAJ NA STREFĘ",
+    "USDJPY=X": "CZEKAJ NA STREFĘ"
+  }
+}
