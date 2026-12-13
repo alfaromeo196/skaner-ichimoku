@@ -476,23 +476,47 @@ def tydzien_zakres(r):
 
 
 def dni_zmiany_wiersze(r, od, do):
-    dni = {}
+    """Dni zmiany z kart par (najbliższy) i z dni_zmiany.json – bez powtórzeń para/dzień."""
+    dni, byly = {}, set()
+    for k in r["karty"]:
+        if len(k["kol"]) < 2:
+            continue
+        m = re.match(r"(?:pn|wt|śr|cz|pt|sb|nd) (\d{1,2})\.(\d{1,2})", k["kol"][1][1])
+        if not m:
+            continue
+        d = dt.date(od.year if int(m[2]) >= od.month or od.month < 12 else od.year + 1, int(m[2]), int(m[1]))
+        if od <= d <= do + dt.timedelta(days=2):
+            pow_ = re.findall(r"(Henka-Bi – [^;·(]+|T\d'?)", k["kol"][1][2])
+            pow_ = [re.sub(r" od .*", "", x.replace("Henka-Bi – ", "")).strip() for x in pow_[:2]]
+            dni.setdefault(d, []).append(f"{k['para']} ({', '.join(dict.fromkeys(pow_)) or 'czas'})")
+            byly.add((k["para"], d))
     for sym, lst in r["dni_zmiany"].items():
         for e in lst:
             try:
                 d = dt.date.fromisoformat(e["data"][:10])
             except Exception:
                 continue
-            if od <= d <= do + dt.timedelta(days=2):
+            if od <= d <= do + dt.timedelta(days=2) and (sym.replace("=X", ""), d) not in byly:
                 dni.setdefault(d, []).append(f"{sym.replace('=X', '')} ({e['tekst']})")
-    return [[f"{['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'][d.weekday()]} {d.day:02d}.{d.month:02d}", "; ".join(v)]
-            for d, v in sorted(dni.items())]
+                byly.add((sym.replace("=X", ""), d))
+    wiersze = []
+    for d, v in sorted(dni.items()):
+        etk = f"{['pn', 'wt', 'śr', 'cz', 'pt', 'sb', 'nd'][d.weekday()]} {d.day:02d}.{d.month:02d}"
+        for i in range(0, len(v), 3):
+            wiersze.append([etk if i == 0 else "", "; ".join(v[i:i + 3])])
+    return wiersze
 
 
 def mowa_dni(wiersze):
     if not wiersze:
         return "W tym tygodniu skaner nie wyznaczył dni zmiany."
-    cz = [f"{w[0]}: {re.sub(r' [(][^)]*[)]', '', w[1])}" for w in wiersze]
+    cz, ost = [], None
+    for w in wiersze:
+        pary = re.sub(r' [(][^)]*[)]', '', w[1])
+        if w[0]:
+            cz.append(f"{w[0]}: {pary}")
+        else:
+            cz[-1] += "; " + pary
     return "Dni zmiany w tym tygodniu. " + ". ".join(cz) + ". W te dni trend może się odwrócić albo przyspieszyć."
 
 
