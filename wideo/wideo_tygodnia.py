@@ -2,7 +2,7 @@
 """Cotygodniowe wideo z okazjami D1 – wersja prywatna (tylko Telegram).
 
 Czyta ostatni raport D1 (docs/index.html) i pliki stanu skanera, buduje trzy wideo
-z polskim lektorem: krótkie (2–4 min), średnie (5–8 min) i długie (10–15 min),
+z polskim lektorem: średnie (5–8 min) i długie (10–15 min); krótkie wyłączone,
 i wysyła je na Telegram (sekrety ICHIMOKU_TELEGRAM_TOKEN / ICHIMOKU_TELEGRAM_CHAT).
 
 Użycie:  python3 wideo/wideo_tygodnia.py [--bez-glosu] [--bez-wysylki] [--klatki]
@@ -613,7 +613,8 @@ def scenariusz(r, kat):
 
     pk = lambda k: re.sub(r"\W", "", k["para"])
     wersje = {
-        "krotka": ["00_tytul_k", "01_przeglad"] + [f"10_{pk(k)}_karta_k" for k in g1] + ["20_dni", "21_makro_k", "90_koniec_k"],
+        # wersja krótka wyłączona na życzenie (13.12.2026) – żeby wrócić, odkomentuj:
+        # "krotka": ["00_tytul_k", "01_przeglad"] + [f"10_{pk(k)}_karta_k" for k in g1] + ["20_dni", "21_makro_k", "90_koniec_k"],
         "srednia": ["00_tytul_s", "01_przeglad"]
                    + sum(([f"10_{pk(k)}_karta_p", f"11_{pk(k)}_wykres"] for k in g1), [])
                    + [f"10_{pk(k)}_karta_k" for k in g2] + ["22_sila", "20_dni", "21_makro_k", "90_koniec_s"],
