@@ -1,0 +1,58 @@
+{
+ "AUDUSD=X": [
+  {
+   "data": "2026-12-24T00:00:00Z",
+   "tekst": "T2, T2'"
+  }
+ ],
+ "CADJPY=X": [
+  {
+   "data": "2026-12-25T00:00:00Z",
+   "tekst": "T2, T2'"
+  }
+ ],
+ "CHFJPY=X": [
+  {
+   "data": "2026-12-15T00:00:00Z",
+   "tekst": "T2, T2'"
+  },
+  {
+   "data": "2026-12-16T00:00:00Z",
+   "tekst": "Henka-Bi, T3"
+  }
+ ],
+ "GBPUSD=X": [
+  {
+   "data": "2026-12-14T00:00:00Z",
+   "tekst": "Henka-Bi, T4"
+  }
+ ],
+ "NZDUSD=X": [
+  {
+   "data": "2026-12-14T00:00:00Z",
+   "tekst": "Henka-Bi, T4"
+  }
+ ],
+ "USDCAD=X": [
+  {
+   "data": "2026-12-17T00:00:00Z",
+   "tekst": "Henka-Bi, T4"
+  },
+  {
+   "data": "2026-12-23T00:00:00Z",
+   "tekst": "T2, T2'"
+  }
+ ],
+ "USDCHF=X": [
+  {
+   "data": "2026-12-16T00:00:00Z",
+   "tekst": "Henka-Bi, T3"
+  }
+ ],
+ "USDJPY=X": [
+  {
+   "data": "2026-12-21T00:00:00Z",
+   "tekst": "T2, T2'"
+  }
+ ]
+}

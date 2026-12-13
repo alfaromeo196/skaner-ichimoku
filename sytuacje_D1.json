@@ -1,5 +1,59 @@
 {
   "tydzien": "2026-12-14",
-  "sytuacje": null,
-  "ostatnia_nowa": "0001-01-01T00:00:00Z"
+  "sytuacje": [
+    {
+      "symbol": "AUDUSD=X",
+      "kierunek": "spadek",
+      "akcja": "CZEKAJ NA STREFĘ",
+      "zlecenie": "SELL LIMIT",
+      "cena": 0.657516211271286,
+      "sl": 0.6710093787738255,
+      "tp1": 0.631873607635498,
+      "od_swiecy": "2026-12-11T00:00:00Z",
+      "ost_swieca": "2026-12-11T00:00:00Z",
+      "wykryto": "2026-12-13T18:07:28.374013718+01:00",
+      "stan": "aktywna",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: wykres 4h nie potwierdza, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
+      "makro": "wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
+      "tp": [
+        0.631873607635498,
+        0.6296667456626892,
+        0.6197264194488525
+      ],
+      "tp_nazwy": [
+        "2V",
+        "NT",
+        "3V"
+      ],
+      "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "AUDJPY=X",
+      "kierunek": "spadek",
+      "akcja": "SPRZEDAJ",
+      "zlecenie": "SELL – rynkowe",
+      "cena": 105.26899719238281,
+      "sl": 106.78392492021833,
+      "tp1": 102.76899719238281,
+      "od_swiecy": "2026-12-11T00:00:00Z",
+      "ost_swieca": "2026-12-11T00:00:00Z",
+      "wykryto": "2026-12-13T18:07:28.374013718+01:00",
+      "stan": "aktywna",
+      "rodzaj": "sygnał",
+      "tp": [
+        102.76899719238281,
+        99.97699737548828,
+        98.79100036621094
+      ],
+      "tp_nazwy": [
+        "NT",
+        "N",
+        "2V"
+      ],
+      "loty": 0.01,
+      "wejscie_h4": "2026-12-13T18:07:28.224652203+01:00"
+    }
+  ],
+  "ostatnia_nowa": "2026-12-13T18:07:28.374013718+01:00"
 }

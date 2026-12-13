@@ -1,0 +1,163 @@
+{
+ "pobrano": "2026-12-13T18:07:28.224652203+01:00",
+ "lista": [
+  {
+   "tytul": "CPI m/m",
+   "waluta": "CAD",
+   "waga": "High",
+   "czas": "2026-12-14T13:30:00Z",
+   "prognoza": "-0.4%",
+   "poprzednio": "0.2%"
+  },
+  {
+   "tytul": "Median CPI y/y",
+   "waluta": "CAD",
+   "waga": "High",
+   "czas": "2026-12-14T13:30:00Z",
+   "prognoza": "2.1%",
+   "poprzednio": "2.0%"
+  },
+  {
+   "tytul": "Trimmed CPI y/y",
+   "waluta": "CAD",
+   "waga": "High",
+   "czas": "2026-12-14T13:30:00Z",
+   "prognoza": "1.9%",
+   "poprzednio": "1.8%"
+  },
+  {
+   "tytul": "Unemployment Rate",
+   "waluta": "GBP",
+   "waga": "High",
+   "czas": "2026-12-15T07:00:00Z",
+   "prognoza": "4.6%",
+   "poprzednio": "4.6%"
+  },
+  {
+   "tytul": "Core PPI m/m",
+   "waluta": "USD",
+   "waga": "High",
+   "czas": "2026-12-15T13:30:00Z",
+   "prognoza": "0.2%",
+   "poprzednio": "0.3%"
+  },
+  {
+   "tytul": "PPI m/m",
+   "waluta": "USD",
+   "waga": "High",
+   "czas": "2026-12-15T13:30:00Z",
+   "prognoza": "-0.2%",
+   "poprzednio": "0.3%"
+  },
+  {
+   "tytul": "CPI y/y",
+   "waluta": "GBP",
+   "waga": "High",
+   "czas": "2026-12-16T07:00:00Z",
+   "prognoza": "3.7%",
+   "poprzednio": "3.6%"
+  },
+  {
+   "tytul": "Core Retail Sales m/m",
+   "waluta": "USD",
+   "waga": "High",
+   "czas": "2026-12-16T13:30:00Z",
+   "prognoza": "-0.1%",
+   "poprzednio": "0.6%"
+  },
+  {
+   "tytul": "Retail Sales m/m",
+   "waluta": "USD",
+   "waga": "High",
+   "czas": "2026-12-16T13:30:00Z",
+   "prognoza": "0.0%",
+   "poprzednio": "0.2%"
+  },
+  {
+   "tytul": "GDP q/q",
+   "waluta": "NZD",
+   "waga": "High",
+   "czas": "2026-12-16T21:45:00Z",
+   "prognoza": "0.5%",
+   "poprzednio": "0.2%"
+  },
+  {
+   "tytul": "Employment Change",
+   "waluta": "AUD",
+   "waga": "High",
+   "czas": "2026-12-17T00:30:00Z",
+   "prognoza": "20.5K",
+   "poprzednio": "-43.5K"
+  },
+  {
+   "tytul": "Unemployment Rate",
+   "waluta": "AUD",
+   "waga": "High",
+   "czas": "2026-12-17T00:30:00Z",
+   "prognoza": "4.9%",
+   "poprzednio": "4.9%"
+  },
+  {
+   "tytul": "Monetary Policy Summary",
+   "waluta": "GBP",
+   "waga": "High",
+   "czas": "2026-12-17T12:00:00Z"
+  },
+  {
+   "tytul": "MPC Official Bank Rate Votes",
+   "waluta": "GBP",
+   "waga": "High",
+   "czas": "2026-12-17T12:00:00Z",
+   "prognoza": "6-0-3",
+   "poprzednio": "9-0-0"
+  },
+  {
+   "tytul": "Official Bank Rate",
+   "waluta": "GBP",
+   "waga": "High",
+   "czas": "2026-12-17T12:00:00Z",
+   "prognoza": "4.25%",
+   "poprzednio": "4.00%"
+  },
+  {
+   "tytul": "Main Refinancing Rate",
+   "waluta": "EUR",
+   "waga": "High",
+   "czas": "2026-12-17T13:15:00Z",
+   "prognoza": "2.90%",
+   "poprzednio": "2.65%"
+  },
+  {
+   "tytul": "Monetary Policy Statement",
+   "waluta": "EUR",
+   "waga": "High",
+   "czas": "2026-12-17T13:15:00Z"
+  },
+  {
+   "tytul": "ECB Press Conference",
+   "waluta": "EUR",
+   "waga": "High",
+   "czas": "2026-12-17T13:45:00Z"
+  },
+  {
+   "tytul": "BOJ Policy Rate",
+   "waluta": "JPY",
+   "waga": "High",
+   "czas": "2026-12-18T03:30:00Z",
+   "prognoza": "\u003c1.50%",
+   "poprzednio": "\u003c1.25%"
+  },
+  {
+   "tytul": "Monetary Policy Statement",
+   "waluta": "JPY",
+   "waga": "High",
+   "czas": "2026-12-18T03:30:00Z"
+  },
+  {
+   "tytul": "BOJ Press Conference",
+   "waluta": "JPY",
+   "waga": "High",
+   "czas": "2026-12-18T06:30:00Z"
+  }
+ ]
+}
