@@ -30,13 +30,21 @@ To narzędzie do nauki metody Ichimoku, nie porada inwestycyjna.
 Od teraz strona odświeża się sama po każdym skanie. Na górze: **Dziś** (raport z pomysłem tygodnia),
 **Plan tygodnia**, **Archiwum** (40 ostatnich skanów) i **Odśwież** (ręczny skan – wymaga zalogowania do GitHub).
 
-## Co i kiedy skanuje (wersja 5.2)
+## Co i kiedy skanuje (wersja 5.3)
 
-- **D1** – pon–pt ok. 23:20 czasu polskiego. Strona „D1 dziś” i „Plan tygodnia”. W tabeli „Sytuacje do handlu w tym tygodniu”
-  są **pomysły** (wszystkie warunki dla początkującego) i **sygnały** (KUP/SPRZEDAJ na D1 na wszystkich 13 parach, z listą brakujących warunków).
-- **H4** – po zamknięciu każdej świecy 4h, pon–pt. Strona „H4”: pełny raport 13 par na świecach 4h.
-- **Telegram** – nowy pomysł lub sygnał D1 oraz każda zmiana sygnału H4. Ręczne „Run workflow” wysyła też wiadomość kontrolną.
-- Strona otwiera się w widoku **Pełny**; przełącznik „Początkujący / Prosty / Pełny” jest u góry raportu.
+- **D1** – pon–pt ok. 23:20 czasu polskiego. Strony „D1 dziś”, „Plan tygodnia” (z listą ważnych publikacji) i „H4”.
+  W tabeli tygodnia są **pomysły** (wszystkie warunki) i **sygnały** (KUP/SPRZEDAJ na 13 parach z listą braków).
+- **H4** – po zamknięciu każdej świecy 4h. Sprawdza aktywne sytuacje D1 z aktualnym potwierdzeniem H4.
+  Gdy D1 i H4 są zgodne, przychodzi **jedna** wiadomość „✅ WEJDŹ TERAZ” z gotowym zleceniem (wejście, stop, TP, lot).
+- **Telegram – komendy** (sprawdzane co godzinę, pon–pt):
+  - `/wszedlem EURUSD` – zapis wejścia wg ostatniej sytuacji (albo `/wszedlem EURUSD 1.0852 0.05`)
+  - `/wszedlem EURUSD sprzedaj 1.0852 1.0920` – pozycja spoza skanera (kierunek, cena, stop)
+  - `/stop EURUSD 1.0870`, `/wyszedlem EURUSD 1.0790`, `/pozycje`, `/pomoc`
+- **Prowadzenie pozycji**: TP1 (zamknij połowę, stop na wejście), stop, TP2, dzień zmiany jutro, zamknięcie D1 za chmurą,
+  26 sesji bez TP1.
+- **Kalendarz makro** (Forex Factory): ostrzeżenie przy sygnale; w trybie początkującego wejście wstrzymane na 24 h przed ważną publikacją.
+- **Wyniki** – zakładka z wynikami Twoich transakcji i sygnałów skanera (pomysł vs sygnał). W niedzielę ok. 18:00 podsumowanie tygodnia na Telegram.
+- Kapitał i ryzyko możesz ukryć: sekrety `ICHIMOKU_KAPITAL` (np. 25000) i `ICHIMOKU_RYZYKO` (np. 1) mają pierwszeństwo przed config.json.
 
 ## Ustawienia
 
