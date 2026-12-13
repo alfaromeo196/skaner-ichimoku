@@ -1,0 +1,14 @@
+{
+  "name": "Skaner Ichimoku",
+  "short_name": "Ichimoku",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14181f",
+  "theme_color": "#14181f",
+  "lang": "pl",
+  "icons": [
+    {"src": "ikona-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "ikona-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

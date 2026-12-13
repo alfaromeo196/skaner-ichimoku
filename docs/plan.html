@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang='pl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Plan tygodnia</title><style>body{font-family:Segoe UI,Arial,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;color:#222}
+h1{font-size:22px}h2{font-size:18px;border-bottom:1px solid #ddd;padding-bottom:4px;margin-top:30px}
+h3{font-size:15px;margin:22px 0 4px}li{margin:2px 0;font-size:14px}p{font-size:14px}
+table{border-collapse:collapse;font-size:13px;width:100%}th,td{border:1px solid #ddd;padding:4px 6px;text-align:left}
+th{background:#f3f3f3}tr.kup{background:#e8f5e9}tr.sprz{background:#ffebee}tr.obs{background:#fff8e1}
+.syg{display:inline-block;padding:1px 8px;border-radius:10px;font-size:13px;color:#fff;background:#757575}
+.syg.kup{background:#2e7d32}.syg.sprz{background:#c62828}.syg.obs{background:#ef6c00}.co{margin:3px 0 6px 0;font-size:13px;color:#37474f}
+.co summary{cursor:pointer;color:#1565c0;font-size:12.5px;display:inline-block;padding:1px 8px;border:1px solid #bbdefb;border-radius:10px;background:#f5faff;list-style:none;user-select:none}
+.co summary::-webkit-details-marker{display:none}.co summary::before{content:'▸ '}.co[open] summary::before{content:'▾ '}
+.co>div{margin-top:4px;padding:6px 10px;background:#f6f8fb;border-left:3px solid #90a4ae}
+.prz{position:sticky;top:0;z-index:5;background:#fff;padding:8px 0;border-bottom:1px solid #eceff1;margin-bottom:6px}
+.prz button{padding:5px 12px;margin-right:6px;border:1px solid #90a4ae;background:#fff;border-radius:5px;cursor:pointer;font-size:13px}
+.prz button:hover{background:#eceff1}.prz span{font-size:12px;color:#78909c}.zn{margin:4px 0 0 0;padding-left:18px}.zn li{font-size:13px}
+ul.szcz>li{margin:6px 0}.plan{margin:10px 0 14px 0;padding:10px 12px;border:1px solid #cfd8dc;border-radius:6px;background:#fcfcfc}
+.pt{font-weight:600;margin-bottom:6px}.pl{width:auto;min-width:60%}.pl td,.pl th{font-size:13px}
+tr.we{background:#e3f2fd}tr.sl{background:#ffebee}tr.tp{background:#e8f5e9}.kr li{font-size:13px}
+.ost{color:#b71c1c;font-size:13px;margin:4px 0}.mn{color:#78909c;font-size:12px;margin:4px 0}
+.leg{margin:10px 0;padding:8px 12px;background:#f6f8fb;border-radius:6px}.leg summary{cursor:pointer;font-weight:600}
+.leg li{font-size:13px}details.ins{margin:6px 0;border:1px solid #e0e0e0;border-radius:6px;padding:6px 10px}
+details.ins summary{cursor:pointer;font-size:14px}
+.tvp{margin:0 0 18px 0}.tvp button{padding:6px 12px;border:1px solid #1565c0;background:#e3f2fd;color:#0d47a1;border-radius:5px;cursor:pointer;font-size:13px}
+.tvp a{font-size:13px;margin-left:10px;color:#1565c0}.tvbox{height:620px;margin-top:8px;border:1px solid #cfd8dc;border-radius:6px}.karta td,.karta th{font-size:12.5px;vertical-align:top}.karta small{color:#607d8b}
+.ak{display:inline-block;padding:1px 8px;border-radius:10px;font-weight:600;font-size:12px;background:#eceff1}
+.ak.kup{background:#2e7d32;color:#fff}.ak.sprz{background:#c62828;color:#fff}.ak.obs{background:#ef6c00;color:#fff}.ak.cz{background:#1565c0;color:#fff}
+tr.cz{background:#e3f2fd}
+.plan h3{margin:18px 0 6px;font-size:18px}
+.pl-t{margin:12px 0 4px}
+ul.pl{margin:4px 0 8px;padding-left:20px}
+ul.pl li{margin:6px 0}
+ul.pl small{color:#4a5260}
+table.pl-kal{border-collapse:collapse;width:100%;font-size:13.5px;margin:4px 0}
+table.pl-kal th,table.pl-kal td{border:1px solid #e1e4e9;padding:5px 6px;text-align:center;vertical-align:top}
+table.pl-kal th{background:#f3f5f8}
+
+.pocz-widok h2{margin-top:18px}
+.pm{border:1px solid #dfe3e8;border-left:6px solid #2f6fd6;border-radius:12px;background:#fff;padding:6px 18px 12px;margin:12px 0}
+.pm.kup{border-left-color:#1f8a5b}.pm.sprz{border-left-color:#c9392f}.pm.pusty{border-left-color:#c9ced6}
+.pm h3{font-size:22px;margin:10px 0 6px}
+.pm-blok{background:#fff4e0;border-radius:8px;padding:8px 12px}
+.pm-kw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.pm-kw div{background:#f5f7fa;border-radius:10px;padding:8px 12px;display:grid}
+.pm-kw span{font-size:12.5px;color:#5d6675}.pm-kw b{font-size:22px}
+.pm-kw .minus{color:#c9392f}.pm-kw .plus{color:#1f8a5b}
+.pm-kroki li{margin:4px 0}
+.pm-pary{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.pm-pary div{background:#fff;border:1px solid #e1e4e9;border-radius:10px;padding:8px 12px;display:grid}
+.pm-pary span{font-size:18px}.pm-pary small{color:#5d6675}
+body.pocz .zaaw-widok,body.pocz .pelne{display:none}
+@media(max-width:700px){.pm-kw{grid-template-columns:1fr}}
+
+.tryb{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.tryb button{border:1px solid #c9ced6;background:#fff;border-radius:8px;padding:6px 14px;cursor:pointer;font:inherit}
+.tryb button[aria-pressed=true]{background:#14181f;color:#fff;border-color:#14181f}
+body.prosty .pelne{display:none}
+.sw{display:grid;gap:6px;max-width:640px;margin:8px 0 12px}
+.sw-r{display:grid;grid-template-columns:48px 1fr 74px;gap:10px;align-items:center}
+.sw-t{position:relative;height:16px;background:#f0f2f5;border-radius:4px}
+.sw-t::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:#8a93a0}
+.sw-t i{position:absolute;top:0;bottom:0;border-radius:4px}
+.sw-p{background:#1f8a5b}.sw-m{background:#c9392f}
+.sw-r span{text-align:right;font-variant-numeric:tabular-nums}
+tr.uw td{background:#fff4e0}
+tr.anul td{color:#8a93a0}
+.ostrz{background:#fff4e0;border-left:4px solid #e08a00;padding:10px 14px;margin:10px 0;border-radius:6px}
+.ostrz ul{margin:6px 0}
+.scen{border:1px solid #e1e4e9;border-radius:8px;padding:6px 12px;margin:6px 0;background:#fff}
+.scen summary{cursor:pointer}
+.lk{list-style:none;padding:0;margin:6px 0}
+.lk li{padding:2px 0}
+.lk li.tak span{color:#1f8a5b;font-weight:700}
+.lk li.nie span{color:#c9392f;font-weight:700}
+.lk li.nie{color:#5d6675}
+.lk-p h3{margin:14px 0 4px;font-size:16px}
+.scen-blok{margin:10px 0}
+.lk-p{border:1px solid #e1e4e9;border-radius:10px;padding:4px 16px 12px;margin:14px 0;background:#fcfcfd}
+.coteraz{background:#eef4ff;border-left:4px solid #2f6fd6;padding:8px 12px;border-radius:6px}
+.lk-b li{padding:5px 0}
+.lk-b small,.lk li small{color:#4a5260;display:block;margin-left:22px}
+.lk-wyk{margin:10px 0}.lk-wyk svg{max-width:100%;height:auto}
+table.kal th,table.kal td{text-align:center;min-width:54px;vertical-align:top}
+table.kal td:first-child,table.kal th:first-child{text-align:left}
+table.kal .pon{border-left:2px solid #8a93a0}
+.kz{display:inline-block;font-size:11px;border-radius:5px;padding:1px 5px;margin:1px;background:#e6eefb;color:#2f6fd6;cursor:help}
+.kz.kw{font-weight:700}
+.kz.kl{background:#fbe7e5;color:#c9392f}
+.scroll{overflow-x:auto}
+
+.syt-nowa{background:#e6f4ec;border:2px solid #1f8a5b;border-radius:12px;padding:10px 16px;margin:14px 0;font-size:15px}
+.syt-nowa ul{margin:6px 0}
+.syt h2 small{font-weight:400;color:#5d6675;font-size:14px}
+table.syt-t tr.nowa td{background:#e6f4ec}
+table.syt-t tr.nieakt td{color:#8a93a0}
+body{padding:4px 18px}.plan{border:0;box-shadow:none;padding:0}</style><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#14181f"><link rel="apple-touch-icon" href="ikona-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ichimoku"><style>
+.pasek-chm{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#14181f;color:#fff;
+ padding:10px 14px;margin:-24px -16px 14px;font:14px/1.3 "Segoe UI",system-ui,sans-serif}
+.pasek-chm b{font-size:16px}.pasek-chm span{color:#9aa4b2;font-size:12.5px;margin-right:auto}
+.pasek-chm a{color:#fff;text-decoration:none;padding:6px 10px;border-radius:8px;background:#262c36}
+.pasek-chm a.akt{background:#1f8a5b}
+img,svg{max-width:100%;height:auto}
+table{display:block;overflow-x:auto}
+@media(max-width:700px){body{margin:12px auto;padding:0 10px}.pasek-chm{margin:-12px -10px 12px}.k42-3{grid-template-columns:1fr}
+ .tvp,.tvbox{display:none}h1{font-size:19px}}
+</style></head><body><nav class="pasek-chm"><b>Skaner Ichimoku</b><span>dane z 13.12 16:51</span><a href="./">Dziś</a><a href="plan.html" class="akt">Plan tygodnia</a><a href="archiwum.html">Archiwum</a><a href="https://github.com/alfaromeo196/skaner-ichimoku/actions/workflows/skan.yml" target="_blank" rel="noopener">Odśwież ↗</a></nav><div class='syt'><h2 id='sytuacje'>Sytuacje do handlu w tym tygodniu <small>(14.12 – 18.12.2026)</small></h2><p class='mn'>Od początku tygodnia nie pojawiła się żadna sytuacja do handlu. Skaner sprawdza to po każdej świecy dziennej i da znać, gdy coś się pojawi.</p></div><div class='pocz-widok'><h2 id='pomysl'>Pomysł na ten tydzień</h2><p class='mn'>Tryb początkujący: tylko pary AUDUSD, EURUSD, GBPUSD, USDJPY, najwyżej 2 pomysły, i tylko gdy spełnione są wszystkie ważne warunki. Ryzyko 0.5% kapitału na transakcję (50 PLN), najwyżej 2 otwarte pozycje.</p><div class='pm pusty'><h3>W tym tygodniu brak pomysłu</h3><p>Żadna z Twoich par nie spełnia wszystkich warunków. To normalne i dobre – czekanie też jest decyzją. Większość strat początkujących bierze się z wchodzenia „na siłę”.</p><p><b>Najbliżej:</b> AUDUSD – brakuje: wykres 4h nie potwierdza, za mały zysk w stosunku do ryzyka, lista kontrolna 6/9, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot).</p></div><h3>Twoje pary</h3><div class='pm-pary'><div><b>EURUSD</b> <span>→ bez kierunku</span><small>dzień zmiany: pn 14.12 · cel: brak celu</small></div><div><b>GBPUSD</b> <span>↓ spadek</span><small>dzień zmiany: pn 14.12 · cel: V 1.27761</small></div><div><b>AUDUSD</b> <span>↓ spadek</span><small>dzień zmiany: pn 14.12 · cel: V 0.64402</small></div><div><b>USDJPY</b> <span>↓ spadek</span><small>dzień zmiany: pn 21.12 · cel: brak celu</small></div></div><div class='ostrz'><b>Pamiętaj w tym tygodniu:</b><ul><li>Pozycja otwarta przez weekend może w poniedziałek otworzyć się z luką – czasem za stopem, ze stratą większą niż zakładana.</li><li>Przed każdym wejściem zajrzyj do kalendarza ekonomicznego (decyzje banków centralnych, inflacja, NFP).</li></ul>Najpierw ćwicz na rachunku demo. To narzędzie do nauki metody, nie porada inwestycyjna.</div><details class='co'><summary>Jak wybierany jest pomysł?</summary><div>Para musi mieć sygnał wejścia (od razu albo zleceniem oczekującym) i spełniać wszystkie te warunki: wykres 4h potwierdza kierunek, siła walut nie jest przeciw, trend nie jest dojrzały (brak 3 fal N), fala nie wygląda na zakończoną, pierwszy cel jest co najmniej 1,5 raza dalej niż stop, lista kontrolna scenariusza spełniona w co najmniej 3/4. Dodatkowo: najwyżej 2 otwarte pozycje naraz i bez dwóch pozycji w tę samą stronę na tej samej walucie. Pełną analizę wszystkich 13 par zobaczysz po kliknięciu „Prosty” albo „Pełny” w przełączniku widoku.</div></details></div><div class='plan'><h2 id='plan'>Plan tygodnia – D1</h2><p class='mn'>Na podstawie skanu po świecy z 11.12.2026. Najbliższa świeca: pn 14.12.</p><h3>Ten tydzień: 14.12 – 18.12.2026</h3><p class='pl-t'><b>1. Wejścia na początek tygodnia</b></p><p class='mn'>Brak sygnałów KUP/SPRZEDAJ – nie otwieraj nowych pozycji na siłę.</p><p class='pl-t'><b>2. Zlecenia oczekujące i alerty</b></p><ul class='pl'><li><b>GBPUSD</b> <span class='ak cz'>SELL LIMIT</span> 1.29949, SL 1.30982 – ważne do śr 16.12 (wygasa w tym tygodniu)<br><small>Dni zmiany: <b>pn 14.12 (Henka-Bi, T4)</b>, śr 16.12 (Henka-Bi), pt 18.12 (Henka-Bi) – w te dni najczęściej kończy się korekta.</small></li><li><b>AUDUSD</b> <span class='ak cz'>SELL LIMIT</span> 0.65752, SL 0.67101 – ważne do śr 16.12 (wygasa w tym tygodniu)<br><small>Dni zmiany: pn 14.12 (Henka-Bi), cz 17.12 (Henka-Bi) – w te dni najczęściej kończy się korekta.</small></li></ul><p class='pl-t'><b>3. Otwarte pozycje (z dziennika)</b></p><ul class='pl'><li><b>AUDJPY</b> SPRZEDAJ (otwarta) – wejście 105.269, stop 106.784<br><small>stop 106.784 i cele bez zmian; po TP1 zamknij połowę i przesuń stop na wejście</small></li></ul><p class='pl-t'><b>Dni zmiany w tym tygodniu</b></p><table class='pl-kal'><tr><th>pn 14.12</th><th>wt 15.12</th><th>śr 16.12</th><th>cz 17.12</th><th>pt 18.12</th></tr><tr><td><b>GBPUSD</b><br>AUDUSD</td><td class='mn'>—</td><td>GBPUSD</td><td>AUDUSD</td><td>GBPUSD</td></tr></table><p class='mn'>Pary z wejściem, zleceniem, pozycją lub planem oraz inne pary, gdy dzień zmiany wskazuje kilka metod naraz (pogrubione). W te dni ruch często się odwraca albo przyspiesza.</p><h3>Plany na następny tydzień: 21.12 – 25.12.2026</h3><ul class='pl'><li><b>GBPUSD</b> – trwa korekta w trendzie spadkowym. Strefa wejścia ok. 1.29949, unieważnienie za 1.35026. Plan: SPRZEDAJ po świecy odwrotu w strefie.</li><li><b>AUDUSD</b> – trwa korekta w trendzie spadkowym. Strefa wejścia ok. 0.65752, unieważnienie za 0.70696. Możliwy koniec korekty (punkt C) w dniu zmiany: wt 22.12 (T1), <b>cz 24.12 (T2, T2&#39;)</b>. Plan: SPRZEDAJ po świecy odwrotu w strefie.</li><li><b>USDJPY</b> – trwa korekta w trendzie spadkowym. Możliwy koniec korekty (punkt C) w dniu zmiany: <b>pn 21.12 (T2, T2&#39;)</b>. Plan: SPRZEDAJ po świecy odwrotu w strefie.</li></ul><p class='pl-t'><b>Dni zmiany w następnym tygodniu</b></p><table class='pl-kal'><tr><th>pn 21.12</th><th>wt 22.12</th><th>śr 23.12</th><th>cz 24.12</th><th>pt 25.12</th></tr><tr><td><b>USDJPY</b></td><td>AUDUSD</td><td class='mn'>—</td><td><b>AUDUSD</b></td><td class='mn'>—</td></tr></table><p class='mn'>Pary z wejściem, zleceniem, pozycją lub planem oraz inne pary, gdy dzień zmiany wskazuje kilka metod naraz (pogrubione). W te dni ruch często się odwraca albo przyspiesza.</p><details class='co'><summary>Co to znaczy?</summary><div>Plan powstaje z ostatniego skanu D1 i zmienia się codziennie – traktuj „następny tydzień” jako listę par do obserwacji, nie gotowe zlecenia. Zasada Kei: kierunek z fal, moment z dni zmiany (czas jest najważniejszy), cel z zasięgów cenowych. Korekty często kończą się w dniu zmiany – dlatego przy parach w korekcie podane są te daty. Kalendarz nie obejmuje danych makroekonomicznych (NFP, decyzje banków centralnych). To nie jest rekomendacja inwestycyjna.</div></details></div><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script></body></html>
