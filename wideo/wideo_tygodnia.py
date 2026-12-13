@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "wideo_out"
 W, H, FPS = 1280, 720, 30
 GLOS = os.environ.get("WIDEO_GLOS", "pl-PL-MarekNeural")
-TEMPO = os.environ.get("WIDEO_TEMPO", "+8%")
+TEMPO = os.environ.get("WIDEO_TEMPO", "+14%")
 ARG = set(sys.argv[1:])
 
 # ---------- kolory i czcionki ----------

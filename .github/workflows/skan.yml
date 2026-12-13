@@ -35,7 +35,7 @@ concurrency:
 jobs:
   skan:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     environment:
       name: github-pages
       url: ${{ steps.publikacja.outputs.page_url }}
@@ -86,7 +86,7 @@ jobs:
       - name: Wideo tygodnia (prywatne, na Telegram)
         if: env.IV == 'TYDZIEN' || env.IV == 'WIDEO'
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 22
         env:
           TZ: Europe/Warsaw
           ICHIMOKU_TELEGRAM_TOKEN: ${{ secrets.ICHIMOKU_TELEGRAM_TOKEN }}
