@@ -58,8 +58,8 @@
     {
       "symbol": "GBPUSD=X",
       "kierunek": "spadek",
-      "akcja": "CZEKAJ NA H4",
-      "zlecenie": "—",
+      "akcja": "SPRZEDAJ",
+      "zlecenie": "SELL – rynkowe",
       "cena": 1.2920564413070679,
       "sl": 1.3098186722823553,
       "tp1": 1.263301968574524,
@@ -69,7 +69,7 @@
       "stan": "aktywna",
       "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 08:00 stopa bezrobocia (GBP); wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
       "rodzaj": "sygnał",
-      "uwaga": "nie spełnia warunków pomysłu: brak sygnału wejścia, wykres 4h nie potwierdza",
+      "uwaga": "nie spełnia warunków pomysłu: stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
       "makro": "wt 15.12 08:00 stopa bezrobocia (GBP); wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
       "tp": [
         1.263301968574524,

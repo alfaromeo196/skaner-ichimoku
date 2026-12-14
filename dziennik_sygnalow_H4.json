@@ -78,14 +78,14 @@
     "AUDUSD=X": "NIC",
     "CADJPY=X": "CZEKAJ NA STREFĘ",
     "CHFJPY=X": "NIC",
-    "EURJPY=X": "SPRZEDAJ",
+    "EURJPY=X": "CZEKAJ NA STREFĘ",
     "EURUSD=X": "NIC",
     "GBPJPY=X": "NIC",
-    "GBPUSD=X": "NIC",
+    "GBPUSD=X": "CZEKAJ NA STREFĘ",
     "NZDJPY=X": "NIC",
     "NZDUSD=X": "NIC",
-    "USDCAD=X": "NIC",
-    "USDCHF=X": "CZEKAJ NA STREFĘ",
+    "USDCAD=X": "CZEKAJ NA STREFĘ",
+    "USDCHF=X": "NIC",
     "USDJPY=X": "NIC"
   }
 }
