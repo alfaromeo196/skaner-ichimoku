@@ -6,16 +6,16 @@
       "kierunek": "spadek",
       "akcja": "CZEKAJ NA STREFĘ",
       "zlecenie": "SELL LIMIT",
-      "cena": 0.657516211271286,
-      "sl": 0.6710093787738255,
+      "cena": 0.6551796495914459,
+      "sl": 0.6711740259613309,
       "tp1": 0.631873607635498,
       "od_swiecy": "2026-12-11T00:00:00Z",
-      "ost_swieca": "2026-12-11T00:00:00Z",
+      "ost_swieca": "2026-12-14T00:00:00Z",
       "wykryto": "2026-12-13T18:07:28.374013718+01:00",
       "stan": "aktywna",
       "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
       "rodzaj": "sygnał",
-      "uwaga": "nie spełnia warunków pomysłu: wykres 4h nie potwierdza, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
+      "uwaga": "nie spełnia warunków pomysłu: wykres 4h nie potwierdza, za mały zysk w stosunku do ryzyka, lista kontrolna 6/9, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
       "makro": "wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD); śr 16.12 14:30 sprzedaż detaliczna bazowa (USD)",
       "tp": [
         0.631873607635498,
@@ -34,11 +34,11 @@
       "kierunek": "spadek",
       "akcja": "CZEKAJ NA STREFĘ",
       "zlecenie": "SELL LIMIT",
-      "cena": 106.97100067138672,
-      "sl": 107.98092923845563,
+      "cena": 106.927001953125,
+      "sl": 107.9605734688895,
       "tp1": 102.76899719238281,
       "od_swiecy": "2026-12-11T00:00:00Z",
-      "ost_swieca": "2026-12-11T00:00:00Z",
+      "ost_swieca": "2026-12-14T00:00:00Z",
       "wykryto": "2026-12-13T18:07:28.374013718+01:00",
       "stan": "aktywna",
       "rodzaj": "sygnał",
@@ -60,11 +60,11 @@
       "kierunek": "spadek",
       "akcja": "SPRZEDAJ",
       "zlecenie": "SELL – rynkowe",
-      "cena": 1.2920564413070679,
-      "sl": 1.3098186722823553,
+      "cena": 1.2847856283187866,
+      "sl": 1.298942744731903,
       "tp1": 1.263301968574524,
       "od_swiecy": "2026-12-11T00:00:00Z",
-      "ost_swieca": "2026-12-11T00:00:00Z",
+      "ost_swieca": "2026-12-14T00:00:00Z",
       "wykryto": "2026-12-13T19:49:48.471681542+01:00",
       "stan": "aktywna",
       "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 08:00 stopa bezrobocia (GBP); wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
@@ -82,7 +82,63 @@
         "E"
       ],
       "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "USDCHF=X",
+      "kierunek": "wzrost",
+      "akcja": "CZEKAJ NA STREFĘ",
+      "zlecenie": "BUY LIMIT",
+      "cena": 0.8427099883556366,
+      "sl": 0.8248646238020488,
+      "tp1": 0.8601399660110474,
+      "od_swiecy": "2026-12-14T00:00:00Z",
+      "ost_swieca": "2026-12-14T00:00:00Z",
+      "wykryto": "2026-12-14T23:10:24.464294903+01:00",
+      "stan": "aktywna",
+      "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: wykres 4h nie potwierdza, za mały zysk w stosunku do ryzyka, lista kontrolna 6/9, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
+      "makro": "wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD); śr 16.12 14:30 sprzedaż detaliczna bazowa (USD)",
+      "tp": [
+        0.8601399660110474,
+        0.8760799765586853,
+        0.8922200202941895
+      ],
+      "tp_nazwy": [
+        "N/V",
+        "E/2V",
+        "3V"
+      ],
+      "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "GBPJPY=X",
+      "kierunek": "spadek",
+      "akcja": "CZEKAJ NA H4",
+      "zlecenie": "—",
+      "cena": 207.843994140625,
+      "sl": 211.21264266967773,
+      "tp1": 203.68800354003906,
+      "od_swiecy": "2026-12-14T00:00:00Z",
+      "ost_swieca": "2026-12-14T00:00:00Z",
+      "wykryto": "2026-12-14T23:10:24.464294903+01:00",
+      "stan": "aktywna",
+      "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 08:00 stopa bezrobocia (GBP)",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: brak sygnału wejścia, wykres 4h nie potwierdza, lista kontrolna 6/9",
+      "makro": "wt 15.12 08:00 stopa bezrobocia (GBP); śr 16.12 08:00 inflacja CPI r/r (GBP)",
+      "tp": [
+        203.68800354003906,
+        203.16200256347656,
+        199.9770050048828
+      ],
+      "tp_nazwy": [
+        "N",
+        "V",
+        "E"
+      ],
+      "wejscie_h4": "0001-01-01T00:00:00Z"
     }
   ],
-  "ostatnia_nowa": "2026-12-13T19:49:48.471681542+01:00"
+  "ostatnia_nowa": "2026-12-14T23:10:24.464294903+01:00"
 }
