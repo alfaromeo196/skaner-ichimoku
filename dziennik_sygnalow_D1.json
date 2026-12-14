@@ -107,6 +107,42 @@
       "anulowana": true,
       "data_wejscia": "0001-01-01T00:00:00Z",
       "koszt_r": 0.012541852426944933
+    },
+    {
+      "id": "AUDJPY-20261211-0000-L",
+      "symbol": "AUDJPY=X",
+      "interwal": "D1",
+      "kierunek": "spadek",
+      "zrodlo": "D1",
+      "data_sygnalu": "2026-12-11T00:00:00Z",
+      "wejscie": 106.97100067138672,
+      "sl_start": 107.98092923845563,
+      "sl": 107.98092923845563,
+      "tp": [
+        102.76899719238281,
+        99.97699737548828
+      ],
+      "tp_nazwy": [
+        "NT",
+        "N"
+      ],
+      "loty": 0.01,
+      "tp1_osiagniety": false,
+      "otwarta": true,
+      "wynik": "",
+      "r": 0,
+      "data_zamkniecia": "0001-01-01T00:00:00Z",
+      "ostatnia_sprawdzona": "2026-12-11T00:00:00Z",
+      "swiec": 0,
+      "typ": "limit",
+      "oczekuje": true,
+      "waznosc_swiec": 3,
+      "czeka_swiec": 0,
+      "uniewaznienie": 111.56500244140625,
+      "wejscie_na_otwarciu": false,
+      "anulowana": false,
+      "data_wejscia": "0001-01-01T00:00:00Z",
+      "koszt_r": 0.018813211765207505
     }
   ],
   "ostatnie_akcje": {
