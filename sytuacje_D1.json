@@ -15,7 +15,7 @@
       "stan": "aktywna",
       "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
       "rodzaj": "sygnał",
-      "uwaga": "nie spełnia warunków pomysłu: wykres 4h nie potwierdza, za mały zysk w stosunku do ryzyka, lista kontrolna 6/9, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
+      "uwaga": "nie spełnia warunków pomysłu: za mały zysk w stosunku do ryzyka, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
       "makro": "wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD); śr 16.12 14:30 sprzedaż detaliczna bazowa (USD)",
       "tp": [
         0.631873607635498,
@@ -59,10 +59,10 @@
     {
       "symbol": "GBPUSD=X",
       "kierunek": "spadek",
-      "akcja": "SPRZEDAJ",
-      "zlecenie": "SELL – rynkowe",
-      "cena": 1.2847856283187866,
-      "sl": 1.298942744731903,
+      "akcja": "CZEKAJ NA STREFĘ",
+      "zlecenie": "SELL LIMIT",
+      "cena": 1.2952289581298828,
+      "sl": 1.3097562875066484,
       "tp1": 1.263301968574524,
       "od_swiecy": "2026-12-11T00:00:00Z",
       "ost_swieca": "2026-12-14T00:00:00Z",
