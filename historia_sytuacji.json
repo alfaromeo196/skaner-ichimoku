@@ -33,5 +33,19 @@
   "rodzaj": "sygnał",
   "od_swiecy": "2026-12-14T00:00:00Z",
   "wykryto": "2026-12-14T23:10:24.464294903+01:00"
+ },
+ {
+  "symbol": "AUDUSD=X",
+  "kierunek": "spadek",
+  "rodzaj": "pomysł",
+  "od_swiecy": "2026-12-14T00:00:00Z",
+  "wykryto": "2026-12-15T07:42:26.521253541+01:00"
+ },
+ {
+  "symbol": "USDCAD=X",
+  "kierunek": "wzrost",
+  "rodzaj": "sygnał",
+  "od_swiecy": "2026-12-14T00:00:00Z",
+  "wykryto": "2026-12-15T07:42:26.521253541+01:00"
  }
 ]

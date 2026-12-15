@@ -4,18 +4,17 @@
     {
       "symbol": "AUDUSD=X",
       "kierunek": "spadek",
-      "akcja": "CZEKAJ NA STREFĘ",
-      "zlecenie": "SELL LIMIT",
-      "cena": 0.6551796495914459,
-      "sl": 0.6711740259613309,
+      "akcja": "SPRZEDAJ",
+      "zlecenie": "SELL – rynkowe",
+      "cena": 0.6459113955497742,
+      "sl": 0.6551071958882468,
       "tp1": 0.631873607635498,
       "od_swiecy": "2026-12-11T00:00:00Z",
       "ost_swieca": "2026-12-14T00:00:00Z",
-      "wykryto": "2026-12-13T18:07:28.374013718+01:00",
+      "wykryto": "2026-12-15T07:42:26.521253541+01:00",
       "stan": "aktywna",
       "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
-      "rodzaj": "sygnał",
-      "uwaga": "nie spełnia warunków pomysłu: za mały zysk w stosunku do ryzyka, stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
+      "rodzaj": "pomysł",
       "makro": "wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD); śr 16.12 14:30 sprzedaż detaliczna bazowa (USD)",
       "tp": [
         0.631873607635498,
@@ -27,6 +26,7 @@
         "NT",
         "3V"
       ],
+      "loty": 0.01,
       "wejscie_h4": "0001-01-01T00:00:00Z"
     },
     {
@@ -59,10 +59,10 @@
     {
       "symbol": "GBPUSD=X",
       "kierunek": "spadek",
-      "akcja": "CZEKAJ NA STREFĘ",
-      "zlecenie": "SELL LIMIT",
-      "cena": 1.2952289581298828,
-      "sl": 1.3097562875066484,
+      "akcja": "SPRZEDAJ",
+      "zlecenie": "SELL – rynkowe",
+      "cena": 1.2848185300827026,
+      "sl": 1.2986689337662287,
       "tp1": 1.263301968574524,
       "od_swiecy": "2026-12-11T00:00:00Z",
       "ost_swieca": "2026-12-14T00:00:00Z",
@@ -139,7 +139,36 @@
         "E"
       ],
       "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "USDCAD=X",
+      "kierunek": "wzrost",
+      "akcja": "KUP",
+      "zlecenie": "BUY – rynkowe",
+      "cena": 1.4427499771118164,
+      "sl": 1.4400651965822493,
+      "tp1": 1.4629498720169067,
+      "od_swiecy": "2026-12-14T00:00:00Z",
+      "ost_swieca": "2026-12-14T00:00:00Z",
+      "wykryto": "2026-12-15T07:42:26.521253541+01:00",
+      "stan": "aktywna",
+      "blokada": "ważna publikacja w ciągu 24 h – wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD)",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: trend dojrzały (3 fale N)",
+      "makro": "wt 15.12 14:30 Core PPI m/m (USD); wt 15.12 14:30 PPI m/m (USD); śr 16.12 14:30 sprzedaż detaliczna bazowa (USD)",
+      "tp": [
+        1.4629498720169067,
+        1.4811500310897827,
+        1.484299898147583
+      ],
+      "tp_nazwy": [
+        "N",
+        "2V",
+        "E"
+      ],
+      "loty": 0.06,
+      "wejscie_h4": "0001-01-01T00:00:00Z"
     }
   ],
-  "ostatnia_nowa": "2026-12-14T23:10:24.464294903+01:00"
+  "ostatnia_nowa": "2026-12-15T07:42:26.521253541+01:00"
 }

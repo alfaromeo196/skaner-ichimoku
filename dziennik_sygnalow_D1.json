@@ -287,20 +287,56 @@
       "anulowana": false,
       "data_wejscia": "0001-01-01T00:00:00Z",
       "koszt_r": 0.01838285954111862
+    },
+    {
+      "id": "USDCAD-20261214-0000",
+      "symbol": "USDCAD=X",
+      "interwal": "D1",
+      "kierunek": "wzrost",
+      "zrodlo": "H4 w strefie D1",
+      "data_sygnalu": "2026-12-14T00:00:00Z",
+      "wejscie": 1.4427499771118164,
+      "sl_start": 1.4400651965822493,
+      "sl": 1.4400651965822493,
+      "tp": [
+        1.4629498720169067,
+        1.4811500310897827
+      ],
+      "tp_nazwy": [
+        "N",
+        "2V"
+      ],
+      "loty": 0.06,
+      "tp1_osiagniety": false,
+      "otwarta": true,
+      "wynik": "",
+      "r": 0,
+      "data_zamkniecia": "0001-01-01T00:00:00Z",
+      "ostatnia_sprawdzona": "2026-12-14T00:00:00Z",
+      "swiec": 0,
+      "typ": "rynkowe",
+      "oczekuje": false,
+      "waznosc_swiec": 0,
+      "czeka_swiec": 0,
+      "uniewaznienie": 0,
+      "wejscie_na_otwarciu": true,
+      "anulowana": false,
+      "data_wejscia": "0001-01-01T00:00:00Z",
+      "koszt_r": 0.06704458633310445
     }
   ],
   "ostatnie_akcje": {
     "AUDJPY=X": "CZEKAJ NA STREFĘ",
-    "AUDUSD=X": "CZEKAJ NA STREFĘ",
+    "AUDUSD=X": "SPRZEDAJ",
     "CADJPY=X": "NIC",
     "CHFJPY=X": "NIC",
     "EURJPY=X": "NIC",
     "EURUSD=X": "NIC",
     "GBPJPY=X": "CZEKAJ NA H4",
-    "GBPUSD=X": "CZEKAJ NA STREFĘ",
+    "GBPUSD=X": "SPRZEDAJ",
     "NZDJPY=X": "NIC",
     "NZDUSD=X": "NIC",
-    "USDCAD=X": "NIC",
+    "USDCAD=X": "KUP",
     "USDCHF=X": "CZEKAJ NA STREFĘ",
     "USDJPY=X": "NIC"
   }
