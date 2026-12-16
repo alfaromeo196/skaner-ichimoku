@@ -21,6 +21,20 @@ type CfgTelegram struct {
 	ZmiennaTokenu string `json:"zmienna_tokenu"`
 	ChatID        string `json:"chat_id"`
 	WyslijRaport  bool   `json:"wyslij_raport"`
+	// Od 5.6 program na komputerze domyślnie NIE wysyła na Telegram – robi to chmura GitHub.
+	// Dwa źródła dawały podwójne wiadomości o różnych porach (rejestry chmury i komputera są osobne).
+	ZKomputera bool `json:"z_komputera"`
+}
+
+// wChmurze – skan uruchomiony w GitHub Actions (tryb -chmura); ustawiane w trybChmury.
+var wChmurze bool
+
+// opisSkanu – skąd pochodzi wiadomość: „chmura, skan H4”, „komputer”…
+var opisSkanu = "komputer"
+
+// telegramZTegoMiejsca – czy ten przebieg może wysyłać wiadomości.
+func telegramZTegoMiejsca(cfg Konfig) bool {
+	return cfg.Telegram.Wlaczony && (wChmurze || cfg.Telegram.ZKomputera)
 }
 
 func tokenTelegram(cfg Konfig) (string, error) {

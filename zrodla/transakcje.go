@@ -129,8 +129,8 @@ func komunikatWejscia(s *Sytuacja, w *Wynik, cfg Konfig, nowa bool) string {
 	if nowa {
 		naglowek = "✅ <b>" + html_(tytulSytuacji(*s)) + " – WEJDŹ TERAZ</b>"
 	}
-	t := fmt.Sprintf("%s · %s <b>%s</b>\nD1 %s, H4 potwierdza: %s\n%s",
-		naglowek, html_(paraS(s.Symbol)), html_(akcjaKier(s.Kier)), html_(s.Rodzaj), html_(w.H4.Opis), tekstZlecenia(w, cfg))
+	t := fmt.Sprintf("%s · %s <b>%s</b>\nD1 %s, H4 potwierdza: %s\n%s\n%s",
+		naglowek, html_(paraS(s.Symbol)), html_(akcjaKier(s.Kier)), html_(s.Rodzaj), html_(w.H4.Opis), html_(linijkaCzasuP(*s, false)), tekstZlecenia(w, cfg))
 	if s.Uwaga != "" {
 		t += "\n<i>" + html_(s.Uwaga) + "</i>"
 	}
@@ -142,7 +142,11 @@ func komunikatWejscia(s *Sytuacja, w *Wynik, cfg Konfig, nowa bool) string {
 }
 
 func komunikatNowej(s *Sytuacja, w *Wynik, cfg Konfig) string {
-	t := fmt.Sprintf("🆕 <b>%s</b> · %s <b>%s</b>\n%s", html_(tytulSytuacji(*s)), html_(paraS(s.Symbol)), html_(akcjaKier(s.Kier)), tekstZlecenia(w, cfg))
+	ikona := "🆕"
+	if s.Skad == "dzien" {
+		ikona = "↻"
+	}
+	t := fmt.Sprintf("%s <b>%s</b> · %s <b>%s</b>\n%s\n%s", ikona, html_(tytulSytuacji(*s)), html_(paraS(s.Symbol)), html_(akcjaKier(s.Kier)), html_(linijkaCzasu(*s)), tekstZlecenia(w, cfg))
 	if s.Blokada != "" {
 		t += "\n⛔ Teraz nie wchodź: " + html_(s.Blokada)
 	} else {

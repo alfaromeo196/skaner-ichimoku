@@ -299,6 +299,7 @@ type Ustawienia struct {
 	TgWlaczony      bool    `json:"telegram_wlaczony"`
 	TgChatID        string  `json:"telegram_chat_id"`
 	TgRaport        bool    `json:"telegram_wyslij_raport"`
+	TgZKomputera    bool    `json:"telegram_z_komputera"`
 	TgToken         bool    `json:"telegram_token_ustawiony"` // tylko do odczytu
 	TrybRaportu     string  `json:"tryb_raportu"`
 	SkanPrzyStarcie bool    `json:"skan_przy_starcie"`
@@ -314,7 +315,7 @@ func ustawieniaZ(cfg Konfig) Ustawienia {
 	_, terr := tokenTelegram(cfg)
 	return Ustawienia{cfg.Kapital, cfg.WalutaKonta, cfg.RyzykoProc, cfg.MinLot, cfg.KrokLot, cfg.ProgOkazji, cfg.MinRR,
 		cfg.PotwierdzenieH4, cfg.WymagajH4, cfg.ZrodloDanych, cfg.TVGielda, cfg.GodzinaSkanu, cfg.AutoPanelD1, cfg.AutoPanelH4,
-		cfg.Sledzenie, cfg.Telegram.Wlaczony, cfg.Telegram.ChatID, cfg.Telegram.WyslijRaport, terr == nil, cfg.TrybRaportu, cfg.SkanPrzyStarcie, cfg.TrybPoczatkujacy, cfg.OkienkoNowa,
+		cfg.Sledzenie, cfg.Telegram.Wlaczony, cfg.Telegram.ChatID, cfg.Telegram.WyslijRaport, cfg.Telegram.ZKomputera, terr == nil, cfg.TrybRaportu, cfg.SkanPrzyStarcie, cfg.TrybPoczatkujacy, cfg.OkienkoNowa,
 		strings.Join(func() []string {
 			var l []string
 			for _, s := range cfg.ParyPoczatkujacy {
@@ -376,6 +377,7 @@ func (p *Panel) zapiszUstawienia(u Ustawienia) error {
 	cfg.ZrodloDanych, cfg.TVGielda, cfg.GodzinaSkanu = u.ZrodloDanych, strings.TrimSpace(u.TVGielda), u.GodzinaSkanu
 	cfg.AutoPanelD1, cfg.AutoPanelH4, cfg.Sledzenie = u.AutoPanelD1, u.AutoPanelH4, u.Sledzenie
 	cfg.Telegram.Wlaczony, cfg.Telegram.ChatID, cfg.Telegram.WyslijRaport = u.TgWlaczony, strings.TrimSpace(u.TgChatID), u.TgRaport
+	cfg.Telegram.ZKomputera = u.TgZKomputera
 	cfg.SkanPrzyStarcie = u.SkanPrzyStarcie
 	cfg.TrybPoczatkujacy = u.TrybPocz
 	cfg.OkienkoNowa = u.OkienkoNowa

@@ -139,6 +139,10 @@ func trybChmury(cfgPlik, baza, katalog, csvDir, iv string) error {
 		return err
 	}
 	iv = strings.ToUpper(iv)
+	wChmurze, opisSkanu = true, "chmura, skan "+iv
+	if os.Getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" {
+		opisSkanu += " na zegar/ręcznie"
+	}
 	cfg.Interwal = "D1"
 	ustawInterwal("D1")
 	cfg.TrybRaportu = "pelny" // strona otwiera się w widoku „Pełny”

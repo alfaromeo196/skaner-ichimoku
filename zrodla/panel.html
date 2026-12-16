@@ -196,7 +196,9 @@ label input:not([type=checkbox]),label select{border:1px solid var(--lin);border
         <label class="chk"><input type="checkbox" id="telegram_wlaczony"><span>Wysyłaj powiadomienia o zmianach</span></label>
         <label>chat_id<input id="telegram_chat_id" inputmode="numeric"></label>
         <label class="chk" style="grid-column:auto;align-self:end"><input type="checkbox" id="telegram_wyslij_raport"><span>Dołącz raport</span></label>
+        <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="telegram_z_komputera"><span>Wysyłaj także z tego komputera</span></label>
       </div>
+      <p class="pom">Od wersji 5.6 powiadomienia wysyła chmura GitHub. Program na komputerze domyślnie nie wysyła nic na Telegram – inaczej ten sam sygnał przychodził dwa razy, o różnych godzinach. Zaznacz tylko wtedy, gdy nie używasz chmury.</p>
       <p class="pom" id="tgTok"></p>
       <label class="chk" id="usunTokWiersz" hidden><input type="checkbox" id="telegram_usun_token"><span>Usuń token zapisany w pliku</span></label>
       <div class="rz"><button type="button" class="b2" id="bTg">Sprawdź Telegram / pokaż chat_id</button></div>
@@ -347,7 +349,7 @@ async function uruchom(rodzaj) {
 // ---- ustawienia
 const POLA = ['kapital', 'waluta_konta', 'ryzyko_proc', 'min_lot', 'krok_lota', 'prog_okazji', 'min_rr', 'potwierdzenie_h4', 'wymagaj_zgodnosci_h4',
   'sledzenie_sygnalow', 'zrodlo_danych', 'tradingview_gielda', 'godzina_skanu', 'auto_skan_d1_w_panelu', 'auto_skan_h4_w_panelu',
-  'telegram_wlaczony', 'telegram_chat_id', 'telegram_wyslij_raport', 'tryb_raportu', 'telegram_nowy_token', 'telegram_usun_token', 'skan_przy_starcie',
+  'telegram_wlaczony', 'telegram_chat_id', 'telegram_wyslij_raport', 'telegram_z_komputera', 'tryb_raportu', 'telegram_nowy_token', 'telegram_usun_token', 'skan_przy_starcie',
   'tryb_poczatkujacy', 'pary_poczatkujacego', 'okienko_nowa_sytuacja'];
 function ryzKw() { const k = +$('kapital').value, r = +$('ryzyko_proc').value; $('ryzKw').value = k && r ? (k * r / 100).toLocaleString('pl-PL', { maximumFractionDigits: 2 }) + ' ' + $('waluta_konta').value.toUpperCase() : ''; }
 async function otworzUst() {

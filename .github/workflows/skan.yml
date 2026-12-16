@@ -8,6 +8,8 @@ name: Skan Ichimoku
 #  TYDZIEN niedziela 17:07 – podsumowanie tygodnia na Telegram + wideo z okazjami D1 (średnie i długie, z lektorem)
 #  WIDEO   tylko wideo tygodnia (ręcznie, bez skanu i bez publikacji strony)
 # Przycisk „Run workflow” uruchamia wybrany tryb od razu.
+# Od 5.6: punktualny skan D1 o 23:07 (Europe/Warsaw) przez zewnętrzny zegar (cron-job.org → workflow_dispatch,
+# patrz README). Harmonogramy poniżej zostają jako zapas – GitHub uruchamia je z opóźnieniem 20–90 min.
 on:
   schedule:
     - cron: "20 22 * * 1-5"

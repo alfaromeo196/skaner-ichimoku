@@ -43,7 +43,7 @@ import (
 	_ "time/tzdata" // strefy czasowe wbudowane w program (Windows ich nie ma)
 )
 
-const wersja = "5.5"
+const wersja = "5.6"
 
 // liczby podstawowe Hosody (PWN) wg instrukcji Ichimoku waves meter
 var kihonSuchi = []int{9, 17, 26, 33, 42, 65, 76, 129, 172, 226}
@@ -1674,7 +1674,10 @@ func skanuj(cfg Konfig, baza, csvDir string) (string, error) {
 		log.Printf("Nie zapisano CSV: %v", err)
 	}
 	log.Printf("Raport zapisany: %s", plikHTML)
-	if cfg.Telegram.Wlaczony {
+	if cfg.Telegram.Wlaczony && !telegramZTegoMiejsca(cfg) {
+		log.Printf("Telegram: na komputerze wyłączony – powiadomienia wysyła chmura GitHub (Ustawienia → „także z tego komputera”).")
+	}
+	if telegramZTegoMiejsca(cfg) {
 		if len(zdarzenia) > 0 {
 			tekst := fmt.Sprintf("<b>Skaner Ichimoku %s · %s</b>\n%s", etykietaInterwalu(), teraz.Format("2006-01-02 15:04"), strings.Join(zdarzenia, "\n"))
 			if err := wyslijTelegram(cfg, tekst); err != nil {

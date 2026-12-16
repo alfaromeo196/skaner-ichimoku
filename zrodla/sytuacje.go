@@ -35,6 +35,8 @@ type Sytuacja struct {
 	TPNazwy   []string  `json:"tp_nazwy,omitempty"`
 	Loty      float64   `json:"loty,omitempty"`
 	WejscieH4 time.Time `json:"wejscie_h4,omitempty"` // kiedy wysłano „wejdź teraz”
+	Skad      string    `json:"skad,omitempty"`       // swieca (pierwszy skan po nowej świecy D1), dzien (zmiana w ciągu dnia), awans (sygnał → pomysł)
+	Zrodlo    string    `json:"zrodlo,omitempty"`     // który przebieg wykrył: „chmura, skan H4”…
 	Nowa      bool      `json:"-"`
 }
 
@@ -42,6 +44,7 @@ type RejestrSytuacji struct {
 	Tydzien      string     `json:"tydzien"`
 	Lista        []Sytuacja `json:"sytuacje"`
 	OstatniaNowa time.Time  `json:"ostatnia_nowa"`
+	OstSwieca    time.Time  `json:"ost_swieca_skanu,omitempty"` // najnowsza świeca D1 widziana w poprzednich skanach
 	plik         string
 }
 
@@ -157,6 +160,11 @@ func (r *RejestrSytuacji) aktualizuj(biez []Sytuacja, powody map[string]string, 
 	}
 	var nowe []Sytuacja
 	jest := map[int]bool{}
+	// ta sama świeca D1 co w poprzednim skanie → to nie nowa świeca, tylko zmiana w ciągu dnia (H4, cena, publikacje)
+	wDniu := !r.OstSwieca.IsZero() && !ost.After(r.OstSwieca)
+	if ost.After(r.OstSwieca) {
+		r.OstSwieca = ost
+	}
 	for _, b := range biez {
 		znal := -1
 		for i, s := range r.Lista {
@@ -170,7 +178,8 @@ func (r *RejestrSytuacji) aktualizuj(biez []Sytuacja, powody map[string]string, 
 			s.Akcja, s.Zlecenie, s.Cena, s.SL, s.TP1, s.Ost, s.Blokada = b.Akcja, b.Zlecenie, b.Cena, b.SL, b.TP1, b.Ost, b.Blokada
 			s.TP, s.TPNazwy, s.Loty, s.Makro = b.TP, b.TPNazwy, b.Loty, b.Makro
 			if s.Rodzaj == "sygnał" && b.Rodzaj == "pomysł" { // sygnał spełnił wszystkie warunki – powiadamiamy jeszcze raz
-				b.Wykryto, b.Nowa = teraz, true
+				b.Wykryto, b.Nowa, b.Skad, b.Zrodlo = teraz, true, "awans", opisSkanu
+				b.Od = s.Od
 				nowe = append(nowe, b)
 				s.Wykryto = teraz
 			}
@@ -178,7 +187,10 @@ func (r *RejestrSytuacji) aktualizuj(biez []Sytuacja, powody map[string]string, 
 			jest[znal] = true
 			continue
 		}
-		b.Wykryto, b.Nowa = teraz, true
+		b.Wykryto, b.Nowa, b.Skad, b.Zrodlo = teraz, true, "swieca", opisSkanu
+		if wDniu {
+			b.Skad = "dzien"
+		}
 		r.Lista = append(r.Lista, b)
 		jest[len(r.Lista)-1] = true
 		nowe = append(nowe, b)
@@ -200,10 +212,50 @@ func (r *RejestrSytuacji) aktualizuj(biez []Sytuacja, powody map[string]string, 
 
 // nagłówek powiadomienia, np. „Nowy pomysł D1”
 func tytulSytuacji(s Sytuacja) string {
+	r := "sygnał"
 	if s.Rodzaj == "pomysł" {
-		return "Nowy pomysł D1"
+		r = "pomysł"
 	}
-	return "Nowy sygnał D1"
+	switch s.Skad {
+	case "dzien":
+		return strings.ToUpper(r[:1]) + r[1:] + " D1 – zmiana w ciągu dnia"
+	case "awans":
+		return "Pomysł D1 – sygnał spełnił wszystkie warunki"
+	}
+	return "Nowy " + r + " D1"
+}
+
+var dniPL = []string{"nd", "pn", "wt", "śr", "cz", "pt", "sb"}
+
+func dataPL(t time.Time) string { return dniPL[t.Weekday()] + " " + t.Format("02.01") }
+
+// linijkaCzasu – na której świecy D1 oparty jest sygnał, kiedy i który przebieg go wykrył, i dlaczego o tej porze.
+func linijkaCzasu(s Sytuacja) string { return linijkaCzasuP(s, true) }
+
+func linijkaCzasuP(s Sytuacja, pelna bool) string {
+	t := ""
+	if !s.Od.IsZero() {
+		t = "📅 Świeca D1 z " + dataPL(s.Od.UTC()) + " (zamknięta 23:00)"
+	}
+	if !s.Wykryto.IsZero() {
+		w := s.Wykryto.In(strefaPL)
+		t += " · wykryto " + dataPL(w) + " " + w.Format("15:04")
+		if s.Zrodlo != "" {
+			t += " (" + s.Zrodlo + ")"
+		}
+	}
+	if !pelna {
+		return t
+	}
+	switch s.Skad {
+	case "dzien":
+		t += "\n↻ To nie nowa świeca D1 – ta sama świeca była już liczona wcześniej. Decyzja zmieniła się w ciągu dnia: skan sprawdza też wykres 4h, bieżącą cenę wobec strefy wejścia i blokadę przed publikacjami."
+	case "awans":
+		t += "\n⬆ Wcześniejszy sygnał spełnia teraz wszystkie warunki pomysłu (m.in. potwierdzenie 4h)."
+	case "swieca":
+		t += "\nPierwszy skan po zamknięciu tej świecy D1."
+	}
+	return t
 }
 
 func opisSytuacji(s Sytuacja) string {

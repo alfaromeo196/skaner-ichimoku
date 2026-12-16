@@ -59,6 +59,39 @@ W repozytorium kliknij `config.json` → ikona ołówka → zmień → **Commit 
 | `min_lot`, `krok_lota` | najmniejsza pozycja u brokera (np. `0.01`) |
 | `prog_okazji`, `min_rr` | progi sygnałów (pełny skaner) |
 
+## Punktualny skan po zamknięciu D1 – zewnętrzny zegar (od 5.6)
+
+Zegar GitHuba (`schedule`) bywa spóźniony o 20–90 minut, a w szczycie pomija przebiegi.
+14.12.2026 skan D1 z 23:20 ruszył o 0:37. Skan uruchomiony przez **Run workflow** (`workflow_dispatch`)
+startuje zwykle w ciągu minuty – dlatego zewnętrzny zegar woła go o stałej godzinie.
+Stare harmonogramy zostają jako zapas; sygnał nie przyjdzie drugi raz (rejestr sytuacji).
+
+**1. Token GitHub (tylko do uruchamiania skanu)**
+GitHub → zdjęcie profilu → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**:
+- Token name: `zegar-skanera`, Expiration: 1 rok,
+- Repository access: **Only select repositories** → `skaner-ichimoku`,
+- Permissions → Repository permissions → **Actions: Read and write** (nic więcej),
+- **Generate token** i skopiuj (pokazuje się tylko raz). Nie wklejaj go do czatu ani do plików w repozytorium.
+
+**2. Zegar – [cron-job.org](https://cron-job.org) (darmowe konto)** → **Create cronjob**:
+- Title: `Skaner D1`
+- URL: `https://api.github.com/repos/alfaromeo196/skaner-ichimoku/actions/workflows/skan.yml/dispatches`
+- Execution schedule: **Custom** – godzina **23:07**, dni **poniedziałek–piątek**, strefa czasowa **Europe/Warsaw**
+  (świeca D1 zamyka się o 23:00 czasu polskiego przez cały rok; 23:07 daje Yahoo kilka minut na dane).
+- Zakładka **Advanced**:
+  - Request method: **POST**
+  - Headers: `Authorization` = `Bearer TWÓJ_TOKEN`, `Accept` = `application/vnd.github+json`, `X-GitHub-Api-Version` = `2022-11-28`
+  - Request body: `{"ref":"main","inputs":{"interwal":"D1"}}`
+- **Create** → **Test run**: odpowiedź **204** = działa, a w zakładce **Actions** pojawia się skan D1.
+  401 – zły token; 404 – zła nazwa repozytorium albo token bez dostępu do niego; 422 – zła treść (body).
+
+Opcjonalnie tak samo skan H4 – body `{"ref":"main","inputs":{"interwal":"H4"}}`, godziny 3:07, 7:07, 11:07, 15:07, 19:07
+(zamknięcia świec 4h w czasie polskim; latem w USA przez kilka tygodni przesunięcie o godzinę).
+
+Wiadomość mówi teraz, skąd przyszła: na której świecy D1 oparty jest sygnał, kiedy i który przebieg go wykrył
+(„chmura, skan D1 na zegar/ręcznie”, „chmura, skan H4”) oraz czy to **zmiana w ciągu dnia** na tej samej świecy
+(skan H4 sprawdza też wykres 4h, bieżącą cenę i blokadę przed publikacjami) – wtedy tytuł „↻ Sygnał D1 – zmiana w ciągu dnia”.
+
 ## Telegram (opcjonalnie)
 
 **Settings → Secrets and variables → Actions → New repository secret**, dodaj dwa sekrety:
@@ -67,6 +100,10 @@ W repozytorium kliknij `config.json` → ikona ołówka → zmień → **Commit 
   `https://api.telegram.org/botTWÓJ_TOKEN/getUpdates` i znajdź `"chat":{"id":123456789` – ta liczba to chat_id.
 
 Skaner napisze tylko wtedy, gdy coś się zmieni. Sekrety są niewidoczne dla innych.
+
+Od 5.6 program **SkanerIchimoku.exe na komputerze nie wysyła** wiadomości na Telegram – robi to tylko chmura.
+Wcześniej ten sam sygnał przychodził dwa razy, o różnych godzinach, bo komputer i chmura mają osobne rejestry.
+Jeśli nie używasz chmury: panel → Ustawienia → Telegram → **Wysyłaj także z tego komputera**.
 
 ## Gdy skan się nie udaje
 
