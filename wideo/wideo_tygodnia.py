@@ -62,8 +62,13 @@ AKCJE = {"CZEKAJ NA H4": "czekaj na potwierdzenie z wykresu czterogodzinnego", "
          "REALIZACJA ZYSKU": "realizacja zysku", "TREND": "trend", "SPRZEDAŻ": "sprzedaż", "NIC": "nic nie rób"}
 
 
+METALE = {"XAUUSD": "złoto", "XAGUSD": "srebro"}
+
+
 def para_mowa(p):
     p = p.replace("=X", "")
+    if p in METALE:
+        return METALE[p]
     return f"{WALUTY.get(p[:3], p[:3])} {WALUTY.get(p[3:], p[3:])}"
 
 
@@ -99,7 +104,7 @@ def mowa(t):
     t = re.sub(r"\b(SELL|BUY) STOP\b", lambda m: "zlecenie " + ("sprzedaży" if m[1] == "SELL" else "kupna") + " stop", t)
     t = re.sub(r"\bSELL\b", "sprzedaż", t)
     t = re.sub(r"\bBUY\b", "kupno", t)
-    t = re.sub(r"\b([A-Z]{6})(=X)?\b", lambda m: para_mowa(m[1]) if m[1][:3] in WALUTY and m[1][3:] in WALUTY else m[0], t)
+    t = re.sub(r"\b([A-Z]{6})(=X)?\b", lambda m: para_mowa(m[1]) if m[1] in METALE or (m[1][:3] in WALUTY and m[1][3:] in WALUTY) else m[0], t)
     zam = [(r"\bSL\b", "stop"), (r"\bTP1\b", "pierwszy cel"), (r"\bTP2\b", "drugi cel"), (r"\bTP3\b", "trzeci cel"),
            (r"\bwykres 4h\b", "wykres czterogodzinny"), (r"potwierdzenie H4", "potwierdzenie z wykresu czterogodzinnego"),
            (r"\bna H4\b", "na wykresie czterogodzinnym"), (r"z H4\b", "z wykresu czterogodzinnego"), (r"\bH4\b", "wykres czterogodzinny"), (r"\b4h\b", "czterogodzinny"),

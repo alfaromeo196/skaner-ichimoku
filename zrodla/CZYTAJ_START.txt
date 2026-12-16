@@ -15,7 +15,7 @@ JAK ZACZĄĆ
 3. Na pytanie „Zainstalować?” kliknij „Tak”. Na pulpicie pojawi się
    ikona „Ichimoku Start”. Od teraz klikasz tylko ją.
 
-Po otwarciu program sam pobiera notowania 13 par walut, jeśli od
+Po otwarciu program sam pobiera notowania wszystkich par, jeśli od
 ostatniego razu zamknęła się nowa świeca dzienna (od poniedziałku do
 piątku ok. 23:00 czasu polskiego – świeca kończy się o 17:00 w Nowym
 Jorku). Przycisk „Odśwież dane” robi to na żądanie.
@@ -24,7 +24,7 @@ Zamknięcie okna kończy program.
 
 CO WIDZISZ
 ----------
-U góry – przyciski 13 par. Strzałka mówi o kierunku fali (↑ wzrost,
+U góry – przyciski par. Strzałka mówi o kierunku fali (↑ wzrost,
 ↓ spadek, → bez kierunku), a „zmiana za N” – za ile świec wypada
 najbliższy dzień zmiany. Fioletowe „zmiana!” = dziś albo jutro.
 

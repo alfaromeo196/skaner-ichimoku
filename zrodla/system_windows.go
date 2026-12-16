@@ -124,7 +124,7 @@ foreach ($f in @([Environment]::GetFolderPath('Desktop'), [Environment]::GetFold
     $s.TargetPath = ` + psTekst(exe) + `
     $s.WorkingDirectory = ` + psTekst(filepath.Dir(exe)) + `
     $s.IconLocation = ` + psTekst(exe+",0") + `
-    $s.Description = ` + psTekst(nazwaAplikacji()+" – 13 par FX") + `
+    $s.Description = ` + psTekst(nazwaAplikacji()+" – pary FX i metale") + `
     $s.Save()
   }
 }`

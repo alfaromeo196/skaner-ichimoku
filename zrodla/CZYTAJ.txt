@@ -107,7 +107,7 @@ NOWOŚCI W WERSJI 5.2 – SYGNAŁY D1 I H4
 
 - Tabela „Sytuacje do handlu w tym tygodniu” pokazuje teraz dwa rodzaje:
   pomysł – spełnia wszystkie warunki dla początkującego,
-  sygnał – KUP/SPRZEDAJ na D1 na dowolnej z 13 par; pod spodem lista
+  sygnał – KUP/SPRZEDAJ na D1 na dowolnej z par skanera; pod spodem lista
   warunków pomysłu, których brakuje. Sygnał to większe ryzyko.
 - Telegram i okienko Windows informują o nowym pomyśle i o nowym sygnale.
   Gdy sygnał zacznie spełniać wszystkie warunki, przyjdzie drugie
@@ -175,7 +175,7 @@ Włączony domyślnie (Ustawienia → Tryb → „Tryb początkujący”).
   dane NFP w pierwszy piątek miesiąca, kalendarz ekonomiczny.
 - Okno skanera jest prostsze: bez przełącznika H4 i testu wstecznego.
   Raport otwiera się w widoku „Początkujący”; przyciski „Prosty”
-  i „Pełny” pokazują pełną analizę wszystkich 13 par.
+  i „Pełny” pokazują pełną analizę wszystkich par.
 - „Plan tygodnia” w trybie początkującym zaczyna się od pomysłu
   tygodnia i obejmuje tylko Twoje pary.
 
@@ -312,7 +312,7 @@ POPRAWKI W WERSJI 3.1
 NOWOŚCI W WERSJI 3.0
 --------------------
 6. Siła walut i ekspozycja. Ranking 8 walut (USD, EUR, GBP, JPY, CHF, CAD,
-   AUD, NZD) od −10 do +10, liczony z 13 par: ruch z 5 i 20 świec
+   AUD, NZD) od −10 do +10, liczony ze wszystkich par walutowych: ruch z 5 i 20 świec
    w jednostkach ATR oraz układ Ichimoku. Raport podaje pary z największą
    różnicą sił. W karcie decyzji: „zgodne z siłą walut” albo ostrzeżenie
    „przeciw sile walut”.

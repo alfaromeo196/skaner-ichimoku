@@ -27,7 +27,9 @@
   "otworz_raport": true,
   "kolejnosc_grup": [
     "Pary z USD",
-    "Pary z JPY"
+    "Pary z JPY",
+    "Krzyżowe EUR i GBP",
+    "Metale"
   ],
   "instrumenty": {
     "Pary z JPY": [
@@ -46,6 +48,21 @@
       "AUDUSD=X",
       "NZDUSD=X",
       "USDJPY=X"
+    ],
+    "Krzyżowe EUR i GBP": [
+      "EURGBP=X",
+      "EURCHF=X",
+      "EURCAD=X",
+      "EURAUD=X",
+      "EURNZD=X",
+      "GBPCAD=X",
+      "GBPCHF=X",
+      "GBPAUD=X",
+      "GBPNZD=X"
+    ],
+    "Metale": [
+      "XAUUSD=X",
+      "XAGUSD=X"
     ]
   },
   "tradingview_wykres": true,

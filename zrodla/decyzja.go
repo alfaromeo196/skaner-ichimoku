@@ -223,10 +223,7 @@ func wielkoscPozycji(d *Decyzja, sym string, cfg Konfig, k *Kursy) {
 		d.LotyOpis = fmt.Sprintf("brak kursu %s/%s – policz ręcznie", kwot, cfg.WalutaKonta)
 		return
 	}
-	jedn := cfg.JednostekLot
-	if jedn <= 0 {
-		jedn = 100000
-	}
+	jedn := jednostekLota(sym, cfg)
 	wartPipsa := pip * jedn * kursQ // wartość 1 pipsa dla 1 lota w walucie rachunku
 	d.RyzykoKwota = cfg.Kapital * cfg.RyzykoProc / 100
 	loty := d.RyzykoKwota / (d.SLPips * wartPipsa)

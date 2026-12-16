@@ -46,8 +46,8 @@ func silaWalut(wyniki []Wynik, cfg Konfig) []SilaW {
 	suma, pop, ile := map[string]float64{}, map[string]float64{}, map[string]int{}
 	for _, wy := range wyniki {
 		b, q, ok := walutyPary(wy.Symbol)
-		if !ok || wy.wyk == nil {
-			continue
+		if !ok || wy.wyk == nil || jestMetal(wy.Symbol) {
+			continue // złoto i srebro nie wchodzą do siły walut
 		}
 		n := len(wy.wyk.S) - 1
 		if n < 61 {
@@ -202,7 +202,7 @@ func silaHTML(sily []SilaW, eksp []Ekspo, wyniki []Wynik, cfg Konfig, zrodloEksp
 	b.WriteString("<details class='co'><summary>Co to znaczy?</summary><div>Siła waluty to średnia z par, w których występuje (skala od −10 do +10). " +
 		"Dla każdej pary liczony jest ruch z ostatnich 5 i 20 świec (w jednostkach ATR, czyli typowego dziennego zasięgu) oraz układ Ichimoku. " +
 		"Wzrost pary dodaje siły walucie bazowej i odejmuje kwotowanej. Strzałka pokazuje zmianę od poprzedniej świecy. " +
-		"Najlepsze transakcje to zwykle kupno mocnej waluty za słabą. Przy 13 parach USD i JPY są liczone z 7 par, pozostałe waluty z 2 – ich wynik jest mniej pewny. " +
+		"Najlepsze transakcje to zwykle kupno mocnej waluty za słabą. USD, JPY, EUR i GBP są liczone z wielu par, CHF, CAD, AUD i NZD z mniejszej liczby – ich wynik jest mniej pewny. Złoto i srebro nie wchodzą do siły walut. " +
 		"W karcie decyzji sygnał zgodny z siłą walut ma dopisek „zgodne z siłą walut”, a przeciwny – ostrzeżenie.</div></details>")
 
 	b.WriteString("<h2>Ekspozycja na waluty</h2>")
@@ -912,7 +912,7 @@ func trybHTML(cfg Konfig) string {
 		`<button type='button' id='trP' onclick="ustawTryb('prosty')">Prosty</button>` +
 		`<button type='button' id='trF' onclick="ustawTryb('pelny')">Pełny</button><span class='mn'>` +
 		map[bool]string{true: "Początkujący: tylko pomysł na ten tydzień i Twoje pary. ", false: ""}[cfg.TrybPoczatkujacy] +
-		`Prosty: karta wszystkich 13 par, siła walut, dziennik i kalendarz. Pełny: dodatkowo wszystkie analizy instrumentów.</span></div>
+		`Prosty: karta wszystkich par, siła walut, dziennik i kalendarz. Pełny: dodatkowo wszystkie analizy instrumentów.</span></div>
 <script>
 function ustawTryb(t) {
   document.body.classList.toggle('pocz', t === 'pocz');

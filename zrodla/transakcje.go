@@ -453,7 +453,7 @@ func listaPozycji(m *MojeTransakcje, ceny map[string]float64) string {
 var swieceGodzinowe = func(sym string) ([]Swieca, error) {
 	godz, ok := zPamieci(sym)
 	if !ok {
-		body, err := pobierzURL(fmt.Sprintf("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1h&includePrePost=false", url.PathEscape(sym)), nil)
+		body, err := pobierzURL(fmt.Sprintf("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=5d&interval=1h&includePrePost=false", url.PathEscape(symbolYahoo(sym))), nil)
 		if err != nil {
 			return nil, err
 		}

@@ -109,7 +109,7 @@ func biezaceSytuacje(wyniki []Wynik, pozycje []Pozycja, cfg Konfig, sily map[str
 				powody[s] = "nie spełnia warunków pomysłu"
 			}
 		}
-		// pozostałe sygnały D1 ze wszystkich 13 par – osobno, jako „sygnał”
+		// pozostałe sygnały D1 ze wszystkich par – osobno, jako „sygnał”
 		for i := range wyniki {
 			w := &wyniki[i]
 			if jestPomysl[w.Symbol] {

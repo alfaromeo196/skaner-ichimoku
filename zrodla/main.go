@@ -43,7 +43,7 @@ import (
 	_ "time/tzdata" // strefy czasowe wbudowane w program (Windows ich nie ma)
 )
 
-const wersja = "5.4"
+const wersja = "5.5"
 
 // liczby podstawowe Hosody (PWN) wg instrukcji Ichimoku waves meter
 var kihonSuchi = []int{9, 17, 26, 33, 42, 65, 76, 129, 172, 226}
@@ -139,10 +139,12 @@ func domyslnaKonfigPelna() Konfig {
 		Ichimoku:       CfgIchimoku{9, 26, 52},
 		ZigzagATROkres: 14, ZigzagATRMnoz: 2.0, Tolerancja: 1, HoryzontHenka: 5,
 		KihonMax: 76, PunktyCyklu: 3, ProgOkazji: 8, MinRR: 1.5, Wykresy: true, OtworzRaport: true,
-		Grupy: []string{"Pary z USD", "Pary z JPY"},
+		Grupy: []string{"Pary z USD", "Pary z JPY", "Krzyżowe EUR i GBP", "Metale"},
 		Instrumenty: map[string][]string{
-			"Pary z USD": {"EURUSD=X", "USDCHF=X", "GBPUSD=X", "USDCAD=X", "AUDUSD=X", "NZDUSD=X", "USDJPY=X"},
-			"Pary z JPY": {"EURJPY=X", "GBPJPY=X", "CHFJPY=X", "CADJPY=X", "AUDJPY=X", "NZDJPY=X"},
+			"Pary z USD":         {"EURUSD=X", "USDCHF=X", "GBPUSD=X", "USDCAD=X", "AUDUSD=X", "NZDUSD=X", "USDJPY=X"},
+			"Pary z JPY":         {"EURJPY=X", "GBPJPY=X", "CHFJPY=X", "CADJPY=X", "AUDJPY=X", "NZDJPY=X"},
+			"Krzyżowe EUR i GBP": {"EURGBP=X", "EURCHF=X", "EURCAD=X", "EURAUD=X", "EURNZD=X", "GBPCAD=X", "GBPCHF=X", "GBPAUD=X", "GBPNZD=X"},
+			"Metale":             {"XAUUSD=X", "XAGUSD=X"},
 		},
 		TVGielda: "OANDA", TVWykres: true, WykresSesje: 120, Interwal: domyslnyInterwal,
 		Kapital: 10000, WalutaKonta: "PLN", RyzykoProc: 1, JednostekLot: 100000, MinLot: 0.01, KrokLot: 0.01,
@@ -177,6 +179,19 @@ func wczytajKonfig(sciezka string) (Konfig, error) {
 	}
 	if len(cfg.Instrumenty) == 0 {
 		cfg.Instrumenty = domyslnaKonfig().Instrumenty
+	}
+	// 5.5: stary zestaw 13 par (tylko grupy USD i JPY) – dopisujemy pary krzyżowe EUR/GBP i metale
+	if _, ok := cfg.Instrumenty["Krzyżowe EUR i GBP"]; !ok && len(cfg.Instrumenty) == 2 && len(cfg.Instrumenty["Pary z USD"]) == 7 && len(cfg.Instrumenty["Pary z JPY"]) == 6 {
+		d := domyslnaKonfig()
+		for _, g := range []string{"Krzyżowe EUR i GBP", "Metale"} {
+			cfg.Instrumenty[g] = d.Instrumenty[g]
+			cfg.Grupy = append(cfg.Grupy, g)
+		}
+		if nb, err := json.MarshalIndent(cfg, "", "  "); err == nil {
+			if os.WriteFile(sciezka, nb, 0o644) == nil {
+				log.Printf("Dodano pary krzyżowe EUR/GBP oraz złoto i srebro do %s", sciezka)
+			}
+		}
 	}
 	if strings.EqualFold(cfg.ZrodloDanych, "yahoo") {
 		cfg.ZrodloDanych = "yahoo_d1"
@@ -219,7 +234,7 @@ func pobierzYahoo(symbol, okres string) ([]Swieca, error) {
 	var ostatniBlad error
 	for _, host := range []string{"query1", "query2"} {
 		u := fmt.Sprintf("https://%s.finance.yahoo.com/v8/finance/chart/%s?range=%s&interval=1d&includePrePost=false&events=div%%2Csplit",
-			host, url.PathEscape(symbol), url.QueryEscape(okres))
+			host, url.PathEscape(symbolYahoo(symbol)), url.QueryEscape(okres))
 		req, _ := http.NewRequest("GET", u, nil)
 		req.Header.Set("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36")
 		req.Header.Set("Accept", "application/json")

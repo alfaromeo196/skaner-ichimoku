@@ -390,7 +390,7 @@ func (p *Panel) zapiszUstawienia(u Ustawienia) error {
 		for _, s := range strings.FieldsFunc(strings.ToUpper(u.ParyPocz), func(r rune) bool { return r == ',' || r == ' ' || r == ';' }) {
 			s = strings.TrimSuffix(s, "=X") + "=X"
 			if !dozw[s] {
-				return fmt.Errorf("para %s nie jest na liście 13 par skanera", strings.TrimSuffix(s, "=X"))
+				return fmt.Errorf("para %s nie jest na liście par skanera", strings.TrimSuffix(s, "=X"))
 			}
 			pary = append(pary, s)
 		}

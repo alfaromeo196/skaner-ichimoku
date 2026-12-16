@@ -199,7 +199,7 @@ func trybChmury(cfgPlik, baza, katalog, csvDir, iv string) error {
 		s := strings.Replace(string(p), "#plan{display:none}", "", 1)
 		zapiszPlik(filepath.Join(katalog, "plan.html"), []byte(dodajPasekChmury(s, "Plan tygodnia", "plan.html", teraz)))
 	}
-	if iv == "H4" || iv == "D1" { // raport H4 – pełny skan 13 par na świecach 4h (bez osobnych powiadomień)
+	if iv == "H4" || iv == "D1" { // raport H4 – pełny skan wszystkich par na świecach 4h (bez osobnych powiadomień)
 		cfgH4 := cfg
 		cfgH4.Interwal, cfgH4.TrybPoczatkujacy = "H4", false
 		cfgH4.Sledzenie = false // H4 tylko potwierdza D1 – wejścia z H4 są śledzone w dzienniku D1 (źródło „H4 w strefie D1”)

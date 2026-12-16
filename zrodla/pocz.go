@@ -339,7 +339,7 @@ func poczatkujacyHTML(wyniki []Wynik, pozycje []Pozycja, cfg Konfig, sily map[st
 		"i spełniać wszystkie te warunki: wykres 4h potwierdza kierunek, siła walut nie jest przeciw, trend nie jest dojrzały (brak 3 fal N), fala nie wygląda na zakończoną, " +
 		"pierwszy cel jest co najmniej 1,5 raza dalej niż stop, lista kontrolna scenariusza spełniona w co najmniej 3/4. " +
 		"Dodatkowo: najwyżej 2 otwarte pozycje naraz i bez dwóch pozycji w tę samą stronę na tej samej walucie. " +
-		"Pełną analizę wszystkich 13 par zobaczysz po kliknięciu „Prosty” albo „Pełny” w przełączniku widoku.</div></details></div>")
+		"Pełną analizę wszystkich par zobaczysz po kliknięciu „Prosty” albo „Pełny” w przełączniku widoku.</div></details></div>")
 	return b.String()
 }
 

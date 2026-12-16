@@ -76,7 +76,7 @@ func pobierzYahooNY(symbol string) ([]Swieca, error) {
 	var ostatniBlad error
 	for _, host := range []string{"query1", "query2"} {
 		u := fmt.Sprintf("https://%s.finance.yahoo.com/v8/finance/chart/%s?range=730d&interval=1h&includePrePost=false",
-			host, url.PathEscape(symbol))
+			host, url.PathEscape(symbolYahoo(symbol)))
 		body, err := pobierzURL(u, nil)
 		if err != nil {
 			ostatniBlad = err

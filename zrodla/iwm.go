@@ -86,8 +86,43 @@ func klasyfikuj(c int) KlasaCzasu {
 
 func dlug(x, y Pivot) int { return y.Idx - x.Idx + 1 }
 
+// metale jako „pary” XAUUSD / XAGUSD: w Yahoo to kontrakty GC=F i SI=F
+var metaleYahoo = map[string]string{"XAUUSD=X": "GC=F", "XAGUSD=X": "SI=F"}
+
+func symbolYahoo(sym string) string {
+	if y, ok := metaleYahoo[strings.ToUpper(sym)]; ok {
+		return y
+	}
+	return sym
+}
+
+func jestMetal(sym string) bool {
+	s := strings.ToUpper(sym)
+	return strings.HasPrefix(s, "XAU") || strings.HasPrefix(s, "XAG")
+}
+
+// liczba jednostek w 1 locie: złoto 100 uncji, srebro 5000 uncji, waluty – z konfiguracji (zwykle 100 000)
+func jednostekLota(sym string, cfg Konfig) float64 {
+	switch s := strings.ToUpper(sym); {
+	case strings.HasPrefix(s, "XAU"):
+		return 100
+	case strings.HasPrefix(s, "XAG"):
+		return 5000
+	}
+	if cfg.JednostekLot > 0 {
+		return cfg.JednostekLot
+	}
+	return 100000
+}
+
 func rozmiarPipsa(sym string) float64 {
 	s := strings.TrimSuffix(strings.ToUpper(sym), "=X")
+	switch {
+	case strings.HasPrefix(s, "XAU"):
+		return 0.1
+	case strings.HasPrefix(s, "XAG"):
+		return 0.01
+	}
 	if len(s) == 6 {
 		if strings.Contains(s, "JPY") {
 			return 0.01

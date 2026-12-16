@@ -103,7 +103,7 @@ aside h2{font-size:13px;font-weight:500;color:var(--mut);margin:14px 16px 6px}
         <path d="M0 105 L70 100 L130 84 L200 82 L270 58 L340 60 L420 40" fill="none" stroke="#c9392f" stroke-width="3" stroke-linecap="round" opacity=".8"/>
       </svg>
       <h1 id="pustoT">Brak raportów dla tego interwału</h1>
-      <p id="pustoP">Pierwszy skan pobiera notowania 13 par i trwa zwykle 1–2 minuty.</p>
+      <p id="pustoP">Pierwszy skan pobiera notowania wszystkich par i trwa zwykle 1–2 minuty.</p>
       <button class="btn glow" id="bSkan2">Skanuj teraz</button>
     </div>
   </section>
@@ -314,7 +314,7 @@ function rysujStan() {
   }
   if (ostKoniec === null && trwa) ostKoniec = '';
   if (trwa && !wybrany) { $('pustoT').textContent = 'Pobieram notowania i liczę analizę ' + z.interwal + '…'; $('pustoP').textContent = 'Zwykle trwa to 1–2 minuty. Raport otworzy się tu sam.'; $('bSkan2').hidden = true; }
-  else if (!wybrany) { $('pustoP').textContent = 'Pierwszy skan pobiera notowania 13 par i trwa zwykle 1–2 minuty.'; $('bSkan2').hidden = false; }
+  else if (!wybrany) { $('pustoP').textContent = 'Pierwszy skan pobiera notowania wszystkich par i trwa zwykle 1–2 minuty.'; $('bSkan2').hidden = false; }
   const nowyKoniec = !trwa && z.koniec && !z.koniec.startsWith('0001') && ostKoniec !== null && z.koniec !== ostKoniec;
   if (!trwa) ostKoniec = z.koniec || '';
   if (nowyKoniec) {
