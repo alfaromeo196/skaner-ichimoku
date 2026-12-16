@@ -24,6 +24,10 @@ on:
         type: choice
         options: [D1, H4, TG, TYDZIEN, WIDEO]
         default: D1
+      zegar:
+        description: "Uruchomione przez zewnętrzny zegar (bez wiadomości ✅ o zakończeniu)"
+        type: string
+        default: "nie"
 
 permissions:
   contents: write
@@ -66,6 +70,7 @@ jobs:
           TZ: Europe/Warsaw
           ICHIMOKU_TELEGRAM_TOKEN: ${{ secrets.ICHIMOKU_TELEGRAM_TOKEN }}
           ICHIMOKU_TELEGRAM_CHAT: ${{ secrets.ICHIMOKU_TELEGRAM_CHAT }}
+          SKAN_ZEGAR: ${{ inputs.zegar }}
           ICHIMOKU_KAPITAL: ${{ secrets.ICHIMOKU_KAPITAL }}
           ICHIMOKU_RYZYKO: ${{ secrets.ICHIMOKU_RYZYKO }}
           OANDA_TOKEN: ${{ secrets.OANDA_TOKEN }}

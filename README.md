@@ -81,11 +81,12 @@ GitHub → zdjęcie profilu → **Settings → Developer settings → Personal a
 - Zakładka **Advanced**:
   - Request method: **POST**
   - Headers: `Authorization` = `Bearer TWÓJ_TOKEN`, `Accept` = `application/vnd.github+json`, `X-GitHub-Api-Version` = `2022-11-28`
-  - Request body: `{"ref":"main","inputs":{"interwal":"D1"}}`
+  - Request body: `{"ref":"main","inputs":{"interwal":"D1","zegar":"tak"}}`
+    (`"zegar":"tak"` – bez wiadomości „✅ skan zakończony”; przy teście jej więc nie będzie, sprawdź zakładkę Actions)
 - **Create** → **Test run**: odpowiedź **204** = działa, a w zakładce **Actions** pojawia się skan D1.
   401 – zły token; 404 – zła nazwa repozytorium albo token bez dostępu do niego; 422 – zła treść (body).
 
-Opcjonalnie tak samo skan H4 – body `{"ref":"main","inputs":{"interwal":"H4"}}`, godziny 3:07, 7:07, 11:07, 15:07, 19:07
+Opcjonalnie tak samo skan H4 – body `{"ref":"main","inputs":{"interwal":"H4","zegar":"tak"}}`, godziny 3:07, 7:07, 11:07, 15:07, 19:07
 (zamknięcia świec 4h w czasie polskim; latem w USA przez kilka tygodni przesunięcie o godzinę).
 
 Wiadomość mówi teraz, skąd przyszła: na której świecy D1 oparty jest sygnał, kiedy i który przebieg go wykrył

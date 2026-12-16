@@ -140,8 +140,10 @@ func trybChmury(cfgPlik, baza, katalog, csvDir, iv string) error {
 	}
 	iv = strings.ToUpper(iv)
 	wChmurze, opisSkanu = true, "chmura, skan "+iv
-	if os.Getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" {
-		opisSkanu += " na zegar/ręcznie"
+	if zegarowy() {
+		opisSkanu += " na zegar"
+	} else if os.Getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" {
+		opisSkanu += " ręcznie"
 	}
 	cfg.Interwal = "D1"
 	ustawInterwal("D1")
@@ -227,7 +229,7 @@ func trybChmury(cfgPlik, baza, katalog, csvDir, iv string) error {
 		log.Printf("Archiwum: %v", err)
 	}
 	log.Printf("Strona zapisana w %s", katalog)
-	if os.Getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" { // ręczne „Run workflow” – potwierdzenie, że Telegram działa
+	if os.Getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" && !zegarowy() { // ręczne „Run workflow” – potwierdzenie, że Telegram działa
 		msgs = append(msgs, "✅ Skaner Ichimoku w chmurze: skan "+iv+" z "+teraz.In(strefaPL).Format("02.01 15:04")+" zakończony. Powiadomienia działają.\n"+adresStrony())
 	}
 	if !cfgTG.Telegram.Wlaczony {
@@ -302,3 +304,7 @@ func archiwumChmury(katalog string, teraz time.Time) error {
 	b.WriteString("</body></html>")
 	return zapiszPlik(filepath.Join(katalog, "archiwum.html"), []byte(dodajPasekChmury(b.String(), "Archiwum", "archiwum.html", teraz)))
 }
+
+// zegarowy – skan wywołany przez zewnętrzny zegar (cron-job.org, inputs.zegar = "tak"):
+// bez wiadomości „✅ skan zakończony”, żeby co wieczór nie przychodziło nic zbędnego.
+func zegarowy() bool { return strings.EqualFold(strings.TrimSpace(os.Getenv("SKAN_ZEGAR")), "tak") }
