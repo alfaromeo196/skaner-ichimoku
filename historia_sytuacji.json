@@ -47,5 +47,19 @@
   "rodzaj": "sygnał",
   "od_swiecy": "2026-12-14T00:00:00Z",
   "wykryto": "2026-12-15T07:42:26.521253541+01:00"
+ },
+ {
+  "symbol": "AUDUSD=X",
+  "kierunek": "spadek",
+  "rodzaj": "pomysł",
+  "od_swiecy": "2026-12-15T00:00:00Z",
+  "wykryto": "2026-12-16T07:57:21.79386394+01:00"
+ },
+ {
+  "symbol": "GBPUSD=X",
+  "kierunek": "spadek",
+  "rodzaj": "pomysł",
+  "od_swiecy": "2026-12-15T00:00:00Z",
+  "wykryto": "2026-12-16T07:57:21.79386394+01:00"
  }
 ]
