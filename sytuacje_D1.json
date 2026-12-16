@@ -71,7 +71,7 @@
       "stan": "aktywna",
       "blokada": "masz już 2 otwarte pozycje – najpierw zamknij którąś",
       "rodzaj": "pomysł",
-      "makro": "śr 16.12 08:00 inflacja CPI r/r (GBP); śr 16.12 14:30 sprzedaż detaliczna bazowa (USD); śr 16.12 14:30 sprzedaż detaliczna (USD)",
+      "makro": "śr 16.12 14:30 sprzedaż detaliczna bazowa (USD); śr 16.12 14:30 sprzedaż detaliczna (USD); cz 17.12 13:00 Monetary Policy Summary (GBP)",
       "tp": [
         1.263301968574524,
         1.2622102499008179,
@@ -125,10 +125,9 @@
       "ost_swieca": "2026-12-15T00:00:00Z",
       "wykryto": "2026-12-14T23:10:24.464294903+01:00",
       "stan": "aktywna",
-      "blokada": "ważna publikacja w ciągu 24 h – śr 16.12 08:00 inflacja CPI r/r (GBP)",
       "rodzaj": "sygnał",
       "uwaga": "nie spełnia warunków pomysłu: wykres 4h nie potwierdza, lista kontrolna 6/9",
-      "makro": "śr 16.12 08:00 inflacja CPI r/r (GBP); cz 17.12 13:00 Monetary Policy Summary (GBP); cz 17.12 13:00 MPC Official Bank Rate Votes (GBP)",
+      "makro": "cz 17.12 13:00 Monetary Policy Summary (GBP); cz 17.12 13:00 MPC Official Bank Rate Votes (GBP); cz 17.12 13:00 decyzja BoE o stopach (GBP)",
       "tp": [
         203.68800354003906,
         203.16200256347656,
