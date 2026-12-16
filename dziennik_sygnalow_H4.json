@@ -78,14 +78,25 @@
     "AUDUSD=X": "CZEKAJ NA STREFĘ",
     "CADJPY=X": "NIC",
     "CHFJPY=X": "NIC",
+    "EURAUD=X": "CZEKAJ NA STREFĘ",
+    "EURCAD=X": "NIC",
+    "EURCHF=X": "CZEKAJ NA STREFĘ",
+    "EURGBP=X": "NIC",
     "EURJPY=X": "CZEKAJ NA STREFĘ",
+    "EURNZD=X": "NIC",
     "EURUSD=X": "NIC",
+    "GBPAUD=X": "NIC",
+    "GBPCAD=X": "NIC",
+    "GBPCHF=X": "NIC",
     "GBPJPY=X": "NIC",
+    "GBPNZD=X": "NIC",
     "GBPUSD=X": "CZEKAJ NA STREFĘ",
     "NZDJPY=X": "CZEKAJ NA STREFĘ",
     "NZDUSD=X": "NIC",
     "USDCAD=X": "CZEKAJ NA STREFĘ",
     "USDCHF=X": "NIC",
-    "USDJPY=X": "CZEKAJ NA STREFĘ"
+    "USDJPY=X": "CZEKAJ NA STREFĘ",
+    "XAGUSD=X": "SPRZEDAJ",
+    "XAUUSD=X": "CZEKAJ NA STREFĘ"
   }
 }

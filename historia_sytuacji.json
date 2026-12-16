@@ -61,5 +61,33 @@
   "rodzaj": "pomysł",
   "od_swiecy": "2026-12-15T00:00:00Z",
   "wykryto": "2026-12-16T07:57:21.79386394+01:00"
+ },
+ {
+  "symbol": "EURCAD=X",
+  "kierunek": "spadek",
+  "rodzaj": "sygnał",
+  "od_swiecy": "2026-12-15T00:00:00Z",
+  "wykryto": "2026-12-16T16:05:07.182808849+01:00"
+ },
+ {
+  "symbol": "EURAUD=X",
+  "kierunek": "wzrost",
+  "rodzaj": "sygnał",
+  "od_swiecy": "2026-12-15T00:00:00Z",
+  "wykryto": "2026-12-16T16:05:07.182808849+01:00"
+ },
+ {
+  "symbol": "GBPAUD=X",
+  "kierunek": "wzrost",
+  "rodzaj": "sygnał",
+  "od_swiecy": "2026-12-15T00:00:00Z",
+  "wykryto": "2026-12-16T16:05:07.182808849+01:00"
+ },
+ {
+  "symbol": "XAGUSD=X",
+  "kierunek": "spadek",
+  "rodzaj": "sygnał",
+  "od_swiecy": "2026-12-15T00:00:00Z",
+  "wykryto": "2026-12-16T16:05:07.182808849+01:00"
  }
 ]

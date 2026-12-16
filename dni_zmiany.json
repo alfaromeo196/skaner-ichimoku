@@ -17,6 +17,30 @@
    "tekst": "Henka-Bi, T3"
   }
  ],
+ "EURCAD=X": [
+  {
+   "data": "2026-12-16T00:00:00Z",
+   "tekst": "Henka-Bi, T4"
+  }
+ ],
+ "EURCHF=X": [
+  {
+   "data": "2026-12-21T00:00:00Z",
+   "tekst": "T2, T2'"
+  }
+ ],
+ "EURGBP=X": [
+  {
+   "data": "2026-12-18T00:00:00Z",
+   "tekst": "Henka-Bi, T3"
+  }
+ ],
+ "GBPCAD=X": [
+  {
+   "data": "2026-12-16T00:00:00Z",
+   "tekst": "Henka-Bi, T4"
+  }
+ ],
  "USDCAD=X": [
   {
    "data": "2026-12-17T00:00:00Z",
@@ -34,6 +58,12 @@
   }
  ],
  "USDJPY=X": [
+  {
+   "data": "2026-12-24T00:00:00Z",
+   "tekst": "T2, T2'"
+  }
+ ],
+ "XAGUSD=X": [
   {
    "data": "2026-12-24T00:00:00Z",
    "tekst": "T2, T2'"

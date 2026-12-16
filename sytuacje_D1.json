@@ -169,7 +169,119 @@
       ],
       "loty": 0.06,
       "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "EURCAD=X",
+      "kierunek": "spadek",
+      "akcja": "SPRZEDAJ",
+      "zlecenie": "SELL – rynkowe",
+      "cena": 1.546779990196228,
+      "sl": 1.554881487573896,
+      "tp1": 1.5292998552322388,
+      "od_swiecy": "2026-12-15T00:00:00Z",
+      "ost_swieca": "2026-12-15T00:00:00Z",
+      "wykryto": "2026-12-16T16:05:07.182808849+01:00",
+      "stan": "aktywna",
+      "blokada": "ważna publikacja w ciągu 24 h – cz 17.12 14:15 decyzja EBC o stopach (EUR); cz 17.12 14:15 Monetary Policy Statement (EUR); cz 17.12 14:45 konferencja EBC (EUR)",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: trend dojrzały (3 fale N)",
+      "makro": "cz 17.12 14:15 decyzja EBC o stopach (EUR); cz 17.12 14:15 Monetary Policy Statement (EUR); cz 17.12 14:45 konferencja EBC (EUR)",
+      "tp": [
+        1.5292998552322388,
+        1.5075899362564087,
+        1.4934701919555664
+      ],
+      "tp_nazwy": [
+        "NT",
+        "N",
+        "2V"
+      ],
+      "loty": 0.02,
+      "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "EURAUD=X",
+      "kierunek": "wzrost",
+      "akcja": "CZEKAJ NA STREFĘ",
+      "zlecenie": "BUY LIMIT",
+      "cena": 1.6444149613380432,
+      "sl": 1.6242514295237405,
+      "tp1": 1.6828500032424927,
+      "od_swiecy": "2026-12-15T00:00:00Z",
+      "ost_swieca": "2026-12-15T00:00:00Z",
+      "wykryto": "2026-12-16T16:05:07.182808849+01:00",
+      "stan": "aktywna",
+      "blokada": "ważna publikacja w ciągu 24 h – cz 17.12 01:30 zmiana zatrudnienia (AUD); cz 17.12 01:30 stopa bezrobocia (AUD); cz 17.12 14:15 decyzja EBC o stopach (EUR)",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
+      "makro": "cz 17.12 01:30 zmiana zatrudnienia (AUD); cz 17.12 01:30 stopa bezrobocia (AUD); cz 17.12 14:15 decyzja EBC o stopach (EUR)",
+      "tp": [
+        1.6828500032424927,
+        1.7202600240707397,
+        1.7423300743103027
+      ],
+      "tp_nazwy": [
+        "NT",
+        "N",
+        "2V"
+      ],
+      "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "GBPAUD=X",
+      "kierunek": "wzrost",
+      "akcja": "CZEKAJ NA STREFĘ",
+      "zlecenie": "BUY LIMIT",
+      "cena": 1.9651950001716614,
+      "sl": 1.948750661952155,
+      "tp1": 2.0237698554992676,
+      "od_swiecy": "2026-12-15T00:00:00Z",
+      "ost_swieca": "2026-12-15T00:00:00Z",
+      "wykryto": "2026-12-16T16:05:07.182808849+01:00",
+      "stan": "aktywna",
+      "blokada": "ważna publikacja w ciągu 24 h – cz 17.12 01:30 zmiana zatrudnienia (AUD); cz 17.12 01:30 stopa bezrobocia (AUD); cz 17.12 13:00 Monetary Policy Summary (GBP)",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: wykres 4h nie potwierdza",
+      "makro": "cz 17.12 01:30 zmiana zatrudnienia (AUD); cz 17.12 01:30 stopa bezrobocia (AUD); cz 17.12 13:00 Monetary Policy Summary (GBP)",
+      "tp": [
+        2.0237698554992676,
+        2.062169909477234,
+        2.069960117340088
+      ],
+      "tp_nazwy": [
+        "NT",
+        "N",
+        "2V"
+      ],
+      "loty": 0.01,
+      "wejscie_h4": "0001-01-01T00:00:00Z"
+    },
+    {
+      "symbol": "XAGUSD=X",
+      "kierunek": "spadek",
+      "akcja": "SPRZEDAJ",
+      "zlecenie": "SELL – rynkowe",
+      "cena": 42.95500183105469,
+      "sl": 48.64410822732108,
+      "tp1": 32.07500076293945,
+      "od_swiecy": "2026-12-15T00:00:00Z",
+      "ost_swieca": "2026-12-15T00:00:00Z",
+      "wykryto": "2026-12-16T16:05:07.182808849+01:00",
+      "stan": "aktywna",
+      "rodzaj": "sygnał",
+      "uwaga": "nie spełnia warunków pomysłu: stop za daleko przy tym kapitale (wymagana pozycja mniejsza niż minimalny lot)",
+      "tp": [
+        32.07500076293945,
+        29.40499496459961,
+        23.05999755859375
+      ],
+      "tp_nazwy": [
+        "N",
+        "V",
+        "E"
+      ],
+      "wejscie_h4": "2026-12-16T16:05:07.182703572+01:00"
     }
   ],
-  "ostatnia_nowa": "2026-12-16T07:57:21.79386394+01:00"
+  "ostatnia_nowa": "2026-12-16T16:05:07.182808849+01:00"
 }
