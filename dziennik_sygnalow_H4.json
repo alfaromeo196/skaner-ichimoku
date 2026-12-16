@@ -75,17 +75,17 @@
   ],
   "ostatnie_akcje": {
     "AUDJPY=X": "CZEKAJ NA STREFĘ",
-    "AUDUSD=X": "NIC",
+    "AUDUSD=X": "CZEKAJ NA STREFĘ",
     "CADJPY=X": "NIC",
     "CHFJPY=X": "NIC",
-    "EURJPY=X": "CZEKAJ NA STREFĘ",
+    "EURJPY=X": "NIC",
     "EURUSD=X": "NIC",
     "GBPJPY=X": "NIC",
-    "GBPUSD=X": "NIC",
+    "GBPUSD=X": "CZEKAJ NA STREFĘ",
     "NZDJPY=X": "CZEKAJ NA STREFĘ",
-    "NZDUSD=X": "CZEKAJ NA STREFĘ",
+    "NZDUSD=X": "NIC",
     "USDCAD=X": "CZEKAJ NA STREFĘ",
     "USDCHF=X": "NIC",
-    "USDJPY=X": "NIC"
+    "USDJPY=X": "CZEKAJ NA STREFĘ"
   }
 }
